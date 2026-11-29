@@ -3119,6 +3119,22 @@ export const 바로잡기 = [
     이유: '글 23755. LPBA 우승 사진을 넣는다 (미디어 25874)',
     글: [23755],
   },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🤔 김호령은 아직 고민 중입니다</h2>',
+    맞는:
+      '<!-- wp:image {"id":25908,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/fa-kia-zztq57-mx1t4rjn.jpg" alt="FA 자격을 얻은 KIA 타이거즈 외야수 김호령" class="wp-image-25908"/></a><figcaption class="wp-element-caption">김호령 (사진: KIA 타이거즈 제공) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🤔 김호령은 아직 고민 중입니다</h2>',
+    이유: '글 16558. 김호령 사진 (미디어 25908)',
+    글: [16558],
+  },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🎁 김태군은 다음 날 팬 행사에서 한 시간을 흔들었습니다</h2>',
+    맞는:
+      '<!-- wp:image {"id":25909,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/fa-kia-1wr2me-mx1t9pu6.jpg" alt="FA 자격을 얻은 KIA 타이거즈 포수 김태군" class="wp-image-25909"/></a><figcaption class="wp-element-caption">김태군 (사진: KIA 타이거즈 제공) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🎁 김태군은 다음 날 팬 행사에서 한 시간을 흔들었습니다</h2>',
+    이유: '글 16558. 김태군 사진 (미디어 25909)',
+    글: [16558],
+  },
 ];
 
 // **표에 넣지 않은 것들도 적어 둔다.** 다음에 또 후보로 올라올 때 다시
