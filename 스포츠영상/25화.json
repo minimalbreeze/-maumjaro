@@ -1,0 +1,122 @@
+{
+  "kind": "SPORTS",
+  "title": "검찰은 증거가 없다고 했는데, 아직 손을 든 구단이 없다",
+  "premise": "2024 센트럴리그 유격수 골든글러브 수상자 야노 마사야가 약물 사건에 연루돼 방출됐다가 불기소 처분을 받고, 지금 갈 팀을 찾고 있다.",
+  "angle": "실력은 아무도 의심하지 않는다. 한국 스카우트도 일본 구단 관계자도 한국 단장도 \"잘한다\"는 데는 이견이 없다. 갈리는 것은 \"그래서 데려갈 거냐\"다. 검찰이 증거가 없다고 했는데도 구단들이 멈춰 서 있는 그 간격을 본다. 골든글러브 유격수인데 통산 타율이 0.224라는 대비도 같이 놓는다 — 그 자리의 값이 수비에 있다는 뜻이다.",
+  "sections": [
+    {
+      "key": "GG",
+      "label": "닌자라고 불리던 유격수",
+      "value": 100,
+      "note": "훅. 일본 야구에서 닌자로 불리던 유격수가 지금 팀이 없다. 2024 센트럴리그 유격수 골든글러브 수상자이고 별명은 넓은 수비 범위와 강한 어깨에서 왔다. 1998년생 28세. ⚠️ 소속팀 이름을 말하지 않는다 — 지금 소속이 없다."
+    },
+    {
+      "key": "AVG",
+      "label": "먼저 어떤 타자인지부터",
+      "value": 85,
+      "note": "통산 454경기 214안타 6홈런, 타율 0.224 OPS 0.578. 높은 숫자가 아니다. 기사도 \"공격보다는 수비력에 방점이 찍히는 선수\"라고 썼다. ⭐ 이 타율은 흠이 아니라 설명이다 — 유격수는 그 자리의 값이 수비에 있다."
+    },
+    {
+      "key": "OUT",
+      "label": "그럼 왜 팀이 없을까요",
+      "value": 90,
+      "note": "10월 1일 전력 외 통보. 거슬러 가면 올해 1월 팀 동료 한 명이 약물 혐의로 체포됐고, 판매책이 주축 선수들과 찍은 사진이 유출됐다. 거기 야노도 있었다. 9월 자택 수색 뒤 약기법 위반으로 불구속 송치. ⚠️⚠️ 여기서 끊지 않는다 — 바로 다음 단락의 불기소와 한 묶음이다."
+    },
+    {
+      "key": "FREE",
+      "label": "11월 중순에 뒤집혔습니다",
+      "value": 100,
+      "note": "⭐⭐ 히로시마지검이 \"충분한 증거가 없다\"며 불기소 처분을 내렸다. 혐의를 벗었다. 본인 말 — \"내가 하지 않았다고 말해도 의심하는 사람은 의심할 것이라고 생각한다\", \"나는 정말 하지 않았다고 계속 말하고 있다\". 같이 방출된 두 선수와 함께 구단에 계약 미갱신 이유 공개와 사과를 요구하는 요청서를 보냈다. ⚠️⚠️ 이 단락을 빼거나 줄이지 않는다. 송검만 말하고 불기소를 안 말하면 사람을 범죄자로 만든다."
+    },
+    {
+      "key": "TRY",
+      "label": "11월 17일, 트라이아웃",
+      "value": 85,
+      "note": "반테린돔 NPB 트라이아웃 참가. 4타수 무안타, 볼넷 2개, 도루 2개. 본인 말 — \"매일 훈련했다. 다음에 팀이 결정되면 정말 열심히 하려고 한다.\""
+    },
+    {
+      "key": "THREE",
+      "label": "세 사람이 말했는데 전부 다릅니다",
+      "value": 100,
+      "note": "⭐⭐ 이 편의 심장. 한국 구단 스카우트(트라이아웃 현장) — \"법적으로 문제가 있는 것은 아니고, 한국에서는 관계없다\", \"야노 선수가 능력을 갖췄다는 것은 틀림없다\". 일본 구단 관계자 — \"1군 수준이라는 것은 트라이아웃을 보지 않아도 알 수 있다. 하지만 영입하는 것은 별개의 문제다\"(말끝을 흐렸다). 한국 모 구단 단장 — \"선수가 사법 리스크를 완전히 떨쳐냈느냐 확인하는 게 중요할 거 같다\". ⭐ 셋 다 실력은 인정하고, 데려갈 거냐에서 갈린다."
+    },
+    {
+      "key": "WALL",
+      "label": "문은 생각보다 좁습니다",
+      "value": 80,
+      "note": "야노가 노리는 자리는 아시아쿼터인데, 국내 구단은 아시아쿼터로 투수를 선호하고 대부분 내년 전력 구상이 마무리 단계다. 반대로 골든글러브 경력은 충분히 매력적이라고 기사는 적었다. 일본에서도 구단 분위기가 보수적이라 새 팀을 찾을지 불투명하다."
+    },
+    {
+      "key": "SAY",
+      "label": "본인은 뭐라고 했을까요",
+      "value": 75,
+      "note": "한국·대만행 물음에 \"아무것도 모른다. 오퍼가 오면 생각해 보겠다\". 같이 방출된 외야수 타무라 슌스케(23)는 2군 리그에만 참가하는 구단에 입단했다. 타무라 말 — \"다시 야구할 기회를 주신 분들께 감사드린다\", \"미숙한 행동으로 폐를 끼쳐 깊이 반성한다\"."
+    },
+    {
+      "key": "ASK",
+      "label": "여러분이 단장이라면",
+      "value": 95,
+      "note": "마무리. 검찰은 증거가 없다고 했고, 본인은 하지 않았다고 하고, 실력은 세 사람 모두 인정했는데 아직 손을 든 구단이 없다. 갈리는 건 실력이 아니다. ⚠️ 고지로 닫지 않고 **보는 사람에게 묻고 끝낸다**(2026-11-29 효성님 \"대본을 매번 비슷하게 하지 말라\"). 댓글을 받아 다음 편으로 잇겠다고 말한다."
+    }
+  ],
+  "sources": [
+    "일간스포츠 배중현 (2026-11-24) — 야노 한국행 타진, 사건 경과, 골든글러브·별명, 아시아쿼터 현실, 구단 단장 코멘트",
+    "일간스포츠 배중현 (2026-11-27) — 같이 방출된 타무라 슌스케의 오이식스 입단, 불기소 재확인",
+    "마이데일리 김경현 (2026-11-18) — 통산 성적, 트라이아웃 결과, 본인 말, 한국 스카우트·일본 구단 관계자 말",
+    "⚠️ 마니아타임즈 강해영 (2026-11-29) 의 KIA 영입설은 칼럼이고 확인된 보도가 아니다. 이 편에서는 쓰지 않는다 — 위 세 기사 어디에도 KIA 가 없다.",
+    "⚠️⚠️ 야노는 불기소 처분을 받았다. 송검과 불기소를 반드시 한 묶음으로 말한다. 했다/안 했다를 영상이 판정하지 않는다."
+  ],
+  "people": [
+    {
+      "name": "야노 마사야",
+      "team": "",
+      "number": "",
+      "look": "",
+      "role": "일본 프로야구 유격수. 1998년생 28세. 2020 신인 드래프트 7라운드로 입단해 줄곧 한 팀에서 뛰었고 2025시즌 개막전 주전 유격수였다. 2024 센트럴리그 유격수 골든글러브 수상자로 넓은 수비 범위와 강한 어깨 때문에 닌자로 불렸다. 통산 454경기 214안타 6홈런 24도루 114득점 70타점, 타율 0.224 OPS 0.578. 10월 1일 전력 외 통보를 받았고 11월 중순 불기소 처분을 받았다. 11월 17일 트라이아웃에 참가했다.",
+      "tell": "⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️⚠️ **팀을 비웠다.** 지금 소속이 없는 선수라 팀 색 유니폼 문장을 붙이지 않는다. 사진에 있는 옷이 그대로 간다.\n⚠️⚠️ **등번호를 비웠다.** 받은 사진에 4와 61이 둘 다 보여 어느 쪽인지 모른다. 지어낸 번호는 번호가 없는 것보다 나쁘다(규칙 3).\n⚠️ 유격수다 — 투구 동작을 그리지 않는다. 수비·송구·타석·트라이아웃 자세다.\n⚠️ 사진 10장 전부 워터마크가 없다. 아래 20%를 다 눈으로 보고 0을 적었다.\n⚠️ 마지막 한 장은 정장 차림이라 `정장: true` 다 — 유니폼을 입히지 않는다(규칙 28).",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMTlfMTMx%2FMDAxNzk1MDczMjUxNzQx.oopE_XzvB_ETegWWt7XH-GlKXtkxX2UcgA3c7pOaWRwg.sGF5AQ04fbMRvkR8OGFZN-wi--snV5x0ukop-U95TyYg.JPEG%2Fthumb_-_2026-11-19T162729.802.jpg&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/sunny/?src=https%3A%2F%2Fwww.sankei.com%2Fresizer%2Fv2%2FF6NFTDQV5RMQNE7ZOBFCAG3ERY.jpg%3Fauth%3D508a0df6ade27ebd6601470d5fa806c45237e49a780b02f9430a03462487712f%26quality%3D40%26focal%3D1551%252C621%26width%3D1200&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMjlfMjQx%2FMDAxNzk1OTE1OTQ0NTgz.RbcTMtAmUb5L9IBP6vzlN3_yC8nfoyz7gXn50mOPG4cg.fFsAKo-xqkm-59go-iY_7tyN7lVdw6g6xRrAe38Lg3Ig.PNG%2Fkia_%25BE%25DF%25B3%25EB_%25B8%25B6%25BB%25E7%25BE%25DF.png&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMTlfMTc1%2FMDAxNzk1MDE0ODkxMTc1.e7V2NPG23XEr9myJhjXc3ZLlvzrVJXEO3KZZA4pRvbgg.75Nueb-JZE9i8agCsZMs4AyEQaH6-ML3dtf1BHr4TVAg.PNG%2F5.png&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMjlfMjA4%2FMDAxNzk1OTAwNjE1Mjc5.V8mqOE7lHdLKz2B5IKm5dZDY5h24fRfIL7S1PC_HwMog.xVAH6lEfRCuyecn8ZyhJqvm73gpXXlDQ5BqpDrKb2DMg.PNG%2Fimage.png&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMTdfMTUz%2FMDAxNzk0OTE5ODYyMDY3.nZIIl0fWgdbviYBIuQH3gD_NEGtqzi1w6W6Yu3g4X7og.D_SfgzghrLj1uRNWqrwKWC8T9kasVQ_q598e7K5DWb0g.PNG%2Fimage.png&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F117%2F2026%2F11%2F19%2F0004126257_002_20261119044109303.jpg&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMjlfMjA4%2FMDAxNzk1OTM3NTkzNjcy.-7vFn5HQMb10wGGYAY7mCnZOlRRTBFELx1t1bCnYJkEg.1anRPPQjiopKnhethTNyr3hVwE9HyhYCFsfK-i0RIpAg.JPEG%2F900_1795937593863.jpg&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjExMjlfMTcz%2FMDAxNzk1OTM3NjQyNTYx.iu1ncgTcrgwtbzc1tw1KjNg8itcjT2m-v2c0sdLFC_Ag.lsSfO1Yxnp0U2PIOQ596ct9MhIV-hwYoBrreRRvc2c0g.PNG%2Fimage.png&type=a340",
+          "아래": 0
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F241%2F2026%2F11%2F18%2F0003542290_001_20261118060116944.jpg&type=a340",
+          "아래": 0,
+          "정장": true
+        }
+      ]
+    }
+  ]
+}
