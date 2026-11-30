@@ -7390,6 +7390,63 @@ await asyncTest('쇼츠 첫 자막의 이름은 그 숫자를 말한 사람이�
   assert.equal(SH.hookLine(['네 건을 더하면 148억입니다.'], { names }), '148억');
 });
 
+await asyncTest('썸네일은 자막 없는 원본 그림에서 뽑는다 (26화 "0.727입니다"가 겹쳤다)', async () => {
+  // ⚠️⚠️ 2026-11-30. 썸네일을 **자막이 구워진 final.mp4** 에서 뽑고 있었다.
+  //    그래서 26화 썸네일 셋에 본문 자막이 큰 글자 뒤로 따라 들어왔다.
+  //    효성님: "썹네일 화면을 임팩트 있게 선수 모습이나 궁금증 유발 하는
+  //    장면으로". 자막 없는 원본 그림에서 뽑고, 사람이 있으면 당겨 준다.
+  const TH = await import('../src/upload/thumbnail.mjs');
+
+  const 공통 = { line1: '당신이 단장이라면', line2: '어디에 도장?',
+    line1File: '/tmp/a.txt', line2File: '/tmp/b.txt', outputPath: '/tmp/out.jpg' };
+
+  // 그림을 주면 영상은 입력에서 빠진다.
+  const 그림 = TH.thumbnailArgs({ ...공통, videoPath: '/x/final.mp4', imagePath: '/x/S01-2.png' });
+  assert.ok(그림.includes('/x/S01-2.png'), '원본 그림을 안 읽습니다');
+  assert.ok(!그림.includes('/x/final.mp4'), '자막이 구워진 영상을 아직 읽습니다');
+  assert.ok(!그림.includes('-ss'), '그림에는 시각을 넘기지 않습니다');
+
+  // 그림이 없으면 예전처럼 영상에서 — 빈손으로 돌려주지 않는다.
+  const 영상 = TH.thumbnailArgs({ ...공통, videoPath: '/x/final.mp4' });
+  assert.ok(영상.includes('/x/final.mp4'), '그림이 없을 때 영상으로 못 내려갑니다');
+  assert.ok(영상.includes('-ss'), '영상에서 뽑을 때는 시각이 있어야 합니다');
+
+  // 당기면 키운 뒤 잘라낸다. 기준이 위라 머리가 안 잘린다.
+  const 당김 = TH.thumbnailArgs({ ...공통, videoPath: '/x/v.mp4', imagePath: '/x/a.png', zoom: 1.22 }).join(' ');
+  const 그대로 = TH.thumbnailArgs({ ...공통, videoPath: '/x/v.mp4', imagePath: '/x/a.png' }).join(' ');
+  assert.ok(/scale=1562:878/.test(당김), '당길 때 키우지 않았습니다');
+  assert.ok(/crop=1280:720:\d+:\d+/.test(당김), '키운 뒤 잘라내지 않습니다');
+  assert.ok(/scale=1280:720/.test(그대로), '안 당길 때는 그대로여야 합니다');
+  // 위에서 잘라낸 양이 아래보다 적어야 머리가 남는다.
+  const [, offY] = 당김.match(/crop=1280:720:\d+:(\d+)/);
+  assert.ok(Number(offY) < (878 - 720) / 2, '자르는 기준이 위로 안 당겨졌습니다');
+
+  // 띠가 화면을 반쯤 먹으면 안 된다.
+  assert.ok(TH.BAND_RATIO <= 0.32, `검은 띠가 ${TH.BAND_RATIO} 입니다 — 얼굴이 눌립니다`);
+
+  // ⚠️ 사람이 든 샷은 맨 앞이라도 버리지 않는다 — 26화에서 주인공 셋이
+  //    나란히 선 가장 센 샷이 10초 지점이라 "앞은 어둡다" 규칙에 버려지고
+  //    마스크로 얼굴이 가린 포수 샷이 대신 뽑혔다.
+  const 긴편 = [];
+  긴편.push({ duration: 12, mood: 'tension', section: 'HOOK',
+    shots: [{ shot_id: 'S01-1', duration: 6 }, { shot_id: 'S01-2', duration: 6, person: '박동원' }] });
+  for (let i = 2; i <= 20; i += 1) {
+    긴편.push({ duration: 16, mood: 'calm', section: 'MID',
+      shots: [{ shot_id: `S${i}-1`, duration: 16 }] });
+  }
+  const 앞샷 = TH.pickThumbnailMoments(긴편, { count: 1 });
+  assert.equal(앞샷[0].shotId, 'S01-2', '사람이 든 앞쪽 샷을 버렸습니다');
+
+  // 샷 id 가 있어야 그림을 찾는다.
+  const moments = TH.pickThumbnailMoments([
+    { duration: 20, mood: 'tension', section: 'HOOK',
+      shots: [{ shot_id: 'S01-1', duration: 10 }, { shot_id: 'S01-2', duration: 10, person: '박동원' }] },
+    { duration: 20, mood: 'calm', section: 'DESK1',
+      shots: [{ shot_id: 'S02-1', duration: 20, person: '김태군' }] },
+  ], { count: 2, minGap: 1 });
+  assert.ok(moments.every((m) => m.shotId), '샷 id 를 안 돌려줍니다 — 원본 그림을 못 찾습니다');
+});
+
 await asyncTest('여럿이 나온 사진에는 유니폼 문장을 안 붙인다 (26화 세 팀이 한 장에)', async () => {
   // ⚠️⚠️ 2026-11-30. 26화 주인공 셋이 한 장에 나란히 선 사진을 받았다.
   //    왼쪽 빨강, 가운데 검정, 오른쪽 주황 — 팀이 셋 다 다르다. 그런데

@@ -32,7 +32,10 @@ export const MAX_LINE_CHARS = 13;
 export const LINE_BOX = 1.3;
 
 /** 글자 띠가 차지하는 화면 아래쪽 비율. */
-export const BAND_RATIO = 0.42;
+// ⚠️⚠️ 2026-11-30. 0.42 였다 — **화면의 42% 가 검은 띠**라 선수 얼굴이
+//    위로 눌렸다. 효성님: "썹네일 화면을 임팩트 있게 선수 모습이나
+//    궁금증 유발 하는 장면으로". 글자가 읽히는 선에서 가장 낮춘 값이다.
+export const BAND_RATIO = 0.30;
 
 /**
  * 두 줄을 띠 안에 넣는 배치를 계산한다.
@@ -100,6 +103,17 @@ export function layoutText(line1, line2 = null, {
  */
 export function thumbnailArgs({
   videoPath,
+  // ⚠️⚠️ 2026-11-30. `videoPath` 는 **자막이 구워진** final.mp4 다. 거기서
+  //    프레임을 뽑으니 26화 썸네일 셋에 본문 자막이 그대로 따라 들어왔다
+  //    ("0.727입니다", "최재훈은 올해 1군 55경기를…"). 큰 글자 뒤에 작은
+  //    글자가 겹쳐 지저분했다.
+  //    `imagePath` 를 주면 **자막 없는 원본 그림**에서 뽑는다. 이쪽이 기본이고
+  //    그림 파일이 없을 때만 영상으로 내려간다.
+  imagePath = null,
+  // 인물을 키운다. 1 이면 그대로. 얼굴은 보통 화면 위쪽에 있으므로
+  // 자르는 기준도 위로 당긴다(`zoomTop`).
+  zoom = 1,
+  zoomTop = 0.33,
   seconds = 0,
   line1,
   line2 = null,
@@ -112,9 +126,16 @@ export function thumbnailArgs({
   const L = layoutText(line1, line2File ? line2 : null);
   const { band, bandY, size1: s1, size2: s2, y1, y2 } = L;
 
+  // 확대는 **키운 뒤 잘라내는** 것이다. 기준을 위로 당겨 머리가 안 잘리게 한다.
+  const z = Math.max(1, Number(zoom) || 1);
+  const bigW = Math.round(THUMB_WIDTH * z);
+  const bigH = Math.round(THUMB_HEIGHT * z);
+  const offX = Math.round((bigW - THUMB_WIDTH) / 2);
+  const offY = Math.round((bigH - THUMB_HEIGHT) * Math.min(1, Math.max(0, zoomTop)));
+
   const filters = [
-    `scale=${THUMB_WIDTH}:${THUMB_HEIGHT}:force_original_aspect_ratio=increase`,
-    `crop=${THUMB_WIDTH}:${THUMB_HEIGHT}`,
+    `scale=${bigW}:${bigH}:force_original_aspect_ratio=increase`,
+    `crop=${THUMB_WIDTH}:${THUMB_HEIGHT}:${offX}:${offY}`,
     // 글자가 읽히게 조금 눌러 준다. 원본을 알아볼 수 없게 만들지는 않는다.
     'eq=contrast=1.08:brightness=-0.05:saturation=0.95',
     // 글자 뒤에 어두운 띠. 밝은 장면에서도 글자가 읽힌다.
@@ -131,11 +152,15 @@ export function thumbnailArgs({
     );
   }
 
+  // 그림이 있으면 그림에서. 없을 때만 영상에서 (자막이 따라붙는 길이다).
+  const input = imagePath
+    ? ['-i', imagePath]
+    : ['-ss', Number(seconds).toFixed(2), '-i', videoPath];
+
   return [
     '-hide_banner', '-loglevel', 'error', '-y',
     // -ss 를 -i 앞에 두면 빨리 찾아간다. 정확도는 썸네일에 충분하다.
-    '-ss', Number(seconds).toFixed(2),
-    '-i', videoPath,
+    ...input,
     '-frames:v', '1',
     '-vf', filters.join(','),
     '-q:v', '2',
@@ -193,6 +218,9 @@ export function pickThumbnailMoments(scenes, { count = 3, minGap = 20 } = {}) {
         mood: scene.mood || 'mystery',
         section: scene.section || '',
         person: String(shot.person || '').trim(),
+        // ⚠️ 2026-11-30. 샷 id 를 같이 돌려준다. 이게 있어야 `assets/S01-2.png`
+        //    를 찾아 **자막 없는 원본 그림**에서 썸네일을 뽑는다.
+        shotId: String(shot.shot_id || '').trim(),
         rank: MOOD_RANK[scene.mood] ?? 9,
       });
       cursor += dur;
@@ -201,7 +229,16 @@ export function pickThumbnailMoments(scenes, { count = 3, minGap = 20 } = {}) {
 
   const total = cursor;
   // 맨 앞과 맨 끝은 피한다. 보통 어둡거나 비어 있다.
-  const usable = list.filter((x) => x.at > total * 0.08 && x.at < total * 0.92);
+  //
+  // ⚠️⚠️ 2026-11-30. 그런데 그 까닭("어둡거나 비어 있다")은 **사람이 없는
+  //    샷** 이야기다. 26화에서 주인공 셋이 나란히 선 가장 센 샷이 10초
+  //    지점이라 이 줄에 걸려 통째로 버려졌고, 대신 마스크로 얼굴이 가린
+  //    포수 샷이 뽑혔다. 사람이 든 샷은 앞뒤를 훨씬 느슨하게 본다.
+  const usable = list.filter((x) =>
+    x.person
+      ? x.at > total * 0.02 && x.at < total * 0.97
+      : x.at > total * 0.08 && x.at < total * 0.92
+  );
   const pool = usable.length ? usable : list;
 
   // ⭐ 사람이 있는 샷이 먼저다. 그다음이 분위기, 그다음이 시각.
@@ -240,5 +277,6 @@ export function pickThumbnailMoments(scenes, { count = 3, minGap = 20 } = {}) {
     mood: x.mood,
     section: x.section,
     person: x.person || '',
+    shotId: x.shotId || '',
   }));
 }

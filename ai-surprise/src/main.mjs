@@ -1452,6 +1452,11 @@ async function cmdUpload(flags) {
     const slug = fileSlug(loaded.research?.title);
     for (const [i, copy] of copies.entries()) {
       const at = moments[i].at;
+      // ⚠️⚠️ 자막이 구워진 final.mp4 가 아니라 **원본 그림**에서 뽑는다
+      //    (2026-11-30). 그림이 없을 때만 영상으로 내려간다.
+      const shotId = moments[i].shotId || '';
+      const artPath = shotId ? contentPath(id, `assets/${shotId}.png`) : '';
+      const imagePath = artPath && fs.existsSync(artPath) ? artPath : null;
       // 글자는 파일로 넘긴다 — 한글과 따옴표를 명령줄에 직접 넣으면 깨진다.
       const f1 = path.join(dir, `.line1-${i}.txt`);
       // 아랫줄이 비어 있으면 파일을 만들지 않는다. 빈 파일을 drawtext 에
@@ -1463,6 +1468,10 @@ async function cmdUpload(flags) {
         await runFfmpegArgs(
           thumbnailArgs({
             videoPath,
+            imagePath,
+            // 사람이 있는 샷은 얼굴이 보이게 조금 당긴다. 사람이 없는
+            // 샷은 그대로 둔다 — 넓은 그림을 당기면 뜻이 사라진다.
+            zoom: moments[i].person ? 1.22 : 1,
             seconds: at,
             line1: copy.line1,
             line2: copy.line2 || null,
@@ -1472,7 +1481,10 @@ async function cmdUpload(flags) {
           })
         );
         thumbFiles.push(`${slug}-썸네일-${i + 1}.jpg`);
-        log.ok(`${slug}-썸네일-${i + 1}.jpg — "${copy.line1} / ${copy.line2}" (${at}초 지점)`);
+        log.ok(
+          `${slug}-썸네일-${i + 1}.jpg — "${copy.line1} / ${copy.line2}" ` +
+            (imagePath ? `(${shotId} 원본 그림)` : `(${at}초 지점 · 자막 포함)`)
+        );
       } catch (err) {
         log.fail(`thumb-${i + 1}.jpg 실패`, err);
       }
