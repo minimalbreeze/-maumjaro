@@ -28,7 +28,7 @@
 //   줄어들지만, 이퀄라이저 막대와 로고의 윤곽은 그 크기에서도 남는다.
 
 import { existsSync, readdirSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -143,8 +143,46 @@ if (LOGO) {
    *    여기서 쓰면 2.2배 확대가 되어 글자가 계단처럼 깨진다. */
   const out3 = join(OUT, `썸네일-${VOL}-logo.png`);
   const bold = join(BRAND, 'lockup-light-bold.png');
-  const mark = existsSync(bold) ? bold : lockup;
+  const boldDark = join(BRAND, 'lockup-dark-bold.png');
   const lw = Math.round(w * 0.72);
+
+  /* 로고가 앉을 자리의 밝기를 재서 밝은 로고와 어두운 로고 중에 고른다.
+   *
+   * 2026-11-30. 시즌2 로 그림이 밝아지면서 흰 로고의 명암비가 1.6~2.8 까지
+   * 떨어졌다(기준 4.5). 24집 1.54/1.53/1.67, 25집 2.82/2.70/1.62 였다.
+   * 아래 자막 띠와 달리 여기는 막을 깔지 않아서 그림 밝기가 그대로
+   * 로고 뒤에 온다 — 위쪽 "늘 어두우므로 밝은 로고" 전제가 --logo 에서는
+   * 성립하지 않는다.
+   *
+   * 어두운 로고는 lockup-light-bold.png 를 브랜드 딥틸(#1f5c50)로
+   * 물들여 만든다. 투명도는 그대로라 글자 모양은 같다. */
+  const mark = (() => {
+    const light = existsSync(bold) ? bold : lockup;
+    if (!existsSync(boldDark)) return light;
+    const sz = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height',
+      '-of', 'csv=p=0:s=x', light], { encoding: 'utf8' }).trim().split('x').map(Number);
+    const lh = Math.round(sz[1] * (lw / sz[0]));
+    const bx = Math.round((w - lw) / 2);
+    const by = Math.round((h - lh) / 2);
+    const r = spawnSync('ffmpeg', ['-v', 'info', '-i', art,
+      '-vf', `scale=${w}:${h},crop=${lw}:${lh}:${bx}:${by},format=gray,signalstats,metadata=print`,
+      '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const m = `${r.stdout || ''}${r.stderr || ''}`.match(/lavfi\.signalstats\.YAVG=([\d.]+)/);
+    if (!m) { console.log('   (로고 자리 밝기를 못 재서 밝은 로고를 씁니다)'); return light; }
+    const avg = Number(m[1]);
+    const lum = (v) => ((v / 255) ** 2.2);
+    const cr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const crLight = cr(lum(239), lum(avg));   // 밝은 로고 #f2efe9
+    const crDark = cr(lum(72), lum(avg));     // 어두운 로고 #1f5c50
+    const dark = crDark > crLight;
+    console.log(`   로고 자리 밝기 ${avg.toFixed(0)} → 밝은 ${crLight.toFixed(2)} · 어두운 ${crDark.toFixed(2)}`
+      + `  ⇒ ${dark ? '어두운' : '밝은'} 로고`);
+    if (Math.max(crLight, crDark) < 4.5) {
+      console.log(`   ⚠️ 그래도 명암비가 ${Math.max(crLight, crDark).toFixed(2)} 입니다 (기준 4.5).`
+        + ' 그림 자리를 바꾸거나 로고를 다른 데로 옮겨야 합니다.');
+    }
+    return dark ? boldDark : light;
+  })();
 
   ff(['-i', art, '-i', mark,
     '-filter_complex',
