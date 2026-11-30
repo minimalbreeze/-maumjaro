@@ -622,15 +622,39 @@ export function hookLine(lines, { names = [] } = {}) {
     }
   }
 
+  // ⚠️⚠️ 2026-11-30. 이름을 **구간 전체**에서 고르고 숫자를 **다른
+  //    문장**에서 골라 붙이는 바람에 26화 쇼츠 3 자막이 "김태군 / 55경기"
+  //    가 됐다. 55경기는 최재훈 것이다. **틀린 사실을 큰 자막으로** 띄운
+  //    셈이라 제목이 약한 것보다 훨씬 나쁘다.
+  //    그래서 숫자를 고른 그 토막에서 **앞으로 거슬러 가장 가까운 이름**을
+  //    쓴다. 그 앞에 아무 이름도 없으면 이름 없이 숫자만 띄운다.
+  const 가까운이름 = (토막글) => {
+    const at = 토막.indexOf(토막글);
+    if (at < 0) return 이름;
+    for (let i = at; i >= 0; i -= 1) {
+      const 걸린것 = (names || [])
+        .map((n) => String(n || '').trim())
+        .filter((n) => n && 토막[i].includes(n))
+        .sort((a, b) => b.length - a.length)[0];
+      if (걸린것) return 걸린것;
+    }
+    return '';
+  };
+  // 숫자를 어느 토막에서 떼어 왔는지 기억해 둔다.
+  let 나온토막 = '';
+
   // 숫자가 붙은 **그 자리만** 떼어 온다.
   // ⚠️ 토막을 통째로 쓰면 안 된다. "11월 17일 트라이아웃 성적은 4타수
   //    무안타였습니다" 에서 앞을 잘라 "11월 17일 트라이아웃" 이 나왔다 —
   //    날짜는 결론이 아니다. 숫자에서 시작해 뒤로 두 낱말까지만 붙인다.
+  const 출처 = new Map();
   const 숫자자리 = (t, re) => {
     const m = t.match(re);
     if (!m) return '';
     const 뒤 = t.slice(m.index);
-    return 뒤.split(/\s+/).slice(0, 3).join(' ').trim();
+    const 조각 = 뒤.split(/\s+/).slice(0, 3).join(' ').trim();
+    if (조각 && !출처.has(조각)) 출처.set(조각, t);
+    return 조각;
   };
 
   // 1) 숫자 + 센 단위
@@ -647,7 +671,9 @@ export function hookLine(lines, { names = [] } = {}) {
         //    타율인지 승률인지 보는 사람이 모른다.
         const m = t.match(/(\S+\s+)?\d+\.\d+/);
         if (!m) return '';
-        return t.slice(m.index).split(/\s+/).slice(0, 3).join(' ').trim();
+        const 조각 = t.slice(m.index).split(/\s+/).slice(0, 3).join(' ').trim();
+        if (조각 && !출처.has(조각)) 출처.set(조각, t);
+        return 조각;
       })
       .filter(Boolean)
       .sort((a, b) => a.length - b.length)[0] || '';
@@ -659,11 +685,16 @@ export function hookLine(lines, { names = [] } = {}) {
   // 4) 그래도 없으면 가장 짧은 토막
   if (!고른것) 고른것 = [...토막].sort((a, b) => a.length - b.length)[0] || 줄[0];
 
+  나온토막 = 출처.get(고른것) || '';
+  // 숫자를 떼어 온 자리가 있으면 **그 자리 기준으로** 이름을 고른다.
+  // 숫자가 아니라 물음표 문장을 골랐을 때만 구간 전체의 이름을 쓴다.
+  const 쓸이름 = 나온토막 ? 가까운이름(나온토막) : 이름;
+
   고른것 = 줄여서(고른것);
-  if (!고른것) return 이름;
+  if (!고른것) return 쓸이름;
 
   // ⚠️ 이름을 **맨 앞 줄에** 둔다 (2026-11-30 운영자 지시). 이미 들어
   //    있으면 그대로 둔다 — 두 번 적으면 자리만 먹는다.
-  if (이름 && !고른것.includes(이름)) return `${이름}\n${고른것}`;
+  if (쓸이름 && !고른것.includes(쓸이름)) return `${쓸이름}\n${고른것}`;
   return 고른것;
 }
