@@ -287,6 +287,8 @@ export function repaintJobs(people, { spare = false } = {}) {
             : null,
           // 시상식·인터뷰처럼 유니폼을 안 입은 사진. 유니폼 문장을 안 붙인다.
           정장: row?.정장 === true,
+          // 한 장에 사람이 둘 이상. 팀이 섞여 있어 한 팀 색을 적을 수 없다.
+          여럿: row?.여럿 === true,
         });
       }
     }
@@ -317,11 +319,14 @@ export function repaintJobs(people, { spare = false } = {}) {
         //    미리보기 3장은 멀쩡했는데 본편에서 양복 위에 야구 모자가
         //    나왔다 — **미리보기가 본편을 못 비추면 미리 볼 이유가 없다**
         //    (규칙 15). 정장 사진이면 정장 문장이 가는 것도 같다.
+        //    여럿이 나온 사진은 유니폼 문장을 아예 안 붙인다 (26화).
         prompt: repaintPrompt(p, shot, {
           정장: shot?.정장 === true,
-          uniform: shot?.정장 === true
-            ? suitClause()
-            : uniformClause({ team: p?.team, number: p?.number, role: p?.role, fromPhoto: true }),
+          uniform: shot?.여럿 === true
+            ? ''
+            : shot?.정장 === true
+              ? suitClause()
+              : uniformClause({ team: p?.team, number: p?.number, role: p?.role, fromPhoto: true }),
         }),
       });
       made += 1;

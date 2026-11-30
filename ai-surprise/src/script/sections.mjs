@@ -22,9 +22,16 @@ export function usableSections(sections) {
   for (const s of sections) {
     const key = String(s?.key || '').trim().toUpperCase();
     const label = String(s?.label || '').trim();
-    // 키는 대문자와 밑줄만. 대본의 `## [KEY]` 를 정규식으로 찾기 때문에
-    // 다른 글자가 섞이면 섹션을 못 찾고 "섹션이 없습니다"로 막힌다.
-    if (!/^[A-Z][A-Z_]*$/.test(key) || !label || seen.has(key)) return null;
+    // 키는 대문자·숫자·밑줄만. 대본의 `## [KEY]` 를 정규식으로 찾기
+    // 때문에 다른 글자가 섞이면 섹션을 못 찾고 "섹션이 없습니다"로 막힌다.
+    //
+    // ⚠️⚠️ 2026-11-30. 전에는 숫자를 안 받았다(`[A-Z][A-Z_]*`). 그래서
+    //    26화의 `DESK1`·`DESK2`·`DESK3` 하나 때문에 **차례 전체가 조용히
+    //    버려지고** 기본 차례로 돌아갔다. 25화에서 첫 키가 HOOK 이 아니라
+    //    같은 일이 났던 바로 그 자리다. 같은 것을 셋 두는 것은 흔하고,
+    //    `## [DESK1]` 은 정규식으로 멀쩡히 찾힌다. 막을 이유가 없었다.
+    //    첫 글자는 여전히 영문이라 `[1]` 같은 키는 그대로 막힌다.
+    if (!/^[A-Z][A-Z0-9_]*$/.test(key) || !label || seen.has(key)) return null;
     seen.add(key);
     out.push({ key, label, note: String(s?.note || '').trim() });
   }

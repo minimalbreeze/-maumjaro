@@ -27,6 +27,7 @@ import {
   allPhotosOf,
   photoCropsOf,
   suitPhotosOf,
+  manyPhotosOf,
 } from './photo-of.mjs';
 import { repaintPrompt, REPAINT_MODEL } from './repaint.mjs';
 import { uniformClause, suitClause } from '../scenes/uniforms.mjs';
@@ -278,6 +279,7 @@ export async function generateImages(prompts, {
   const cropOf = new Map();
   // **정장 사진**의 주소. 여기 든 사진에는 유니폼을 안 입힌다.
   const suitPhotos = new Set();
+  const manyPhotos = new Set();
   if (usePhotos) {
     for (const p of people || []) {
       const name = String(p?.name || '').trim();
@@ -286,6 +288,7 @@ export async function generateImages(prompts, {
         photosOf.set(name, list);
         for (const [url, v] of photoCropsOf(p)) cropOf.set(url, v);
         for (const url of suitPhotosOf(p)) suitPhotos.add(url);
+        for (const url of manyPhotosOf(p)) manyPhotos.add(url);
         // ⚠️ `fromPhoto: true` — 이 표는 **사진에서 그리는 샷에만** 쓰인다
         //    (repaintPrompt). 거기서는 등번호를 요구하지 않는다. "등에 큰
         //    글씨로 42" 는 색이 아니라 **자세 지시**라, 사진이 정한 자세와
@@ -465,10 +468,14 @@ export async function generateImages(prompts, {
           //    시상식 사진에 팀 색 유니폼 문장이 붙으면 둘이 싸워서
           //    **양복 위에 야구 모자**가 씌워지고, 모자가 생기면 거기에
           //    없는 마크(`B`)까지 그려진다. 사진이 옷을 정한다.
+          // ⚠️⚠️ 여럿이 나온 사진도 마찬가지다 (2026-11-30, 26화).
+          //    한 장에 세 팀이 섞여 있는데 한 팀 색을 적으면 셋을 다
+          //    그 색으로 칠하라는 말이 된다. 옷은 사진이 정한다.
           const 정장 = suitPhotos.has(fromPhoto);
+          const 여럿 = manyPhotos.has(fromPhoto);
           prompt = repaintPrompt({ name: who }, null, {
             정장,
-            uniform: 정장 ? suitClause() : uniformOf.get(who) || '',
+            uniform: 여럿 ? '' : 정장 ? suitClause() : uniformOf.get(who) || '',
           });
           reference = ref;
         }

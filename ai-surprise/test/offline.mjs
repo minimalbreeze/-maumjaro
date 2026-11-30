@@ -7296,6 +7296,72 @@ await asyncTest('정장 사진에는 유니폼을 안 입힌다 (24화 "양복 �
   );
 });
 
+await asyncTest('단락 키에 숫자를 써도 차례가 안 버려진다 (26화 DESK1~3)', async () => {
+  // ⚠️⚠️ 2026-11-30. 키 규칙이 `[A-Z][A-Z_]*` 라 숫자를 안 받았다. 그래서
+  //    26화의 DESK1 하나 때문에 **차례 전체가 조용히 버려지고** 기본
+  //    차례로 돌아갔다 — 25화에서 첫 키가 HOOK 이 아니라 똑같이 당한
+  //    자리다. 같은 것이 셋 있는 편은 흔하다.
+  const { usableSections } = await import('../src/script/sections.mjs');
+
+  const 세책상 = usableSections([
+    { key: 'HOOK', label: '훅' },
+    { key: 'DESK1', label: '첫 번째 책상' },
+    { key: 'DESK2', label: '두 번째 책상' },
+    { key: 'DESK3', label: '세 번째 책상' },
+  ]);
+  assert.ok(세책상, '숫자가 든 키 하나 때문에 차례를 통째로 버렸습니다');
+  assert.equal(세책상.length, 4);
+  assert.deepEqual(세책상.map((s) => s.key), ['HOOK', 'DESK1', 'DESK2', 'DESK3']);
+
+  // 첫 글자는 여전히 영문이어야 한다 — `## [1]` 같은 키는 막는다.
+  assert.equal(usableSections([{ key: 'HOOK', label: 'ㄱ' }, { key: '1', label: 'ㄴ' }]), null);
+  assert.equal(usableSections([{ key: 'HOOK', label: 'ㄱ' }, { key: '2ND', label: 'ㄴ' }]), null);
+  // 첫 키가 HOOK 이 아니면 여전히 버린다(25화 교훈).
+  assert.equal(usableSections([{ key: 'GG', label: 'ㄱ' }, { key: 'DESK1', label: 'ㄴ' }]), null);
+});
+
+await asyncTest('여럿이 나온 사진에는 유니폼 문장을 안 붙인다 (26화 세 팀이 한 장에)', async () => {
+  // ⚠️⚠️ 2026-11-30. 26화 주인공 셋이 한 장에 나란히 선 사진을 받았다.
+  //    왼쪽 빨강, 가운데 검정, 오른쪽 주황 — 팀이 셋 다 다르다. 그런데
+  //    사진에서 그리는 샷에는 **한 사람 몫의** 팀 색 문장이 붙으므로,
+  //    그대로 두면 "셋을 다 주황으로 칠해라"가 된다. 24화 정장 사고와
+  //    똑같은 자리다 — 사진이 이미 말하는 것을 글로 다시 적지 않는다.
+  const PO = await import('../src/assets/photo-of.mjs');
+
+  const 사람 = {
+    name: '아무개',
+    team: '한화',
+    photos: [
+      { url: 'https://x/three.jpg', 여럿: true },
+      { url: 'https://x/solo.jpg' },
+    ],
+  };
+  const 여럿들 = PO.manyPhotosOf(사람);
+  assert.ok(여럿들.has('https://x/three.jpg'), '여럿 사진을 못 골라냅니다');
+  assert.ok(!여럿들.has('https://x/solo.jpg'), '혼자 나온 사진까지 여럿으로 봤습니다');
+
+  // 본편과 미리보기가 **둘 다** 꺼야 한다(규칙 28-2).
+  const main = fs.readFileSync(new URL('../src/assets/images.mjs', import.meta.url), 'utf8');
+  assert.ok(main.includes('manyPhotosOf'), '본편이 여럿 사진을 안 읽습니다');
+  assert.ok(/여럿 \? '' :/.test(main), '본편이 여럿 사진에 유니폼을 그대로 붙입니다');
+
+  const { jobs } = RP.repaintJobs([{
+    name: '아무개',
+    team: '한화',
+    number: '13',
+    photos: [
+      { url: 'https://x/three.jpg', 여럿: true },
+      { url: 'https://x/solo.jpg' },
+    ],
+  }]);
+  const 여럿샷 = jobs.find((j) => j.referenceImage === 'https://x/three.jpg');
+  const 혼자샷 = jobs.find((j) => j.referenceImage === 'https://x/solo.jpg');
+  assert.ok(여럿샷 && 혼자샷, '미리보기가 두 샷을 다 만들지 않았습니다');
+  assert.ok(!/orange/i.test(여럿샷.prompt), '여럿 샷에 한 팀 색이 붙었습니다');
+  assert.ok(/orange/i.test(혼자샷.prompt), '혼자 샷에서는 팀 색이 빠지면 안 됩니다');
+  assert.ok(!/\b13\b/.test(여럿샷.prompt), '여럿 샷에 등번호가 붙었습니다');
+});
+
 await asyncTest('미리보기가 본편과 같은 옷을 입힌다 — 안 그러면 미리 볼 이유가 없다', async () => {
   // ⚠️⚠️ 2026-11-26. 24화에서 미리보기 3장은 멀쩡했는데 본편에서
   //    **양복 위에 야구 모자**가 나왔다. 까닭은 간단했다 — 미리보기는

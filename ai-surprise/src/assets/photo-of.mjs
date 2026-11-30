@@ -109,3 +109,28 @@ export function suitPhotosOf(p) {
   }
   return out;
 }
+
+/**
+ * **여럿이 나온 사진**의 주소들. 한 장에 사람이 둘 이상인 사진이다.
+ *
+ * ⚠️⚠️ 2026-11-30. 26화(포수 FA 3인)에서 나왔다. 세 주인공이 한 장에
+ * 나란히 선 사진을 받았는데, 셋의 팀이 전부 다르다 — 빨강·검정·주황.
+ * 그런데 사진에서 그리는 샷에는 늘 **한 사람 몫의** 팀 색 유니폼
+ * 문장이 붙는다(`uniformClause`). 그대로 두면 "전부 주황으로 칠해라"가
+ * 돼서, 24화 정장 사고(`suitPhotosOf`)와 **똑같은 자리**에서 터진다.
+ *
+ * 그래서 이 칸이 붙은 사진에는 **유니폼 문장을 아예 안 붙인다.**
+ * 옷은 사진이 정한다 — 규칙 13 그대로, 사진이 이미 말하고 있는 것을
+ * 글로 다시 적지 않는다.
+ *
+ * ⚠️ 등번호도 같이 빠진다. `fromPhoto` 가 이미 번호를 빼지만(규칙 27),
+ *    여럿 샷은 애초에 "누구의" 번호인지가 없다.
+ */
+export function manyPhotosOf(p) {
+  const out = new Set();
+  for (const row of Array.isArray(p?.photos) ? p.photos : []) {
+    const url = String(row?.url || '').trim();
+    if (/^https?:\/\//.test(url) && row?.여럿 === true) out.add(url);
+  }
+  return out;
+}
