@@ -35,7 +35,12 @@ const GAP = 1.5;   // build.mjs 의 GAP_SEC 과 같아야 한다
 const dur = (f) => Number(execFileSync('ffprobe',
   ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', f],
   { encoding: 'utf8' }).trim());
-const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+/* 유튜브 챕터는 1시간을 넘으면 H:MM:SS 여야 읽는다. 64:33 처럼 분이
+ * 60 을 넘는 표기는 챕터로 안 잡힌다. 2026-11-30 에 발견했고, 그 전에
+ * 올린 1시간 넘는 영상은 전부 뒷부분 챕터가 죽어 있었다. */
+const mmss = (s) => (s >= 3600
+  ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+  : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`);
 const hhmm = (s) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /* 곡을 모은다. 여러 집을 붙인 긴 영상도 같은 방식이다. */
