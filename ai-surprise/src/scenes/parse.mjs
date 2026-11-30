@@ -13,7 +13,12 @@ import { ALL_TAGS, sectionsFor } from '../script/write.mjs';
 import { KIND } from '../model.mjs';
 import { countNarrationChars, secondsForText } from '../narration.mjs';
 
-const SECTION_RE = /^##\s*\[([A-Z_]+)\]\s*(.*)$/;
+// ⚠️⚠️ 2026-11-30. 숫자를 빠뜨려서(`[A-Z_]+`) 26화가 장면 분할에서
+//    떨어졌다. 같은 날 `sections.mjs` 의 키 규칙은 숫자를 받게 고쳤는데
+//    **여기를 같이 안 고쳤다** — 그래서 대본 검사는 통과하고 그 다음
+//    칸에서 "양식에 없는 제목"으로 막혔다. 섹션 키를 읽는 자리가 둘인데
+//    한쪽만 고치면 반대쪽으로 샌다(규칙 17·28-2와 같은 자리).
+const SECTION_RE = /^##\s*\[([A-Z][A-Z0-9_]*)\]\s*(.*)$/;
 // 파서는 **모든** 태그를 읽는다. 어느 태그가 허용되는지는 validateScript 가
 // 판단한다. 파서가 모르는 태그를 만나면 그 문단을 통째로 잃어버리는데,
 // 그건 "쓰면 안 되는 태그"보다 훨씬 조용하고 나쁜 실패다.

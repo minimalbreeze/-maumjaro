@@ -7320,6 +7320,49 @@ await asyncTest('단락 키에 숫자를 써도 차례가 안 버려진다 (26�
   assert.equal(usableSections([{ key: 'GG', label: 'ㄱ' }, { key: 'DESK1', label: 'ㄴ' }]), null);
 });
 
+await asyncTest('숫자가 든 단락 키가 장면 분할까지 끝까지 간다 (26화 DESK1~3)', async () => {
+  // ⚠️⚠️ 2026-11-30. `sections.mjs` 의 키 규칙만 고치고 `parse.mjs` 의
+  //    `SECTION_RE` 를 안 고쳤다. 그래서 **대본 검사는 통과하고** 그 다음
+  //    칸인 장면 분할에서 "양식에 없는 제목"으로 막혔다. 돈은 안 나갔지만
+  //    실행을 한 번 버렸다. 섹션 키를 읽는 자리가 둘이면 **둘 다** 봐야
+  //    한다 — 그래서 이 테스트는 검사만 보지 않고 **장면까지 간다.**
+  const { splitIntoScenes } = await import('../src/scenes/split.mjs');
+  const { validateScript, SPORTS_MINUTES } = await import('../src/script/write.mjs');
+
+  const 차례 = [
+    { key: 'HOOK', label: '훅' },
+    { key: 'DESK1', label: '첫 번째 책상' },
+    { key: 'DESK2', label: '두 번째 책상' },
+  ];
+  const 대본 = [
+    '## [HOOK] 훅',
+    '',
+    '[FACT] 11월 17일에 시장이 열렸습니다.',
+    '[THEORY] 그런데 2주째 조용합니다.',
+    '',
+    '## [DESK1] 첫 번째 책상',
+    '',
+    '[FACT] 올해 128경기를 뛰었어요.',
+    '[THEORY] 좋은 해는 아니었죠.',
+    '',
+    '## [DESK2] 두 번째 책상',
+    '',
+    '[FACT] 88경기를 뛰었습니다.',
+    '[THEORY] 어느 쪽에 도장을 찍으시겠습니까?',
+    '',
+  ].join('\n');
+
+  const 검사 = validateScript(대본, { targetMinutes: SPORTS_MINUTES, kind: 'SPORTS', sections: 차례 });
+  assert.equal(검사.stats.sectionsFound, 3, '대본 검사가 숫자 든 키를 못 찾습니다');
+
+  const split = splitIntoScenes(대본, { kind: 'SPORTS', sections: 차례 });
+  assert.deepEqual(split.problems, [], '장면 분할이 숫자 든 키를 못 읽습니다');
+  const 나온키 = [...new Set(split.scenes.map((s) => s.section))];
+  for (const k of ['HOOK', 'DESK1', 'DESK2']) {
+    assert.ok(나온키.includes(k), `장면에 ${k} 가 없습니다`);
+  }
+});
+
 await asyncTest('여럿이 나온 사진에는 유니폼 문장을 안 붙인다 (26화 세 팀이 한 장에)', async () => {
   // ⚠️⚠️ 2026-11-30. 26화 주인공 셋이 한 장에 나란히 선 사진을 받았다.
   //    왼쪽 빨강, 가운데 검정, 오른쪽 주황 — 팀이 셋 다 다르다. 그런데
