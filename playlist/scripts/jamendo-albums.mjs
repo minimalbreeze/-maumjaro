@@ -55,7 +55,21 @@ const REJECT = [
   [/remix|bootleg|\btheme\b|\(edit|\[.*edit/i, '리믹스·테마·에딧'],
   [/_|audiorecord|^\s*\w{1,2}\s*(\(\d+\))?\s*$/i, '파일명 같은 제목'],
   [/-\s*\d+\s*-|\bproducer\b|\w+\d\s*\(/i,  '번호 조각·프로듀서 크레딧'],
+  [/^\s*\d{1,2}\s*[-.]/,              '앞에 붙은 트랙 번호'],
+  [/\bPART\b\s*\d|\bpt\.?\s*\d/i,    'PART 번호'],
+  [/^[A-Za-z]?\d{5,}$|^[A-Za-z]+\d[A-Za-z0-9]{4,}$/, '파일명 같은 코드'],
+  [/\bsinging\b|\bvocal\b|\bsings\b|\bchoir\b/i, '노래 = 보컬'],
+  [/^\s*\w+\s+\d\s*$/,               '번호 붙은 제목'],
+  /* 널리 아는 곡은 녹음이 CC BY 여도 작곡이 보호된다. 멜로디 주장이
+   * 붙으면 분쟁으로 못 이긴다 — 4집의 It's Beginning to Look a Lot
+   * Like Christmas, 13집의 A Felicidade 가 그랬다. */
+  [/quiet night|corcovado|girl from ipanema|autumn leaves|fly me to the moon|summertime|blue bossa|take five|my funny valentine|amazing grace|greensleeves|canon in d|clair de lune|gymnop|moonlight sonata|fur elise|ave maria|silent night|jingle bell/i,
+    '널리 아는 곡 = 멜로디 주장'],
 ];
+
+/* "아티스트명 - 제목" 꼴은 보통 앨범에서 떼어낸 조각이다. */
+const artistDash = (title, artist) => title.includes(' - ')
+  && artist.toLowerCase().includes(title.split(' - ')[0].trim().toLowerCase());
 
 /* 이미 낸 집에 쓴 곡은 다시 쓰지 않는다. 제목+아티스트로 맞춘다 —
  * 같은 곡이 다른 ID 로 다시 올라와 있는 경우가 있다. */
@@ -94,6 +108,7 @@ for (const q of TERMS) {
       if (dur < 90 || dur > 480) continue;
       if (COPYCAT.find((w) => flat(t.name).includes(` ${w} `))) continue;
       if (REJECT.find(([re_]) => re_.test(t.name))) continue;
+      if (artistDash(t.name, a.artist_name || '')) continue;
       if (/various\s*artist|varios\s*artist/i.test(a.artist_name || '')) continue;
       if (USED.has(`${t.name.trim().toLowerCase()}|${(a.artist_name || '').trim().toLowerCase()}`)) continue;
       pool.set(t.id, { id: t.id, title: t.name, artist: a.artist_name || '미상',
