@@ -71,10 +71,31 @@ export const 지킬표식 = ['id="cpst"', 'id="cppd"'];
 const HTML덩어리 = /<!-- wp:html(?: (?:(?!-->)[\s\S])*)? -->[\s\S]*?<!-- \/wp:html -->/g;
 
 /** 그 덩어리가 **옛 본문 블록**인가. 표식이 없고 쿠팡 코드가 있는 것. */
+/**
+ * 광고 블록이라고 볼 표식.
+ *
+ * ⚠️ **`coupang` 으로 뭉뚱그리면 안 된다**(2026-11-30). K리그·EPL·NBA 중계
+ *    안내 12 편이 `www.coupangplay.com` 을 담고 있는데, 그건 **광고가 아니라
+ *    중계처 안내**다(국내 중계권이 쿠팡플레이다). 뭉뚱그리면 그 12 편의
+ *    중계 안내가 통째로 날아간다.
+ *
+ * ⚠️ 거꾸로 `ads-partners`·`PartnersCoupang` 둘만 보면 **제휴 텍스트 링크를
+ *    놓친다.** 글 7690 이 그렇게 빠져나갔다 — 캐러셀 없이
+ *    `link.coupang.com` 링크 하나와 고지문만 있는 wp:html 블록이었다.
+ *    595 편을 센 뒤 2 편이 남아 눈에 걸렸으니, 세어 보지 않았으면 몰랐다.
+ */
+export const 광고표식 = [
+  'ads-partners.coupang.com',   // 캐러셀 스크립트
+  'PartnersCoupang',            // 캐러셀 초기화
+  'link.coupang.com',           // 제휴 텍스트 링크 (쿠팡플레이와 호스트가 다르다)
+  'coupa.ng/',                  // 제휴 단축 주소
+  '쿠팡 파트너스 활동의 일환',  // 제휴 고지문 — 이 말은 광고에만 쓴다
+];
+
 export function 옛본문블록인가(덩이) {
   const s = String(덩이 || '');
   if (지킬표식.some((표식) => s.includes(표식))) return false;
-  return s.includes('ads-partners.coupang.com') || s.includes('PartnersCoupang');
+  return 광고표식.some((표식) => s.includes(표식));
 }
 
 /** 본문에 옛 블록이 있나. */
