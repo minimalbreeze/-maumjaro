@@ -7203,6 +7203,59 @@ test('"아래": 0 은 "자를 게 없다"는 말이다 — 안 적은 것과 다
   assert.equal(jobs([{ url: 'https://x/e.jpg', 아래: '엉뚱' }])[0].아래, null);
 });
 
+const SH = await import('../src/video/shorts.mjs');
+const FF = await import('../src/video/ffmpeg.mjs');
+
+test('쇼츠 첫 1초에 띄울 한 줄 — 이름이 앞, 숫자가 뒤 (2026-11-30)', () => {
+  // ⚠️⚠️ 운영자: "쇼츠 첫 1초: 첫 화면에 결론 숫자나 질문을 큰 자막으로" /
+  //    "선수 이름을 앞에: 제목과 첫 자막에 김도영 같은 스타 이름을 먼저."
+  const h = (lines, names) => SH.hookLine(lines, { names });
+
+  // 날짜가 아니라 **결론 숫자**를 집는다.
+  //    한때 "11월 17일 트라이아웃" 이 나왔다 — 토막을 통째로 쓰고 앞을 잘라서다.
+  assert.equal(
+    h(['11월 17일 트라이아웃 성적은 4타수 무안타였습니다.'], []),
+    '4타수 무안타'
+  );
+
+  // 이름이 그 구간에 나오면 **맨 앞 줄**에 둔다.
+  assert.equal(h(['김도영은 홈런 45개를 쳤습니다.'], ['김도영']), '김도영\n45개');
+
+  // 그 구간에 안 나오는 이름은 붙이지 않는다 — 속았다고 느낀다.
+  assert.ok(!h(['홈런 45개를 쳤습니다.'], ['김도영']).includes('김도영'));
+
+  // 소수는 **앞 낱말을 하나 데려온다.** 0.224 만 띄우면 무엇인지 모른다.
+  assert.ok(/타율/.test(h(['통산 타율이 0.224입니다.'], [])));
+  // ⚠️ 마침표로 쪼개면 0.224 가 "224" 가 된다. 숫자 사이는 안 자른다.
+  assert.ok(h(['통산 타율이 0.224입니다.'], []).includes('0.224'));
+
+  // 숫자가 없으면 물음을 쓴다.
+  assert.ok(h(['직접 단장이라면 어떻게 하시겠어요?'], []).endsWith('?'));
+
+  // 서술어 꼬리는 뗀다. 큰 글씨에 "였습니다" 가 붙으면 자리만 먹는다.
+  assert.ok(!/(습니다|어요|이고요)$/.test(h(['홈런 45개입니다.'], [])));
+
+  // 한 줄이 너무 길면 안 된다 — 92px 로 그린다.
+  for (const line of h(['야노 마사야는 통산 454경기에 나왔습니다.'], ['야노 마사야']).split('\n')) {
+    assert.ok(line.length <= SH.HOOK_LINE_MAX + 1, `너무 깁니다: ${line}`);
+  }
+});
+
+test('첫머리 띠는 자막 뒤에 얹고 처음 몇 초만 보인다', () => {
+  const args = FF.shortsArgs({
+    videoPath: 'a.mp4', start: 1, duration: 50, subtitlePath: 's.ass',
+    outputPath: 'o.mp4', hookTextPath: 'h.txt', hookFontFile: '/f.ttf',
+  });
+  const vf = args[args.indexOf('-vf') + 1];
+  // 자막(ass) 보다 **뒤에** 와야 띠 위에 자막이 안 찍힌다.
+  assert.ok(vf.indexOf('ass=') < vf.indexOf('h.txt'), '띠가 자막보다 앞에 있습니다');
+  // 처음 몇 초에만 보인다.
+  assert.ok(/enable='lt\(t,/.test(vf), '첫 몇 초로 안 묶여 있습니다');
+  // 마무리 띠(아래)와 자리가 겹치면 안 된다.
+  assert.ok(FF.HOOK_BAR_TOP + FF.HOOK_BAR_HEIGHT < 1920 - FF.OUTRO_BAR_HEIGHT - 120,
+    '첫머리 띠가 마무리 띠와 겹칩니다');
+});
+
 await asyncTest('정장 사진에는 유니폼을 안 입힌다 (24화 "양복 위에 야구 모자")', async () => {
   // ⚠️⚠️ 2026-11-26. 시상식 사진을 그림으로 바꾸는데 팀 색 유니폼 문장이
   //    같이 붙어서, 모델이 **양복 위에 빨간 야구 모자**를 씌웠다. 모자가

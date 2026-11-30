@@ -279,6 +279,39 @@ export function outroFilters({ textPath, fontFile, duration, seconds = OUTRO_SEC
   ];
 }
 
+/**
+ * ⚠️⚠️ **첫 1초에 큰 글씨를 띄운다** (2026-11-30 운영자 지시).
+ *
+ *   "쇼츠 첫 1초: 첫 화면에 결론 숫자나 질문을 큰 자막으로 넣고,
+ *    0초부터 바로 말하기. 바로 넘기는 비율을 61%에서 40%대로 낮추는 게 목표야."
+ *
+ * 말은 이미 0초부터 나온다 — 쇼츠는 문장 머리에서 자르기 때문이다
+ * (2026-11-30 실측: 1편의 첫 무음이 3.14초, 2편이 0.63초 지점).
+ * 모자란 것은 **눈에 들어오는 것**이었다. 나레이션 자막은 아래쪽에
+ * 작게 깔려서, 소리를 끄고 넘기는 사람에게는 아무것도 안 보인다.
+ *
+ * 그래서 마무리 띠(outroFilters)와 **같은 방식**으로 첫머리에 띠를
+ * 하나 더 덮는다. 영상을 이어 붙이지 않으니 길이도 소리도 안 건드린다.
+ *
+ * 왜 위쪽인가 — 나레이션 자막이 아래에 깔린다. 같은 자리에 두면
+ * 첫 줄과 겹쳐 둘 다 못 읽는다.
+ * 왜 글씨가 마무리보다 큰가 — 이 글자 하나가 엄지를 멈추는 일을 한다.
+ */
+export const HOOK_SECONDS = 1.4;
+export const HOOK_BAR_HEIGHT = 300;
+export const HOOK_BAR_TOP = 300;
+
+export function hookFilters({ textPath, fontFile, seconds = HOOK_SECONDS, width = 1080 }) {
+  const on = `lt(t,${Number(seconds).toFixed(3)})`;
+  const y = HOOK_BAR_TOP;
+  return [
+    `drawbox=x=0:y=${y}:w=${width}:h=${HOOK_BAR_HEIGHT}:color=black@0.78:t=fill:enable='${on}'`,
+    `drawtext=expansion=none:fontfile='${escapeFilterPath(fontFile)}':` +
+      `textfile='${escapeFilterPath(textPath)}':fontcolor=white:fontsize=92:` +
+      `line_spacing=22:x=(w-text_w)/2:y=${y + 60}:enable='${on}'`,
+  ];
+}
+
 export function shortsArgs({
   videoPath,
   audioPath = null,
@@ -292,6 +325,9 @@ export function shortsArgs({
   // 마무리 띠. 둘 다 있어야 붙인다.
   outroTextPath = null,
   outroFontFile = null,
+  // 첫머리 띠. 둘 다 있어야 붙인다.
+  hookTextPath = null,
+  hookFontFile = null,
 }) {
   const filters = [
     // 세로 화면을 채우도록 키운 뒤 가운데를 자른다.
@@ -299,6 +335,10 @@ export function shortsArgs({
     `crop=${width}:${height}`,
   ];
   if (subtitlePath) filters.push(`ass=${escapeFilterPath(subtitlePath)}`);
+  // 첫머리 띠도 자막 **뒤에** 얹는다. 앞에 두면 자막이 띠 위에 찍힌다.
+  if (hookTextPath && hookFontFile) {
+    filters.push(...hookFilters({ textPath: hookTextPath, fontFile: hookFontFile, width }));
+  }
   // 자막 **뒤에** 얹는다. 앞에 두면 자막이 띠 위에 겹쳐 찍힌다.
   if (outroTextPath && outroFontFile) {
     filters.push(...outroFilters({

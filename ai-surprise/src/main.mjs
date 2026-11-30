@@ -60,7 +60,7 @@ import { loadTracks, pickTrack, mixArgs, attributionText } from './audio/bgm.mjs
 import { modelFor, DEFAULT_IMAGE_MODEL, createClient as createReplicate } from './assets/replicate.mjs';
 import { FORMATS, buildAss, buildCues, renderSrt } from './video/subtitle.mjs';
 import { buildTimeline } from './video/plan.mjs';
-import { pickShorts } from './video/shorts.mjs';
+import { pickShorts, hookLine } from './video/shorts.mjs';
 import { cmdLogo } from './logo.mjs';
 import { renderTimeline, renderShort, probe } from './video/render.mjs';
 import {
@@ -2210,6 +2210,14 @@ async function cmdVideo(flags) {
         format: FORMATS.shorts,
         range: { start: s.start, end: s.end },
       });
+      // ⚠️ 첫 1초에 띄울 한 줄 (2026-11-30 운영자). 그 구간의 나레이션에서
+      //    결론 숫자나 물음을 뽑고, 이 편에 나오는 사람 이름을 맨 앞에 둔다.
+      const 구간줄 = buildCues(scenes, { range: { start: s.start, end: s.end } })
+        .map((c) => c.text)
+        .filter(Boolean);
+      const 훅 = hookLine(구간줄, {
+        names: (research.people || []).map((p) => p?.name).filter(Boolean),
+      });
       const out = await renderShort(s, {
         // 완성본이 아니라 자막 없는 중간 영상에서 자른다. 완성본에서 자르면
         // 가로 자막이 깨진 채 깔리고 그 위에 쇼츠 자막이 또 얹힌다.
@@ -2222,6 +2230,7 @@ async function cmdVideo(flags) {
         prefix: fileSlug(research.title),
         // 쇼츠 끝에 붙일 한 줄. 끝이 뚝 끊기면 보고 나서 할 일이 없다.
         outro: outroLineFor(research),
+        hook: 훅,
       });
       const si = await probe(out);
       log.ok(`쇼츠 ${s.rank}: ${si.width}x${si.height}, ${si.duration.toFixed(1)}초 — ${out}`);

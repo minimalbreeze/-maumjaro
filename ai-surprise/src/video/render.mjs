@@ -198,6 +198,10 @@ export async function renderShort(short, {
   // +1 이었던 이유다 — 보고 나서 무엇을 하라는 말이 없었다.
   outro = null,
   outroFontFile = CARD_FONT_FILE,
+  // ⚠️ 첫 1초에 띄울 큰 글씨 한 줄 (2026-11-30 운영자 지시).
+  //    "첫 화면에 결론 숫자나 질문을 큰 자막으로." 넘기는 비율을 낮추는 자리다.
+  hook = null,
+  hookFontFile = CARD_FONT_FILE,
 }) {
   await requireFfmpeg();
   fs.mkdirSync(workDir, { recursive: true });
@@ -219,6 +223,13 @@ export async function renderShort(short, {
     fs.writeFileSync(path.join(workDir, outroName), outroText + '\n', 'utf8');
   }
 
+  let hookName = null;
+  const hookText = String(hook || '').trim();
+  if (hookText) {
+    hookName = `${stem}-훅.txt`;
+    fs.writeFileSync(path.join(workDir, hookName), hookText + '\n', 'utf8');
+  }
+
   const outputName = `${stem}.mp4`;
   await runFfmpeg(
     shortsArgs({
@@ -231,6 +242,8 @@ export async function renderShort(short, {
       fps,
       outroTextPath: outroName,
       outroFontFile: outroName ? outroFontFile : null,
+      hookTextPath: hookName,
+      hookFontFile: hookName ? hookFontFile : null,
     }),
     { cwd: workDir }
   );
