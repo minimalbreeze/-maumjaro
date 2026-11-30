@@ -340,7 +340,7 @@ function baseLoop(art, seconds) {
   ].join(',');
 
   ff([...src, '-vf', vf, '-r', String(fps),
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
     // 루프 전체에 키프레임 하나. 이어붙이려면 맨 앞에만 있으면 된다.
     '-g', String(Math.round(seconds * fps)), '-keyint_min', String(Math.round(seconds * fps)),
     '-sc_threshold', '0', '-an', loop]);
@@ -389,7 +389,10 @@ function render(loop, audio, tracks, marks, out, scrim) {
 
   ff(['-stream_loop', '-1', '-i', loop, '-i', audio, '-i', lockup,
     '-filter_complex', fc, '-map', '[v]', '-map', '1:a', '-shortest',
-    '-r', String(fps), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+    /* crf 18 + stillimage (2026-11-30). 85인치에서 그라데이션이 계단으로
+     * 보인다는 제보를 받고 쟀다. 원본이 PSNR 32.6 / SSIM 0.978 로 정지
+     * 화면치고 낮았다. 벽·하늘·눈처럼 매끄러운 면이 많아 crf 21 로는 모자란다. */
+    '-r', String(fps), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out]);
 }
 
