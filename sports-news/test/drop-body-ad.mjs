@@ -67,5 +67,38 @@ console.log('\n[4] 하단 바만 있는 글은 건드리지 않는다');
   ok('null 을 돌려준다', 옛블록빼기(글) === null);
 }
 
+console.log('\n[5] 여는 주석에 속성이 붙어 있어도 찾는다');
+{
+  // ⚠️ 2026-11-30 에 실제로 터진 모양이다. 사이트의 595 편이 '쿠파스' 라는
+  //    패턴에서 떼어 넣은 것이라 여는 주석에 메타데이터가 붙어 있었고,
+  //    속성 없는 꼴만 찾던 정규식이 **전부를 못 보고** "뺄 블록이 없습니다"
+  //    로 조용히 끝났다. 닷새 동안 광고가 나간 이유다.
+  const 속성옛 = [
+    '<!-- wp:html {"metadata":{"categories":[],"patternName":"core/block/637","name":"쿠파스"}} -->',
+    '<script src="https://ads-partners.coupang.com/g.js"></script>',
+    '<script>',
+    '    new PartnersCoupang.G({"id":872203,"trackingCode":"AF3646181","subId":null,"template":"carousel","width":"100%","height":"140"});',
+    '</script>',
+    '<br>"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다"',
+    '<iframe src="https://coupa.ng/ciwQYr" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" browsingtopics></iframe>',
+    '<!-- /wp:html -->',
+  ].join('\n');
+
+  ok('속성 붙은 옛 블록을 찾는다', 옛블록있나([문단, 속성옛, 문단].join('\n\n')));
+
+  const a = 옛블록빼기([문단, 속성옛, 문단].join('\n\n'));
+  ok('뺀다', a !== null && !옛블록있나(a));
+  ok('쿠팡 흔적이 남지 않는다', a !== null && !a.includes('coupang') && !a.includes('coupa.ng'));
+  ok('제휴 고지문도 같이 빠진다', a !== null && !a.includes('쿠팡 파트너스 활동의 일환'));
+  ok('본문 문단은 그대로다', a !== null && a.includes(문단));
+
+  // 속성이 붙은 하단 바·블프 배너는 **여전히 건너뛴다.** 표식으로 가르는
+  // 규칙은 그대로이고, 속성을 받게 한 것이 그 규칙을 느슨하게 하지 않는다.
+  const 속성바 = 바.replace('<!-- wp:html -->', '<!-- wp:html {"x":1} -->');
+  const 속성블프 = 블프.replace('<!-- wp:html -->', '<!-- wp:html {"x":1} -->');
+  ok('속성 붙은 하단 바는 건너뛴다', !옛블록있나([문단, 속성바].join('\n\n')));
+  ok('속성 붙은 블프 배너는 건너뛴다', !옛블록있나([문단, 속성블프].join('\n\n')));
+}
+
 console.log(`\n  ${통과}개 통과${실패 ? ` · ${실패}개 실패` : ''}`);
 if (실패) process.exit(1);
