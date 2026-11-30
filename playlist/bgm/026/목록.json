@@ -235,15 +235,6 @@
       "source": "https://www.jamendo.com/track/1300022"
     },
     {
-      "file": "jamendo-1260994.mp3",
-      "title": "Music For Comfortable Floating Senses PART1",
-      "artist": "Ambient Samurai - Ichiro NAKAGAWA",
-      "recorded": "",
-      "license": "CC BY",
-      "credit": "Music For Comfortable Floating Senses PART1 — Ambient Samurai - Ichiro NAKAGAWA (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/1260994",
-      "source": "https://www.jamendo.com/track/1260994"
-    },
-    {
       "file": "jamendo-1553933.mp3",
       "title": "Quiet progression, constant rise in battery volume",
       "artist": "bestmade",
@@ -395,7 +386,88 @@
       "license": "CC BY",
       "credit": "Coffee — Dom Sith (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/2004611",
       "source": "https://www.jamendo.com/track/2004611"
+    },
+    {
+      "file": "jamendo-880039.mp3",
+      "title": "Mirrors",
+      "artist": "Louigi Verona",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Mirrors — Louigi Verona (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/880039",
+      "source": "https://www.jamendo.com/track/880039"
+    },
+    {
+      "file": "jamendo-2124780.mp3",
+      "title": "Windows (alternativ mix)",
+      "artist": "Christian Zell",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Windows (alternativ mix) — Christian Zell (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/2124780",
+      "source": "https://www.jamendo.com/track/2124780"
+    },
+    {
+      "file": "jamendo-172162.mp3",
+      "title": "the party (the alien who fells alien with the aliens)",
+      "artist": "Stefano Pagliai",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "the party (the alien who fells alien with the aliens) — Stefano Pagliai (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/172162",
+      "source": "https://www.jamendo.com/track/172162"
+    },
+    {
+      "file": "jamendo-878365.mp3",
+      "title": "la-la",
+      "artist": "thegreenroom",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "la-la — thegreenroom (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/878365",
+      "source": "https://www.jamendo.com/track/878365"
+    },
+    {
+      "file": "jamendo-868925.mp3",
+      "title": "Native Land - Родина",
+      "artist": "Alexandr Fedorov",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Native Land - Родина — Alexandr Fedorov (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/868925",
+      "source": "https://www.jamendo.com/track/868925"
+    },
+    {
+      "file": "jamendo-1156004.mp3",
+      "title": "Chasm",
+      "artist": "Herman Arvokas",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Chasm — Herman Arvokas (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/1156004",
+      "source": "https://www.jamendo.com/track/1156004"
+    },
+    {
+      "file": "jamendo-1377693.mp3",
+      "title": "Eliminate and restart",
+      "artist": "London Sadness",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Eliminate and restart — London Sadness (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/1377693",
+      "source": "https://www.jamendo.com/track/1377693"
+    },
+    {
+      "file": "jamendo-1261706.mp3",
+      "title": "09Lloremos (Con Focus)",
+      "artist": "Cretor",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "09Lloremos (Con Focus) — Cretor (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/1261706",
+      "source": "https://www.jamendo.com/track/1261706"
+    },
+    {
+      "file": "jamendo-1339048.mp3",
+      "title": "Universe Focused On You",
+      "artist": "DJ Frankie Holmes",
+      "recorded": "",
+      "license": "CC BY",
+      "credit": "Universe Focused On You — DJ Frankie Holmes (CC BY) · Provided by Jamendo · https://www.jamendo.com/track/1339048",
+      "source": "https://www.jamendo.com/track/1339048"
     }
   ],
-  "note": "jamendo-albums.mjs(우회 경로)로 받았다. /tracks 색인 장애 때문에 연주곡 필터와 밝기 게이트를 못 걸었다 — 보컬이 섞여 있을 수 있다. 제목으로만 걸러냈다."
+  "note": "jamendo-albums.mjs 로 받았다 — /tracks 색인 장애 때 쓴 우회 경로라 연주곡 필터와 밝기 게이트가 걸리지 않았다. 보컬이 섞여 있을 수 있다."
 }
