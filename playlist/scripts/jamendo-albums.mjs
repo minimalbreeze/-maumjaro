@@ -17,7 +17,7 @@
 // (ccnc/ccnd/ccsa 파라미터는 이 엔드포인트에서 무시된다).
 //
 // 평소 경로가 살아나면 fetch-music.mjs 를 쓴다. 이건 비상용이다.
-import { mkdirSync, writeFileSync, existsSync, createWriteStream } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, createWriteStream, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
@@ -36,7 +36,9 @@ if (!CID) { console.error('\n❌ JAMENDO_CLIENT_ID 환경변수가 없습니다.
 
 /* 앨범 이름으로 찾는다. 태그는 이 엔드포인트에서 안 먹는다. */
 const TERMS = val('--terms',
-  'lofi,lo-fi,chillhop,beats,chill,downtempo,mellow,groove,night,study,relax,jazzy,smooth,tape'
+  'lofi,lo-fi,chillhop,beats,chill,downtempo,mellow,groove,night,study,relax,jazzy,smooth,tape,'
+  + 'dream,rain,calm,quiet,slow,warm,late,soft,evening,coffee,window,room,sleep,focus,'
+  + 'piano,keys,vinyl,dust,haze,fog,moon,city,street,walk,drift,float,blue,amber'
 ).split(',').map((s) => s.trim()).filter(Boolean);
 
 /* 제목 거르개. fetch-music.mjs 의 COPYCAT_WORDS 와 같은 뜻이다 —
@@ -46,6 +48,27 @@ const COPYCAT = ['type beat', 'typebeat', 'free beat', 'reprod', 'prod', 'prod b
   'drake', 'post malone', 'travis scott', 'weeknd', 'kendrick', 'j cole', 'eminem',
   'kanye', 'rihanna', 'beyonce', 'bruno mars', 'dua lipa', 'billie eilish', 'ariana',
   'taylor swift', 'ed sheeran', 'justin bieber', 'doja cat', 'nicki minaj'];
+/* 제목만 보고 걸러내는 것들. 26집 1차 수집에서 52곡 중 19곡이 여기 걸렸다.
+ * 평소 경로에는 연주곡·인기순 필터가 있어서 이런 것이 안 올라왔다. */
+const REJECT = [
+  [/feat\.|\bft\b/i,                   '피처링 = 보컬'],
+  [/remix|bootleg|\btheme\b|\(edit|\[.*edit/i, '리믹스·테마·에딧'],
+  [/_|audiorecord|^\s*\w{1,2}\s*(\(\d+\))?\s*$/i, '파일명 같은 제목'],
+  [/-\s*\d+\s*-|\bproducer\b|\w+\d\s*\(/i,  '번호 조각·프로듀서 크레딧'],
+];
+
+/* 이미 낸 집에 쓴 곡은 다시 쓰지 않는다. 제목+아티스트로 맞춘다 —
+ * 같은 곡이 다른 ID 로 다시 올라와 있는 경우가 있다. */
+const USED = new Set();
+for (const f of readdirSync(join(ROOT, 'bgm'), { withFileTypes: true })) {
+  if (!f.isDirectory() || f.name === VOL) continue;
+  const lf = join(ROOT, 'bgm', f.name, '목록.json');
+  if (!existsSync(lf)) continue;
+  for (const t of JSON.parse(readFileSync(lf, 'utf8')).tracks || []) {
+    USED.add(`${(t.title || '').trim().toLowerCase()}|${(t.artist || '').trim().toLowerCase()}`);
+  }
+}
+
 const flat = (s) => ` ${String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()} `;
 
 const get = async (u) => {
@@ -69,8 +92,10 @@ for (const q of TERMS) {
       if (!t.audiodownload_allowed) continue;
       const dur = Number(t.duration || 0);
       if (dur < 90 || dur > 480) continue;
-      const bad = COPYCAT.find((w) => flat(t.name).includes(` ${w} `));
-      if (bad) continue;
+      if (COPYCAT.find((w) => flat(t.name).includes(` ${w} `))) continue;
+      if (REJECT.find(([re_]) => re_.test(t.name))) continue;
+      if (/various\s*artist|varios\s*artist/i.test(a.artist_name || '')) continue;
+      if (USED.has(`${t.name.trim().toLowerCase()}|${(a.artist_name || '').trim().toLowerCase()}`)) continue;
       pool.set(t.id, { id: t.id, title: t.name, artist: a.artist_name || '미상',
         album: a.name, dur, url: t.audiodownload });
       add += 1;
