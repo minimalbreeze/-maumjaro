@@ -2227,9 +2227,28 @@ async function cmdVideo(flags) {
       const 구간줄 = buildCues(scenes, { range: { start: s.start, end: s.end } })
         .map((c) => c.text)
         .filter(Boolean);
-      const 훅 = hookLine(구간줄, {
-        names: (research.people || []).map((p) => p?.name).filter(Boolean),
-      });
+      // ⚠️⚠️ 2026-12-01. 자동으로 뽑은 한 줄이 틀릴 때가 있다 — 27화에서
+      //    "김도영 / 200억에서" 가 나왔다. 200억은 원태인 값인데 그 구간에
+      //    김도영이 두 번 나와서다. 구간 요약을 코드가 하는 한 완벽할 수
+      //    없으므로, **기획 파일에서 손으로 덮어쓰는 길**을 둔다.
+      //      "shorts_hooks": { "5": "200억에서\n시작합니다" }
+      //    순위(1부터)를 키로 적는다. 빈 문자열이면 그 쇼츠는 띠 없이 간다.
+      //    적지 않은 쇼츠는 그대로 자동이다.
+      //    ⚠️⚠️ 키는 **구간의 단락**으로 적는 쪽이 안전하다("HOLE→PRICE").
+      //       순위는 다시 렌더할 때마다 바뀔 수 있다 — 27화에서 실제로
+      //       2·4·5번이 서로 자리를 바꿔, 손으로 적은 자막이 엉뚱한 구간에
+      //       붙었다. 순위 키도 그대로 받지만 단락 키를 먼저 본다.
+      const 손으로 = research?.shorts_hooks || {};
+      const 단락키 = (s.sections || []).join('→');
+      const 찾기 = [단락키, String(s.rank)].find((k) =>
+        k && Object.prototype.hasOwnProperty.call(손으로, k));
+      const 적은것 = 찾기 ? String(손으로[찾기] ?? '') : null;
+      const 훅 = 적은것 !== null
+        ? 적은것
+        : hookLine(구간줄, {
+            names: (research.people || []).map((p) => p?.name).filter(Boolean),
+          });
+      if (적은것 !== null) log.info(`쇼츠 ${s.rank}(${단락키}) 첫 자막은 기획 파일에 적은 것을 씁니다`);
       const out = await renderShort(s, {
         // 완성본이 아니라 자막 없는 중간 영상에서 자른다. 완성본에서 자르면
         // 가로 자막이 깨진 채 깔리고 그 위에 쇼츠 자막이 또 얹힌다.

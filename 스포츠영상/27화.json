@@ -172,5 +172,13 @@
     }
    ]
   }
- ]
+ ],
+ "shorts_hooks": {
+  "HOOK→FIRST→SECOND": "원칙 깬 두 번\n둘 다 우승",
+  "SECOND→RULE": "나성범\n6년 150억",
+  "CLOCK→HOLE": "양현종 뒤가\n비어 있다",
+  "HOLE→PRICE": "원태인\n5년 연속 3점대",
+  "PRICE→ROOM": "200억에서\n시작합니다",
+  "ROOM→ASK": "같은 기자\n8일 만에 뒤집혔다"
+ }
 }
