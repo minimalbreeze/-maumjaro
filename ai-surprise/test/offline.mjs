@@ -7447,6 +7447,36 @@ await asyncTest('썸네일은 자막 없는 원본 그림에서 뽑는다 (26화
   assert.ok(moments.every((m) => m.shotId), '샷 id 를 안 돌려줍니다 — 원본 그림을 못 찾습니다');
 });
 
+await asyncTest('S급·A급·km 을 철자로 안 읽는다 (27화)', async () => {
+  // ⚠️ 2026-12-01. 27화 대본 검사가 "읽기가 정해지지 않은 영어 (S, km, A, B)"
+  //    를 잡았다. PRONOUNCE 는 **대문자 약어 두 글자 이상** 전용이라 한 글자나
+  //    소문자가 못 들어간다. 그래서 LETTER_WORDS 를 따로 뒀다.
+  const SP = await import('../src/audio/speech.mjs');
+
+  assert.equal(SP.speechText('S급 FA는 다릅니다.'), '에스급 에프에이는 다릅니다.');
+  assert.equal(SP.speechText('최고 140km대 중후반입니다.'), '최고 백사십 킬로대 중후반입니다.');
+  assert.equal(SP.speechText('A급이나 B급으로는 어렵습니다.'), '에이급이나 비급으로는 어렵습니다.');
+
+  // ⚠️ `A등급`(FA 보상 등급)과 `A급`(평가 표현)은 다른 말이다. 섞이면 안 된다.
+  assert.equal(SP.speechText('A등급 선수에 S급 FA까지'), '에이등급 선수에 에스급 에프에이까지');
+
+  // ⚠️ km 은 **앞에서 띄운다.** 안 띄우면 "백사십킬로대" 로 붙어 읽힌다.
+  assert.ok(SP.LETTER_WORDS.get('km').startsWith(' '), 'km 앞을 안 띄웠습니다');
+
+  // 대본 검사도 이제 이 말들을 경고하지 않는다.
+  const { spokenSentences } = await import('../src/script/spoken.mjs');
+  const { validateScript, SPORTS_MINUTES } = await import('../src/script/write.mjs');
+  assert.ok(typeof spokenSentences === 'function');
+  const 차례 = [{ key: 'HOOK', label: '훅' }, { key: 'PRICE', label: '값' }];
+  const md = [
+    '## [HOOK] 훅', '', '[FACT] S급 FA는 다릅니다.', '[THEORY] 그럴까요?', '',
+    '## [PRICE] 값', '', '[FACT] 최고 140km대 중후반입니다.', '[THEORY] 빠르진 않죠.', '',
+  ].join('\n');
+  const c = validateScript(md, { targetMinutes: SPORTS_MINUTES, kind: 'SPORTS', sections: 차례 });
+  const 영어경고 = c.warnings.filter((w) => w.includes('읽기가 정해지지 않은 영어'));
+  assert.deepEqual(영어경고, [], `아직 경고합니다: ${영어경고[0] || ''}`);
+});
+
 await asyncTest('여럿이 나온 사진에는 유니폼 문장을 안 붙인다 (26화 세 팀이 한 장에)', async () => {
   // ⚠️⚠️ 2026-11-30. 26화 주인공 셋이 한 장에 나란히 선 사진을 받았다.
   //    왼쪽 빨강, 가운데 검정, 오른쪽 주황 — 팀이 셋 다 다르다. 그런데

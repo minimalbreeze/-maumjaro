@@ -1,4 +1,4 @@
-import { PRONOUNCE, SUBTITLE_SPELLING, FA_GRADE } from '../audio/speech.mjs';
+import { PRONOUNCE, SUBTITLE_SPELLING, FA_GRADE, LETTER_WORDS } from '../audio/speech.mjs';
 
 // 대본이 **귀로 들을 때** 자연스러운지 본다.
 //
@@ -180,6 +180,8 @@ export function latinSpots(sentences) {
     const text = String(raw);
     let look = text;
     for (const k of FA_GRADE.keys()) look = look.split(k).join('');
+    // 같은 까닭으로 LETTER_WORDS 도 뺀다 — 읽기가 이미 정해져 있다.
+    for (const k of LETTER_WORDS.keys()) look = look.split(k).join('');
     const hits = [
       ...new Set((look.match(/[A-Za-z]{1,}/g) || []).filter((w) => !known.has(w.toLowerCase()))),
     ];

@@ -233,6 +233,30 @@ export const FA_GRADE = new Map([
   ['C등급', '씨등급'],
 ]);
 
+/**
+ * 영문 한 글자나 소문자 단위가 한글에 붙어 있는 말 (2026-12-01, 27화).
+ *
+ * `FA_GRADE` 와 같은 일을 하지만 뜻이 다르다 — 저쪽은 FA 보상 등급이고
+ * 여기는 그 밖의 것이다. 한 맵에 섞으면 나중에 읽는 사람이 헷갈린다.
+ *
+ * ⚠️ PRONOUNCE 에는 못 넣는다. 거기는 **대문자 약어 두 글자 이상** 전용이라
+ *    테스트가 `/^[A-Z]{2,5}$/` 로 지킨다. 'S' 한 글자나 소문자 'km' 은 못 들어간다.
+ * ⚠️ 한글 꼬리까지 묶어서 적는다. 'S' 만 적으면 문장 속 모든 S 가 바뀐다.
+ * ⚠️ **바꾸는 그 자리에서 띄운다.** 숫자를 한글로 바꾼 뒤라 "백사십km대" 가
+ *    되는데, 여기서 안 띄우면 "백사십킬로대" 로 붙어 읽힌다.
+ */
+export const LETTER_WORDS = new Map([
+  // 27화. 기사가 'S급 FA' 라고 쓰고 우리도 그대로 적는다. 자막은 S급이 눈에 익다.
+  // ⚠️ `A등급`(FA 보상 등급)과 `A급`(평가 표현)은 **다른 말**이다. FA_GRADE 가
+  //    먼저 돌아 '에이등급' 으로 바뀌므로 여기 'A급' 과 부딪히지 않는다.
+  ['S급', '에스급'],
+  ['A급', '에이급'],
+  ['B급', '비급'],
+  ['C급', '씨급'],
+  // 27화. '최고 140km대 중후반'. 야구 중계는 '킬로' 라고 읽는다.
+  ['km', ' 킬로'],
+]);
+
 const READ_AS_ONE = new Map([
   ['그 경기를', '그경기를'],
   ['그 경기에', '그경기에'],
@@ -304,6 +328,7 @@ export function speechText(text) {
   out = joinNumberUnits(out);
 
   for (const [from, to] of FA_GRADE) out = out.split(from).join(to);
+  for (const [from, to] of LETTER_WORDS) out = out.split(from).join(to);
   for (const [from, to] of PRONOUNCE) out = out.split(from).join(to);
   for (const [from, to] of READ_AS_ONE) out = out.split(from).join(to);
   for (const [from, to] of READ_BREAK) out = out.split(from).join(to);
