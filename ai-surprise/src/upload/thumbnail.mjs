@@ -218,6 +218,13 @@ export function pickThumbnailMoments(scenes, { count = 3, minGap = 20 } = {}) {
         mood: scene.mood || 'mystery',
         section: scene.section || '',
         person: String(shot.person || '').trim(),
+        // ⚠️⚠️ 2026-12-01. **글자 카드는 썸네일로 안 쓴다.** 27화 세 번째
+        //    썸네일이 검은 글자 카드로 나왔다 — 썸네일은 그 위에 큰 글자를
+        //    얹는 자리라 글자 위에 글자가 겹친다. 선수 얼굴도 없다.
+        //    카드 샷에도 `person` 이 붙어 있어서(S15-2 가 김도영이었다)
+        //    "사람 있는 샷" 으로 세어지고 있었다. 가려내는 자리는
+        //    `card_text` 가 차 있고 `image_prompt` 가 빈 것이다.
+        card: Boolean(String(shot.card_text || '').trim()),
         // ⚠️ 2026-11-30. 샷 id 를 같이 돌려준다. 이게 있어야 `assets/S01-2.png`
         //    를 찾아 **자막 없는 원본 그림**에서 썸네일을 뽑는다.
         shotId: String(shot.shot_id || '').trim(),
@@ -234,12 +241,14 @@ export function pickThumbnailMoments(scenes, { count = 3, minGap = 20 } = {}) {
   //    샷** 이야기다. 26화에서 주인공 셋이 나란히 선 가장 센 샷이 10초
   //    지점이라 이 줄에 걸려 통째로 버려졌고, 대신 마스크로 얼굴이 가린
   //    포수 샷이 뽑혔다. 사람이 든 샷은 앞뒤를 훨씬 느슨하게 본다.
-  const usable = list.filter((x) =>
+  const 그림만 = list.filter((x) => !x.card);
+  const 쓸것 = 그림만.length ? 그림만 : list;
+  const usable = 쓸것.filter((x) =>
     x.person
       ? x.at > total * 0.02 && x.at < total * 0.97
       : x.at > total * 0.08 && x.at < total * 0.92
   );
-  const pool = usable.length ? usable : list;
+  const pool = usable.length ? usable : 쓸것;
 
   // ⭐ 사람이 있는 샷이 먼저다. 그다음이 분위기, 그다음이 시각.
   const order = (a, b) =>

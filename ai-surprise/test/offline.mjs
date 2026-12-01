@@ -7437,6 +7437,30 @@ await asyncTest('썸네일은 자막 없는 원본 그림에서 뽑는다 (26화
   const 앞샷 = TH.pickThumbnailMoments(긴편, { count: 1 });
   assert.equal(앞샷[0].shotId, 'S01-2', '사람이 든 앞쪽 샷을 버렸습니다');
 
+  // ⚠️⚠️ 글자 카드는 썸네일로 안 쓴다 — 썸네일이 그 위에 큰 글자를 얹는
+  //    자리라 글자 위에 글자가 겹치고, 선수 얼굴도 없다. 27화에서 카드
+  //    샷에도 person 이 붙어 있어 "사람 있는 샷" 으로 세어졌다.
+  const 카드섞임 = [];
+  카드섞임.push({ duration: 12, mood: 'calm', section: 'HOOK',
+    shots: [{ shot_id: 'S01-1', duration: 6 },
+            { shot_id: 'S01-2', duration: 6, person: '김도영', card_text: '같은 기자, 8일 사이' }] });
+  for (let i = 2; i <= 8; i += 1) {
+    카드섞임.push({ duration: 16, mood: 'calm', section: 'MID',
+      shots: [{ shot_id: `S${i}-1`, duration: 16, person: '원태인' }] });
+  }
+  const 뽑힌것 = TH.pickThumbnailMoments(카드섞임, { count: 3, minGap: 1 });
+  assert.ok(!뽑힌것.some((m) => m.shotId === 'S01-2'), '글자 카드를 썸네일로 골랐습니다');
+
+  // 카드밖에 없으면 그래도 빈손으로 돌려주지 않는다.
+  const 전부카드 = [
+    { duration: 20, mood: 'calm', section: 'HOOK',
+      shots: [{ shot_id: 'C1-1', duration: 20, card_text: '표' }] },
+    { duration: 20, mood: 'calm', section: 'MID',
+      shots: [{ shot_id: 'C2-1', duration: 20, card_text: '표' }] },
+  ];
+  assert.equal(TH.pickThumbnailMoments(전부카드, { count: 2, minGap: 1 }).length, 2,
+    '카드뿐인 편에서 썸네일을 하나도 안 만듭니다');
+
   // 샷 id 가 있어야 그림을 찾는다.
   const moments = TH.pickThumbnailMoments([
     { duration: 20, mood: 'tension', section: 'HOOK',
