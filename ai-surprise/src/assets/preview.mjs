@@ -99,9 +99,12 @@ export function previewJobs(kind, { models = ['schnell'], people = [] } = {}) {
   const jobs = [];
   for (const scene of previewScenesFor(kind)) {
     const reference = photoOf.get(String(scene.person || '').trim()) || null;
+    // ⚠️ 본편과 같은 길을 탄다(규칙 28-2) — 사람이 없는 샷에는 사람 규칙을
+    //    안 붙인다. 미리보기 장면은 전부 사람이 나오므로 `person` 으로 본다.
     const prompt = composeImagePrompt(scene.content, null, {
       kind,
       likeness: Boolean(reference),
+      people: Boolean(String(scene.person || '').trim()),
     });
     if (reference) {
       jobs.push({
@@ -167,6 +170,7 @@ export function previewStyleJobs(kind, { people = [] } = {}) {
         kind,
         likeness: Boolean(reference),
         paint: cand.paint,
+        people: Boolean(String(scene.person || '').trim()),
       }),
     });
   }

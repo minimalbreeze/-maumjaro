@@ -4806,7 +4806,21 @@ await asyncTest('설계한 샷이 사람 이름을 달고 나온다', async () =
   assert.equal(out.shots[0].person, '김도영', '앞뒤 공백을 안 털었습니다');
   assert.equal(out.shots[1].person, '');
   assert.ok(out.shots[0].image_prompt.includes('reference photograph'));
-  assert.ok(out.shots[1].image_prompt.includes('an invented character'));
+  // ⚠️⚠️ 2026-12-02 에 뒤집혔다. 전에는 **빈 더그아웃 샷에도** "사람을
+  //    지어내라"(`an invented character`) 가 붙었다. 그게 27화 S11-4 에서
+  //    모델이 비율 깨진 선수를 그려 넣은 까닭이다 — 사람 규칙 6,652자에
+  //    사람을 가리키는 말이 25번 들어 있었다.
+  //    이제 **이 편의 사람이 안 잡히는 샷에는 사람 이야기를 아예 안 한다**
+  //    (규칙 13: 금지가 아니라 말하지 않는 쪽).
+  assert.ok(!out.shots[1].image_prompt.includes('an invented character'),
+    '사람 없는 샷에 "사람을 지어내라" 가 붙었습니다');
+  assert.ok(!/\bhis\b/.test(out.shots[1].image_prompt), '사람 없는 샷에 사람 규칙이 남았습니다');
+  // 사람이 나오는 샷은 그대로 다 붙는다.
+  assert.ok(out.shots[0].image_prompt.includes('one seventh'), '사람 샷에서 비율 규칙이 빠졌습니다');
+  assert.ok(
+    out.shots[0].image_prompt.length > out.shots[1].image_prompt.length * 2,
+    `사람 없는 샷이 안 짧아졌습니다 (${out.shots[0].image_prompt.length} vs ${out.shots[1].image_prompt.length})`
+  );
 });
 
 test('미리보기 모드가 이미지 토큰 확인을 거친다', () => {
@@ -7508,6 +7522,51 @@ await asyncTest('3시즌은 "세 시즌" 이다. 그런데 2026시즌은 한자�
   // ⚠️ **`타수` 는 고유어가 아니다.** 야구 중계는 "사 타수 무안타" 라고 읽는다.
   //    숫자+단위가 늘 고유어인 것은 아니라서, 대본에 나와 귀로 걸린 것만 더한다.
   assert.ok(!r('4타수 무안타였습니다.').includes('네'), '타수가 고유어로 갔습니다');
+});
+
+await asyncTest('사람 없는 샷에는 사람 규칙을 안 붙인다 (27화 "비율이 완전 다른 영상")', async () => {
+  // ⚠️⚠️ 2026-12-02. 27화 S11-4 는 "미트와 손목만 보인다" 로 설계됐는데
+  //    모델이 **안 시킨 사람**을 그려 넣었고 비율이 깨졌다. 효성님:
+  //    "갑자기 선수 비율이 완전 다른 영상이 들어 있다".
+  //    까닭은 프롬프트였다 — 8,090자 중 장면 설명이 276자(3.4%)뿐이고
+  //    고정 문구에 사람을 가리키는 말이 23번 들어 있었다.
+  const V = await import('../src/scenes/visuals.mjs');
+
+  // 두 문구가 갈라져 있다.
+  assert.ok(V.SPORTS_STYLE_NO_PEOPLE, '사람 없는 샷용 문구가 없습니다');
+  assert.ok(
+    V.SPORTS_STYLE_NO_PEOPLE.length * 3 < V.SPORTS_STYLE_SUFFIX.length,
+    `덜어낸 게 너무 적습니다 (${V.SPORTS_STYLE_NO_PEOPLE.length} vs ${V.SPORTS_STYLE_SUFFIX.length})`
+  );
+
+  // 사람을 가리키는 말이 남아 있으면 모델이 사람을 그린다.
+  const 사람말 = /\b(pitcher|batter|catcher|fielder|athlete|his|he)\b/gi;
+  assert.deepEqual(V.SPORTS_STYLE_NO_PEOPLE.match(사람말), null,
+    `사람 없는 샷 문구에 사람 말이 남았습니다: ${(V.SPORTS_STYLE_NO_PEOPLE.match(사람말) || []).join(', ')}`);
+  assert.ok((V.SPORTS_STYLE_SUFFIX.match(사람말) || []).length > 10, '사람 샷에서 규칙이 빠졌습니다');
+
+  // ⚠️ 화풍과 구도는 **양쪽에 다** 있어야 한다. 빈 구장도 같은 결이어야
+  //    한다(규칙 1: 한 편 안에서 결이 달라지면 안 된다).
+  for (const 조각 of ['hand-painted 2D anime illustration', 'unhurried composition']) {
+    assert.ok(V.SPORTS_STYLE_NO_PEOPLE.includes(조각), `사람 없는 샷에 "${조각}" 이 빠졌습니다`);
+    assert.ok(V.SPORTS_STYLE_SUFFIX.includes(조각), `사람 샷에 "${조각}" 이 빠졌습니다`);
+  }
+
+  // composeImagePrompt 가 실제로 갈라 쓴다.
+  const 장면 = 'an empty dugout bench with a catchers mitt resting on it';
+  const 사람있음 = V.composeImagePrompt(장면, 'present', { kind: 'SPORTS', people: true });
+  const 사람없음 = V.composeImagePrompt(장면, 'present', { kind: 'SPORTS', people: false });
+  assert.ok(사람없음.length * 2 < 사람있음.length, '사람 없는 샷이 안 짧아졌습니다');
+  // ⚠️ "얼굴을 지어내라" 는 줄도 사람을 부른다. 같이 빠져야 한다.
+  assert.ok(!사람없음.includes('an invented character'), '사람 없는 샷에 "지어내라" 가 붙었습니다');
+  assert.ok(사람있음.includes('an invented character'), '사람 샷에서 "지어내라" 가 빠졌습니다');
+  // 장면 설명의 몫이 커진다 — 그게 이 변경의 목적이다.
+  assert.ok(장면.length / 사람없음.length > (장면.length / 사람있음.length) * 2,
+    '장면 설명의 비중이 안 커졌습니다');
+
+  // ⚠️ 미리보기도 같은 길을 탄다(규칙 28-2).
+  const pv = fs.readFileSync(new URL('../src/assets/preview.mjs', import.meta.url), 'utf8');
+  assert.ok(/people: Boolean\(String\(scene\.person/.test(pv), '미리보기가 본편과 다른 길을 탑니다');
 });
 
 await asyncTest('물결표 범위를 "에서" 로 읽고 한 꼴로 맞춘다 (2026-12-02)', async () => {

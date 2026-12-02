@@ -218,7 +218,23 @@ export const SPORTS_PAINT_KEY = '지브리';
 /** 그림체 문장. */
 export const SPORTS_PAINT = SPORTS_PAINT_CANDIDATES[SPORTS_PAINT_KEY].paint;
 
-export const SPORTS_STYLE_SUFFIX =
+/**
+ * 그림체 — **사람이 없어도 늘 붙는다.**
+ *
+ * ⚠️⚠️ 2026-12-02 에 `SPORTS_STYLE_SUFFIX` 를 셋으로 쪼갰다. 27화에서
+ *    "미트와 손목만 보인다" 로 설계한 샷(S11-4)에 모델이 **안 시킨 사람**을
+ *    그려 넣었고, 그 사람의 비율이 깨졌다. 효성님: "갑자기 선수 비율이
+ *    완전 다른 영상이 들어 있다".
+ *
+ *    까닭은 프롬프트였다 — 전체 8,090자 중 **장면 설명이 276자(3.4%)** 고
+ *    나머지 7,814자가 고정 문구인데, 그 안에 `figure`·`player`·`pitcher`
+ *    같은 말이 **23번** 나온다. 사람이 없는 샷에까지 사람 규칙을 들이부으니
+ *    모델이 "야구 + 사람" 으로 읽고 사람을 만들어 넣었다.
+ *
+ *    이제 **사람이 나오는 샷에만** 사람 규칙을 붙인다. 규칙 13 과 같은
+ *    정신이다 — 없는 것을 금지로 막는 대신, 애초에 말하지 않는다.
+ */
+const SPORTS_PAINT_PART =
   // ── 2D 만화다. 3D 렌더가 아니다 (2026-11-03 운영자 지시) ──
   //
   // 3화·4화에서 **머리가 몸보다 큰 대머리 인형**이 나왔다. 운영자 말로
@@ -257,7 +273,15 @@ export const SPORTS_STYLE_SUFFIX =
   // 한 샷만 결이 달라도 거기서 눈이 걸린다.
   'every picture in this series shares one look: the same hand-painted ' +
   '2D film-animation finish, the same muted palette, the same line weight, ' +
-  'never switching to another medium or rendering style mid-series, ' +
+  'never switching to another medium or rendering style mid-series, ';
+
+/**
+ * 사람 규칙 — 비율·머리카락·얼굴·머리 방향·동작·프레이밍·유니폼·좌우.
+ *
+ * **사람이 나오는 샷에만 붙는다**(2026-12-02). 사람이 없는 샷에 붙이면
+ * 모델이 사람을 그려 넣는다. 위 주석 참고.
+ */
+const SPORTS_PEOPLE_PART =
   // ── 비율 ──
   // 'oversized head on small body' 를 쓰다가 아기 인형이 나왔다.
   // 어른 비율을 숫자로 못 박는다. 비율은 말로 두면 반드시 흐려진다.
@@ -579,7 +603,13 @@ export const SPORTS_STYLE_SUFFIX =
   //
   //    그래서 마크 이야기를 아예 안 한다. 모자는 **한 색으로 칠한 천**이다.
   'the cap is plain fabric in one solid colour all over, the front and ' +
-  'the sides the same, nothing printed or stitched on it, ' +
+  'the sides the same, nothing printed or stitched on it, ';
+
+/**
+ * 구도와 표면 — **사람이 없어도 늘 붙는다.**
+ * 여백·배경·민무늬는 빈 구장 샷에도 그대로 필요하다.
+ */
+const SPORTS_FRAME_PART =
   'unhurried composition with room around the subject, ' +
   // ⚠️ 'soft depth' 도 렌즈 말이다. 같이 바꾼다.
   'the stadium or dugout behind painted with care in flatter colour than ' +
@@ -590,6 +620,16 @@ export const SPORTS_STYLE_SUFFIX =
   //    repaint.mjs 에서 같은 결론에 이미 도달했는데 여기엔 안 옮겼다.
   'every surface is painted plain and unmarked: the uniform, the wall and ' +
   'the ground carry colour and texture only';
+
+/** 사람이 나오는 샷. 지금까지와 같다. */
+export const SPORTS_STYLE_SUFFIX =
+  `${SPORTS_PAINT_PART}, ${SPORTS_PEOPLE_PART}, ${SPORTS_FRAME_PART}`;
+
+/**
+ * 사람이 **안 나오는** 샷 — 빈 더그아웃, 장비, 전광판, 글자 카드.
+ * 사람 규칙을 통째로 뺀다. 그만큼 장면 설명의 몫이 커진다.
+ */
+export const SPORTS_STYLE_NO_PEOPLE = `${SPORTS_PAINT_PART}, ${SPORTS_FRAME_PART}`;
 
 /**
  * 참조 사진이 **없는** 샷에 붙이는 줄.
@@ -1437,7 +1477,7 @@ export function buildVisualsPrompt(scene, { item = null, totalScenes = 0 } = {})
 }
 
 /** 완성된 이미지 프롬프트. 내용 + 고정 스타일 + 금지 목록. */
-export function composeImagePrompt(content, era = null, { kind = null, likeness = false, paint = null, uniform = '' } = {}) {
+export function composeImagePrompt(content, era = null, { kind = null, likeness = false, paint = null, uniform = '', people = true } = {}) {
   // AI가 문장을 마침표로 끝내 줄 때가 있고 아닐 때가 있다. 그대로 이으면
   // "...a single empty bench.. documentary reenactment still" 처럼 점이 두 개
   // 찍힌다. 실행 #5의 프롬프트 절반이 이랬다.
@@ -1455,7 +1495,12 @@ export function composeImagePrompt(content, era = null, { kind = null, likeness 
   const isTale = kind === KIND.TALE;
   const isSports = kind === KIND.SPORTS;
   const fixed = isTale || isSports;
-  let style = isTale ? TALE_STYLE_SUFFIX : isSports ? SPORTS_STYLE_SUFFIX : STYLE_SUFFIX;
+  // ⚠️⚠️ 2026-12-02. 스포츠 샷은 **사람이 나오느냐**로 갈린다. 사람이
+  //    없는 샷에 사람 규칙 6,652자를 들이부으면 모델이 사람을 그려 넣는다 —
+  //    27화 S11-4 가 그랬다("미트와 손목만" 이라 했는데 비율 깨진 선수 등장).
+  //    사람 없는 샷은 1,181자라 장면 설명의 몫이 6배가 된다.
+  const sportsStyle = people ? SPORTS_STYLE_SUFFIX : SPORTS_STYLE_NO_PEOPLE;
+  let style = isTale ? TALE_STYLE_SUFFIX : isSports ? sportsStyle : STYLE_SUFFIX;
   // 그림체만 갈아 끼운다. 사람 규칙(비율·머리카락·얼굴·프레이밍·유니폼)은
   // 그대로 둔다 — 그게 바뀌면 무엇 때문에 달라졌는지 가를 수가 없다.
   if (isSports && paint && paint !== SPORTS_PAINT) {
@@ -1463,7 +1508,9 @@ export function composeImagePrompt(content, era = null, { kind = null, likeness 
   }
   // 사진을 받아 둔 사람이면 닮게 그리라고 하고, 아니면 지어내라고 한다.
   // 두 줄을 같이 붙이면 서로 반대라 모델이 하나를 버린다.
-  if (isSports) {
+  // ⚠️ 닮음/지어냄 줄도 **사람이 있을 때만** 붙인다. 사람 없는 샷에
+  //    "얼굴을 지어내라" 는 말이 들어가면 그 자체가 사람을 부른다.
+  if (isSports && people) {
     style += `, ${likeness ? SPORTS_LIKENESS_CLAUSE : SPORTS_INVENTED_CLAUSE}`;
   }
   let negative = isSports ? `${NEGATIVE_SUFFIX}, ${SPORTS_NEGATIVE_EXTRA}` : NEGATIVE_SUFFIX;
@@ -1778,6 +1825,14 @@ export function mergeVisuals(
             // 있으면 샷의 글에서 이름을 찾는다(personOfShot). 그 이름으로
             // 구단 표를 찾아 유니폼과 등번호를 **코드가** 적는다.
             uniform: 입을것,
+            // ⚠️⚠️ 2026-12-02. **이 편의 사람이 안 잡히면 사람 규칙을 뺀다.**
+            //    27화 S11-4 가 "미트와 손목만 보인다" 로 설계됐는데 모델이
+            //    비율 깨진 선수를 그려 넣었다. 고정 문구 6,652자에 사람을
+            //    가리키는 말이 25번 들어 있었기 때문이다.
+            //    규칙 16 과 같은 자리다 — "위 사람 중 누구도 아닌 장면이면
+            //    사람을 아예 뺀다. 모르는 사람을 그리느니 사람 없는 화면이
+            //    낫다." 그 말대로 **말하지 않는 쪽**으로 간다(규칙 13).
+            people: Boolean(who),
           }),
       image_prompt_content: cardText ? '' : 설명(d, 입을것),
       video_prompt: d.video_prompt ? d.video_prompt.trim() : '',
