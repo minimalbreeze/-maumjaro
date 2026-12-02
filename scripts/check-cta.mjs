@@ -51,6 +51,7 @@ function expectKind(u) {
   if (/^\/match\//.test(u)) return 'match';
   if (/^\/happiness\//.test(u)) return 'happy';
   if (/^\/emotion\//.test(u)) return 'emotion';
+  if (/^\/ganji\//.test(u)) return 'ganji';
   return 'etc';
 }
 
