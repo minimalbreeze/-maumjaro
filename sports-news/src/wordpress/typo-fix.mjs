@@ -3087,6 +3087,54 @@ export const 바로잡기 = [
     이유: '글 10721. 사진을 넣는다 (미디어 25837)',
     글: [10721],
   },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🔨 지금 무엇이 바뀌고 있나</h2>',
+    맞는:
+      '<!-- wp:image {"id":25857,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/kia-1t6bg4-mx0k6ddm.jpg" alt="시설 개선 공사가 진행 중인 광주-KIA챔피언스필드" class="wp-image-25857"/></a><figcaption class="wp-element-caption">새 단장에 들어간 광주-KIA챔피언스필드 (사진: 엑스포츠뉴스) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🔨 지금 무엇이 바뀌고 있나</h2>',
+    이유: '글 25856. 사진을 넣는다 (미디어 25857)',
+    글: [25856],
+  },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🔄 쇼트 2위를 프리에서 뒤집었습니다</h2>',
+    맞는:
+      '<!-- wp:image {"id":25859,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/nhk-1dt425-mx0km2qw.jpg" alt="NHK 트로피 여자 싱글 시상대에 선 지바 모네 신지아 유영" class="wp-image-25859"/></a><figcaption class="wp-element-caption">왼쪽부터 지바 모네·신지아·유영 (사진: AP=연합뉴스) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🔄 쇼트 2위를 프리에서 뒤집었습니다</h2>',
+    이유: '글 25862. 시상대 사진을 넣는다 (미디어 25859)',
+    글: [25862],
+  },
+  {
+    틀린: "<!-- wp:heading -->\n<h2>⚾ 하이라이트는 '두파민 매치'였습니다</h2>",
+    맞는:
+      "<!-- wp:image {\"id\":25871,\"sizeSlug\":\"large\",\"linkDestination\":\"custom\"} -->\n<figure class=\"wp-block-image size-large\"><a href=\"https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo\" rel=\"nofollow\"><img src=\"https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/2026-1irvyg-mx0l71b9.jpg\" alt=\"잠실야구장에서 열린 2026 곰들의 모임 두파민 매치\" class=\"wp-image-25871\"/></a><figcaption class=\"wp-element-caption\">잠실에서 열린 마지막 곰들의 모임 (사진: 두산 베어스) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n" +
+      "<!-- wp:heading -->\n<h2>⚾ 하이라이트는 '두파민 매치'였습니다</h2>",
+    이유: '글 25870. 사진을 넣는다 (미디어 25871)',
+    글: [25870],
+  },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🏆 결승 결과 — 정수빈 4-2 승, 시즌 2승째 (상금 랭킹 1위)</h2>',
+    맞는:
+      '<!-- wp:image {"id":25874,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/pba-lpba-lpba-isotcm-mx125xxs-scaled.jpg" alt="휴온스 PBA-LPBA 챔피언십 LPBA 결승에서 우승한 정수빈" class="wp-image-25874"/></a><figcaption class="wp-element-caption">LPBA 결승에서 우승한 정수빈 (사진: PBA) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🏆 결승 결과 — 정수빈 4-2 승, 시즌 2승째 (상금 랭킹 1위)</h2>',
+    이유: '글 23755. LPBA 우승 사진을 넣는다 (미디어 25874)',
+    글: [23755],
+  },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🤔 김호령은 아직 고민 중입니다</h2>',
+    맞는:
+      '<!-- wp:image {"id":25908,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/fa-kia-zztq57-mx1t4rjn.jpg" alt="FA 자격을 얻은 KIA 타이거즈 외야수 김호령" class="wp-image-25908"/></a><figcaption class="wp-element-caption">김호령 (사진: KIA 타이거즈 제공) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🤔 김호령은 아직 고민 중입니다</h2>',
+    이유: '글 16558. 김호령 사진 (미디어 25908)',
+    글: [16558],
+  },
+  {
+    틀린: '<!-- wp:heading -->\n<h2>🎁 김태군은 다음 날 팬 행사에서 한 시간을 흔들었습니다</h2>',
+    맞는:
+      '<!-- wp:image {"id":25909,"sizeSlug":"large","linkDestination":"custom"} -->\n<figure class="wp-block-image size-large"><a href="https://apps.apple.com/kr/app/%ED%8E%98%EC%9D%B4%EB%93%9C%EC%BA%A0/id6818920687?ct=wiki-photo" rel="nofollow"><img src="https://wiki.minimalbreeze.com/wp-content/uploads/2026/11/fa-kia-1wr2me-mx1t9pu6.jpg" alt="FA 자격을 얻은 KIA 타이거즈 포수 김태군" class="wp-image-25909"/></a><figcaption class="wp-element-caption">김태군 (사진: KIA 타이거즈 제공) · 누르면 내가 만든 사진 정리 앱 페이드캠으로 갑니다</figcaption></figure>\n<!-- /wp:image -->\n\n' +
+      '<!-- wp:heading -->\n<h2>🎁 김태군은 다음 날 팬 행사에서 한 시간을 흔들었습니다</h2>',
+    이유: '글 16558. 김태군 사진 (미디어 25909)',
+    글: [16558],
+  },
 ];
 
 // **표에 넣지 않은 것들도 적어 둔다.** 다음에 또 후보로 올라올 때 다시
