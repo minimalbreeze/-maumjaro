@@ -22,7 +22,7 @@
 ## 시작점
 
 - [맘운자로 홈](https://maumjaro.minimalbreeze.com/): 감정을 고르고 주사를 놓는 앱 본체(JavaScript로 그려진다)
-- [전체 목록](https://maumjaro.minimalbreeze.com/guide/): 감정·MBTI·타로·별자리·띠 콘텐츠 219장의 입구. 앱 소개와 FAQ도 여기 있다
+- [전체 목록](https://maumjaro.minimalbreeze.com/guide/): 감정·MBTI·타로·별자리·띠 콘텐츠 280장의 입구. 앱 소개와 FAQ도 여기 있다
 ## 행복의 기원 읽기 7장
 
 서은국 『행복의 기원』(21세기북스, 2014 · 10주년 개정판 2024)의 주장을 요약하고 맘운자로의 읽기를
@@ -150,6 +150,15 @@
 - [닭띠 (십이지 酉)](https://maumjaro.minimalbreeze.com/animal/rooster/): 분명함 · 할 말은 하고 마는 사람
 - [개띠 (십이지 戌)](https://maumjaro.minimalbreeze.com/animal/dog/): 의리 · 한 번 믿으면 끝까지 가는 사람
 - [돼지띠 (십이지 亥)](https://maumjaro.minimalbreeze.com/animal/pig/): 너그러움 · 손해 봐도 사람을 먼저 챙기는 사람
+
+## 육십갑자 60가지
+
+천간 10글자와 지지 12글자를 짝지은 60가지. 60년마다 돌아오고, 그 해가 환갑이다.
+간지가 바뀌는 기준은 1월 1일이 아니라 입춘(양력 2월 4일 전후)이다.
+각 페이지는 그 간지인 해(1900~2060)와 그 해에 태어난 사람의 나이만 다룬다 —
+그 해에 무슨 일이 있었는지 같은 것은 쓰지 않았다.
+
+- [육십갑자 60가지](https://maumjaro.minimalbreeze.com/ganji/): 간지로 출생연도 찾기. 60가지 전체 표
 
 ## 인용 안내
 

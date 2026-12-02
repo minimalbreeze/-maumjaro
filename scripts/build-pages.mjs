@@ -172,6 +172,7 @@ function pageKind(url) {
   if (/^\/mbti\//.test(url)) return 'mbti';
   if (/^\/match\//.test(url)) return 'match';
   if (/^\/happiness\//.test(url)) return 'happy';
+  if (/^\/ganji\//.test(url)) return 'ganji';
   // 감정은 광고에서는 안 쓰이지만(adsAllowed 가 거른다) 계측에서는 가장 중요하다.
   // 2026-11-27 실측에서 CTR 이 연도의 50~100배였다(`배신감` 10.3% vs `2016년 띠` 0.1%).
   if (/^\/emotion\//.test(url)) return 'emotion';
@@ -1387,6 +1388,12 @@ ${fairPlay}
       });
     }
   }
+
+  // ---------- 간지 60장 + 허브 (/ganji/) ----------
+  // ganjiOf · GAN · ZHI_KO · animalNoun 이 이 스코프에 살아 있어서 여기서 부른다.
+  // 밖으로 빼면 간지 계산을 두 벌로 만들게 된다 — 두 벌을 두면 한쪽이 썩는다.
+  ganjiHub({ ganjiOf, ZHI_KO, GAN, CHINESE_ZODIAC });
+  ganjiPages({ ganjiOf, CHINESE_ZODIAC, ZHI_KO, GAN, animalNoun });
 }
 
 // 궁합 페이지.
@@ -1855,6 +1862,254 @@ ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
 }
 
 // 전체 목록 페이지 — 크롤러가 66장을 한 번에 발견하는 입구
+// ---------- 간지 60장 (/ganji/) ----------
+//
+// 2026-12-02 효성님 "년초에 운세랑 사주에 사람들이 몰릴 텐데 준비해야 하지 않을까?"
+//
+// 근거는 실측이다. 간지로 연도를 찾는 검색이 꾸준히 눌리는데 받을 페이지가 없었다.
+//   2026-11-15  `계미생 년도`   노출 13   CTR 30.8%
+//   2026-12-01  `경신생 년도`   노출  5   CTR 20%
+//   2026-12-01  `경인년 연도`   노출  9   CTR 11.1%
+//   2026-12-01  `갑신년 년도`   노출 14   CTR 7.1%
+// 같은 주에 `2004년생 띠`는 노출 1,708 에 CTR 0.1% 다. **긴 꼬리가 60배 잘 눌린다.**
+// 연초에는 2027년이 정미년이라 `정미년`이 그 긴 꼬리의 머리가 된다.
+//
+// ⚠️ **큰 볼륨 쿼리(`2027년 운세`·`신년운세`)는 쫓지 않는다.** 순위가 낮아 0.1% 다.
+//    노리는 것은 `정미년`·`붉은 양의 해`처럼 이미 눌리고 있는 모양이다.
+//
+// ⚠️⚠️ **유사도를 설계 단계에서 갈라 놨다.** 연도 97장에서 60년 쌍이 97.2% 같았던
+//    적이 있다(2026-11-16). 간지 60장은 그보다 더 쉽게 닮는다 — 천간 10 × 지지 12 를
+//    글로 풀면 60장이 같은 문장이 된다. 그래서:
+//    · **본문의 중심을 연도와 나이로 둔다.** 60장이 전부 다른 값을 갖는 유일한 축이다
+//    · **지지의 시간·방위를 쓰지 않는다.** 띠 페이지(/animal/goat/)가 이미 답하고,
+//      여기 넣으면 같은 띠를 쓰는 간지 5장이 서로 똑같아진다. 링크만 건다
+//    · 글자 풀이는 짧게 두고 **같은 글자를 쓰는 다른 간지 목록**으로 갈라 준다
+//
+// ⚠️ 전통 값과 계산으로 나오는 값만 쓴다. 천간의 오행·색, 지지의 띠, 60년 주기는
+//    전부 정해진 값이다. 그 해에 무슨 일이 있었는지 같은 것은 한 줄도 쓰지 않는다
+//    (로또 13장·『행복의 기원』 7장에 걸어 둔 선과 같다).
+function ganjiPages({ ganjiOf, CHINESE_ZODIAC, ZHI_KO, GAN, animalNoun }) {
+  const FROM = 1900, TO = 2060;           // 간지마다 2~3개가 들어온다
+  const LINK_FROM = 1936, LINK_TO = 2032; // 연도 페이지가 있는 범위만 링크한다
+  const REF = Number(today().slice(0, 4));
+
+  const GAN_ROMAN = { 갑: 'gap', 을: 'eul', 병: 'byeong', 정: 'jeong', 무: 'mu', 기: 'gi', 경: 'gyeong', 신: 'sin', 임: 'im', 계: 'gye' };
+  const ZHI_ROMAN = { 자: 'ja', 축: 'chuk', 인: 'in', 묘: 'myo', 진: 'jin', 사: 'sa', 오: 'o', 미: 'mi', 신: 'sin', 유: 'yu', 술: 'sul', 해: 'hae' };
+  // 천간의 음양 — 순번이 홀수면 양, 짝수면 음. 전통이 정한 값이다(saju-data.js 와 같다).
+  const yinYang = (i) => (i % 2 === 0 ? '양' : '음');
+
+  // 1900~2060 안에서 그 간지인 해를 전부 찾는다. 60년마다 한 번이라 2~3개다.
+  function yearsOfGanji(han) {
+    const out = [];
+    for (let y = FROM; y <= TO; y++) if (ganjiOf(y).han === han) out.push(y);
+    return out;
+  }
+
+  for (let i = 0; i < 60; i++) {
+    const y0 = 1984 + i;              // 1984 = 갑자년. 거기서 60개를 한 바퀴 돈다
+    const gj = ganjiOf(y0);
+    const ganIdx = GAN.findIndex((g) => g.h === gj.gan.h);
+    const slug = `${GAN_ROMAN[gj.gan.ko]}${ZHI_ROMAN[ZHI_KO[gj.z.zhi]]}`;
+    const url = `/ganji/${slug}/`;
+    const name = `${gj.ko}년`;                 // 계미년
+    const saeng = `${gj.ko}생`;                // 계미생
+    const years = yearsOfGanji(gj.han);
+    const animal = animalNoun(gj.z);           // 양
+    const prev = years[0] - 60, next = years[years.length - 1] + 60;
+    // 육십갑자에서 몇 번째인지, 그리고 앞뒤 간지. 60장이 전부 다른 값이라
+    // 유사도를 가르는 데도 쓰인다.
+    const order = i + 1;
+    const before = ganjiOf(1984 + ((i + 59) % 60));
+    const after = ganjiOf(1984 + ((i + 1) % 60));
+    const slugOf = (g) => `/ganji/${GAN_ROMAN[g.gan.ko]}${ZHI_ROMAN[ZHI_KO[g.z.zhi]]}/`;
+
+    // ---------- 연도 표 ----------
+    // 여기가 이 페이지의 심장이다. `계미생 년도` 같은 검색이 바로 이 표를 찾는다.
+    const rows = years.map((y) => {
+      const age = REF - y;
+      const linked = y >= LINK_FROM && y <= LINK_TO;
+      const cell = linked ? `<a href="/animal/year/${y}/">${y}년생</a>` : `${y}년생`;
+      const ageText = y > REF ? '아직 오지 않은 해' : `만 ${age}세`;
+      return `<tr><td>${cell}</td><td>${ageText}</td><td>${esc(gj.z.name)}</td></tr>`;
+    }).join('');
+
+    const yearList = years.map((y) => `${y}년`).join(' · ');
+
+    // ---------- 연도별 나이 이정표 ----------
+    // ⚠️ 유사도를 가르는 **주된 장치**다. 처음 만들었을 때 60장이 중앙 81.1% ·
+    //    최대 91.3% 로 나왔다(행운번호 13장과 같은 수준). 글자 풀이가 천간 10가지 ·
+    //    지지 12가지뿐이라 문장이 돌려 쓰이는 게 원인이었다.
+    //    연도 97장에서 97.2% → 88.0% 를 만든 것과 같은 방법을 쓴다 — **나이는
+    //    연도마다 전부 어긋나는 값**이라, 연도별로 이정표를 깔면 본문의 대부분이
+    //    그 간지에만 있는 숫자가 된다.
+    // ⚠️ 칠순·팔순 같은 전통 명칭은 안 쓴다. 세는 나이로 쇠기도 해서 헷갈린다.
+    //    환갑만 예외인데, 그건 간지가 돌아오는 해라는 뜻이 60갑자의 정의 그 자체다.
+    const milestones = years.map((y) => {
+      // ⚠️ 살아 계실 수 없는 해에는 이정표를 깔지 않는다. 1907년생에게 "만 100세는
+      //    2007년"을 늘어놓으면 읽는 사람에게 아무 뜻이 없고, 글이 기계가 찍은
+      //    것처럼 보인다. 연도 표에는 그대로 남긴다 — 그 해가 그 간지인 건 사실이다.
+      if (y < REF - 110) {
+        return `
+<h3>${y}년생 ${esc(saeng)}</h3>
+<p>${y}년도 ${esc(name)}입니다. ${REF}년 기준 만 ${REF - y}세가 됩니다.</p>`;
+      }
+      const marks = [];
+      for (let a = 10; a <= 100; a += 10) {
+        if (y + a < FROM || y + a > 2120) continue;
+        const note = a === 60 ? ` — 환갑. 이 해가 다시 <strong>${esc(name)}</strong>입니다` : '';
+        const when = y + a > REF ? '' : ' (지났습니다)';
+        marks.push(`<tr><td>만 ${a}세</td><td><strong>${y + a}년</strong>${when}</td><td>${note}</td></tr>`);
+      }
+      const now = y <= REF
+        ? `<p>${REF}년 기준 <strong>만 ${REF - y}세</strong>입니다.</p>`
+        : `<p>${y}년은 아직 오지 않았습니다. ${y - REF}년 뒤입니다.</p>`;
+      return `
+<h3>${y}년생 ${esc(saeng)}</h3>
+${now}
+<table>
+  <thead><tr><th>만 나이</th><th>해당 연도</th><th></th></tr></thead>
+  <tbody>${marks.join('')}</tbody>
+</table>`;
+    }).join('');
+
+    // ---------- 같은 글자를 쓰는 다른 간지 ----------
+    // 60장을 가르는 둘째 축. 천간이 같은 6개, 지지가 같은 5개가 매번 다른 조합이다.
+    const sameGan = [];
+    const sameZhi = [];
+    for (let k = 0; k < 60; k++) {
+      const o = ganjiOf(1984 + k);
+      if (o.han === gj.han) continue;
+      const osl = `/ganji/${GAN_ROMAN[o.gan.ko]}${ZHI_ROMAN[ZHI_KO[o.z.zhi]]}/`;
+      if (o.gan.h === gj.gan.h) sameGan.push(`<a href="${osl}">${o.ko}년</a>`);
+      if (o.z.zhi === gj.z.zhi) sameZhi.push(`<a href="${osl}">${o.ko}년</a>`);
+    }
+
+    const body = `
+<h2>${esc(name)}은 몇 년생인가요?</h2>
+<p><strong>${esc(yearList)}</strong>입니다. 간지는 <strong>60년마다</strong> 한 바퀴를 돌기 때문에 ${esc(name)}도 60년에 한 번씩 돌아옵니다. 바로 앞은 ${prev}년이었고, 다음은 <strong>${next}년</strong>입니다.</p>
+<table>
+  <thead><tr><th>출생연도</th><th>${REF}년 나이</th><th>띠</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+<p class="k">${years[years.length - 1]}년 1월에 태어났다면 ${esc(name)}이 아니라 앞 해의 <a href="${slugOf(ganjiOf(years[years.length - 1] - 1))}">${esc(ganjiOf(years[years.length - 1] - 1).ko)}년</a>입니다. 간지는 입춘(2월 4일 전후)에 바뀝니다.</p>
+
+<h2>${esc(saeng)}의 나이</h2>
+<p>환갑(만 60세)은 <strong>태어난 해의 간지가 그대로 돌아오는 해</strong>라는 뜻입니다. 60갑자의 정의가 그렇습니다.</p>
+${milestones}
+
+<h2>${esc(gj.ko)}라는 두 글자</h2>
+<p>${esc(name)}은 천간 <strong>${esc(gj.gan.ko)}(${esc(gj.gan.h)})</strong>와 지지 <strong>${esc(ZHI_KO[gj.z.zhi])}(${esc(gj.z.zhi)})</strong>가 만난 해입니다.</p>
+<table>
+  <tbody>
+    <tr><td>간지</td><td><strong>${esc(name)}</strong> (${esc(gj.han)})</td></tr>
+    <tr><td>천간</td><td>${esc(gj.gan.ko)}(${esc(gj.gan.h)}) · 오행 ${esc(gj.gan.el)} · ${yinYang(ganIdx)}</td></tr>
+    <tr><td>지지</td><td>${esc(ZHI_KO[gj.z.zhi])}(${esc(gj.z.zhi)}) · <a href="/animal/${gj.z.key}/">${esc(gj.z.name)}</a></td></tr>
+    <tr><td>그 해 이름</td><td><strong>${esc(gj.colorAnimal)}의 해</strong></td></tr>
+  </tbody>
+</table>
+<p class="k">띠의 성격·궁합·시간·방위는 <a href="/animal/${gj.z.key}/">${esc(gj.z.name)} 페이지</a>에 있습니다.</p>
+
+<h2>육십갑자에서 ${order}번째</h2>
+<p>갑자년부터 세어 <strong>${order}번째</strong>입니다. 앞은 <a href="${slugOf(before)}">${esc(before.ko)}년</a>(${esc(before.colorAnimal)}), 뒤는 <a href="${slugOf(after)}">${esc(after.ko)}년</a>(${esc(after.colorAnimal)})입니다.</p>
+<p><strong>천간이 같은 해</strong>(${esc(gj.gan.ko)}) — ${sameGan.join(' · ')}</p>
+<p><strong>띠가 같은 해</strong>(${esc(gj.z.name)}) — ${sameZhi.join(' · ')}</p>
+
+<h2>맘운자로에서 해보기</h2>
+<p>${esc(name)}은 태어난 해 하나만 말해 줍니다. 생년월일을 넣으면 해·달·날·시간의 <strong>여덟 글자</strong>를 바로 볼 수 있고, 오늘 기분을 고르면 그 마음에 맞는 처방이 나옵니다. 마지막에 휴대폰을 살짝 찌르듯 움직여 <strong>마음에 주사를 놓습니다</strong>. 설치도 가입도 없이 30초입니다.</p>`;
+
+    const answer = `${name}은 ${yearList}입니다. 간지는 60년마다 돌아오므로 그 전은 ${prev}년, 다음은 ${next}년입니다. `
+      + `천간 ${gj.gan.ko}(${gj.gan.h})의 오행이 ${gj.gan.el}${josa(gj.gan.el, '이라', '라')} ${gj.colorAnimal}의 해라고 부르고, 지지 ${ZHI_KO[gj.z.zhi]}(${gj.z.zhi})가 ${gj.z.name}입니다. `
+      + `${REF}년 기준으로 ${years.filter((y) => y <= REF).map((y) => `${y}년생은 만 ${REF - y}세`).join(', ')}입니다.`;
+
+    pages.push({
+      url,
+      html: shell({
+        url,
+        answer,
+        title: `${name}은 몇 년생? ${years.join('·')}년생 · ${gj.colorAnimal}의 해 | 맘운자로`,
+        desc: `${name}(${gj.han})은 ${yearList}입니다. ${gj.colorAnimal}의 해이고 띠는 ${gj.z.name}입니다. ${REF}년 기준 나이와 다음 ${name}까지 정리했습니다.`,
+        // 실측으로 눌린 모양을 그대로 쓴다 — `계미생 년도` 30.8%, `경신생 년도` 20%,
+        // `경인년 연도` 11.1%. "년도"와 "연도" 둘 다 쓰인다.
+        keywords: `${name}, ${saeng}, ${name} 년도, ${saeng} 년도, ${name} 연도, ${name} 나이, ${gj.colorAnimal}의 해, ${years.map((y) => `${y}년생`).join(', ')}, ${gj.z.name}, 육십갑자, 간지`,
+        h1: `${esc(gj.z.emoji)} ${name}`,
+        sub: `${yearList} · ${gj.colorAnimal}의 해 · ${gj.z.name}`,
+        breadcrumb: `<a href="/">맘운자로</a> › <a href="/guide/">전체 목록</a> › <a href="/ganji/">육십갑자</a> › ${esc(name)}`,
+        body,
+        faq: [
+          { q: `${name}은 몇 년생인가요?`,
+            a: `${yearList}입니다. 그 전은 ${prev}년, 다음은 ${next}년입니다.` },
+          { q: `${saeng}은 ${REF}년에 몇 살인가요?`,
+            a: `${years.filter((y) => y <= REF).map((y) => `${y}년생은 만 ${REF - y}세`).join(', ')}입니다.` },
+        ],
+      }),
+    });
+  }
+}
+
+// ---------- 간지 허브 (/ganji/) ----------
+function ganjiHub({ ganjiOf, ZHI_KO, GAN, CHINESE_ZODIAC }) {
+  const FROM = 1900, TO = 2060;
+  const REF = Number(today().slice(0, 4));
+  const GAN_ROMAN = { 갑: 'gap', 을: 'eul', 병: 'byeong', 정: 'jeong', 무: 'mu', 기: 'gi', 경: 'gyeong', 신: 'sin', 임: 'im', 계: 'gye' };
+  const ZHI_ROMAN = { 자: 'ja', 축: 'chuk', 인: 'in', 묘: 'myo', 진: 'jin', 사: 'sa', 오: 'o', 미: 'mi', 신: 'sin', 유: 'yu', 술: 'sul', 해: 'hae' };
+  const url = '/ganji/';
+
+  const rows = [];
+  for (let i = 0; i < 60; i++) {
+    const gj = ganjiOf(1984 + i);
+    const slug = `${GAN_ROMAN[gj.gan.ko]}${ZHI_ROMAN[ZHI_KO[gj.z.zhi]]}`;
+    const years = [];
+    for (let y = FROM; y <= TO; y++) if (ganjiOf(y).han === gj.han) years.push(y);
+    rows.push(`<tr><td>${i + 1}</td><td><a href="/ganji/${slug}/"><strong>${gj.ko}년</strong></a> (${gj.han})</td><td>${years.join(' · ')}</td><td>${esc(gj.colorAnimal)}</td></tr>`);
+  }
+
+  // 올해와 내년을 맨 위에 둔다. 연초에 `정미년` 검색이 몰리는 자리다.
+  const thisY = ganjiOf(REF), nextY = ganjiOf(REF + 1);
+  const sl = (g) => `/ganji/${GAN_ROMAN[g.gan.ko]}${ZHI_ROMAN[ZHI_KO[g.z.zhi]]}/`;
+
+  const body = `
+<h2>올해와 내년</h2>
+<ul>
+  <li><strong>${REF}년</strong> — <a href="${sl(thisY)}">${thisY.ko}년</a> (${thisY.han}) · ${esc(thisY.colorAnimal)}의 해 · ${esc(thisY.z.name)}</li>
+  <li><strong>${REF + 1}년</strong> — <a href="${sl(nextY)}">${nextY.ko}년</a> (${nextY.han}) · ${esc(nextY.colorAnimal)}의 해 · ${esc(nextY.z.name)}</li>
+</ul>
+
+<h2>육십갑자 전체</h2>
+<p>천간 10글자(갑을병정무기경신임계)와 지지 12글자(자축인묘진사오미신유술해)를 차례로 짝지으면 60가지가 나옵니다. 그래서 <strong>60년마다</strong> 같은 간지가 돌아오고, 그 해가 환갑입니다.</p>
+<table>
+  <thead><tr><th>#</th><th>간지</th><th>해당 연도</th><th>그 해 이름</th></tr></thead>
+  <tbody>${rows.join('')}</tbody>
+</table>
+<p class="k">연도는 ${FROM}~${TO}년 범위입니다. 간지가 바뀌는 기준은 1월 1일이 아니라 입춘(양력 2월 4일 전후)입니다.</p>
+
+<h2>맘운자로에서 해보기</h2>
+<p>간지는 태어난 해 하나만 말해 줍니다. 사주의 여덟 글자는 해·달·날·시간을 모두 보는데, 생년월일을 넣으면 그 여덟 글자를 바로 볼 수 있습니다.</p>
+<p>그리고 오늘 기분을 하나 고르면 그 마음에 맞는 처방이 나오고, 마지막에 휴대폰을 살짝 찌르듯 움직여 <strong>마음에 주사를 놓습니다</strong>. 설치도 가입도 없이 30초입니다.</p>`;
+
+  pages.push({
+    url,
+    html: shell({
+      url,
+      answer: `육십갑자는 천간 10글자와 지지 12글자를 짝지어 만든 60가지 조합입니다. 60년마다 같은 간지가 돌아오고 그 해가 환갑입니다. ${REF}년은 ${thisY.ko}년(${thisY.han}), ${REF + 1}년은 ${nextY.ko}년(${nextY.han})입니다.`,
+      title: `육십갑자 60가지 — 간지로 출생연도 찾기 | 맘운자로`,
+      desc: `갑자년부터 계해년까지 육십갑자 60가지와 각각 몇 년생인지. ${REF}년은 ${thisY.ko}년, ${REF + 1}년은 ${nextY.ko}년입니다.`,
+      keywords: `육십갑자, 간지, 간지 연도, 간지표, 60갑자, ${thisY.ko}년, ${nextY.ko}년, 올해 간지, 내년 간지, 환갑`,
+      h1: '육십갑자 60가지',
+      sub: '간지로 출생연도 찾기',
+      breadcrumb: `<a href="/">맘운자로</a> › <a href="/guide/">전체 목록</a> › 육십갑자`,
+      body,
+      faq: [
+        { q: '육십갑자가 왜 60개인가요?',
+          a: '천간 10글자와 지지 12글자를 차례로 짝짓는데, 10과 12의 최소공배수가 60이기 때문입니다. 그래서 60년마다 같은 간지가 돌아옵니다.' },
+        { q: `${REF + 1}년은 무슨 해인가요?`,
+          a: `${nextY.ko}년(${nextY.han})입니다. 천간 ${nextY.gan.ko}의 오행이 ${nextY.gan.el}${josa(nextY.gan.el, '이라', '라')} ${nextY.colorAnimal}의 해라고 부르고, 띠는 ${nextY.z.name}입니다.` },
+        { q: '환갑이 왜 60세인가요?',
+          a: '태어난 해의 간지가 그대로 돌아오는 해라서 그렇습니다. 60갑자가 한 바퀴를 도는 데 60년이 걸립니다.' },
+      ],
+    }),
+  });
+}
+
 // ---------- 분류별 허브 (/tarot/, /mbti/) ----------
 // 2026-10-01 추가. 카드 22장·유형 16개 페이지는 있는데 그 위를 묶는 페이지가 없어서
 // /tarot/ 와 /mbti/ 주소가 404였다. 전체 목록(/guide/)이 네 분류를 한 장에 다 담고 있어
@@ -2800,6 +3055,10 @@ function indexPage(M, T, Z, S) {
 <h2>띠 12</h2>
 <div class="grid">${Z.CHINESE_ZODIAC.map((z) => `<a href="/animal/${z.key}/">${esc(z.emoji)} ${esc(z.name)}</a>`).join('')}</div>
 
+<h2>육십갑자 60가지</h2>
+<p class="sub">간지로 출생연도를 찾습니다. 갑자년부터 계해년까지, 각각 몇 년생인지와 나이까지.</p>
+<p><a href="/ganji/">육십갑자 전체 보기 ›</a></p>
+
 <h2>행복의 기원 읽기 7장</h2>
 <p class="sub">서은국 『행복의 기원』이 말하는 것을 정리하고, 맘운자로가 그걸 어떻게 읽었는지 덧붙였습니다.</p>
 <div class="grid">
@@ -2933,6 +3192,15 @@ ${Z.ZODIAC_SIGNS.map((x) => line(`/zodiac/${x.key}/`, `${x.name} (${x.range})`, 
 궁합은 삼합·육합·충·원진 전통 규칙을 그대로 쓴다.
 
 ${Z.CHINESE_ZODIAC.map((x) => line(`/animal/${x.key}/`, `${x.name} (십이지 ${x.zhi})`, `${x.keyword} · ${noDot(x.trait)}`)).join('\n')}
+
+## 육십갑자 60가지
+
+천간 10글자와 지지 12글자를 짝지은 60가지. 60년마다 돌아오고, 그 해가 환갑이다.
+간지가 바뀌는 기준은 1월 1일이 아니라 입춘(양력 2월 4일 전후)이다.
+각 페이지는 그 간지인 해(1900~2060)와 그 해에 태어난 사람의 나이만 다룬다 —
+그 해에 무슨 일이 있었는지 같은 것은 쓰지 않았다.
+
+${line('/ganji/', '육십갑자 60가지', '간지로 출생연도 찾기. 60가지 전체 표')}
 
 ## 인용 안내
 
