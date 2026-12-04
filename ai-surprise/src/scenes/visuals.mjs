@@ -1339,6 +1339,22 @@ export function peopleRules(people) {
     '⚠️ **위 사람은 한 명도 빠뜨리지 않는다.** 편 전체에서 적어도 한 번은',
     '얼굴이 나와야 하고, 그 샷의 person 칸에 이름을 적어야 한다. 이름을',
     '적어야 받아 둔 사진을 참조로 쓸 수 있고, 그래야 실제로 닮게 나온다.',
+    '',
+    '⚠️⚠️ **글로 지어내는 그림을 최소로 한다** (2026-12-04 효성님:',
+    '"영상에 만들어 넣는 사진은 최소한으로 줄인다. 언발란스 하고 안 맞는다.',
+    '차라리 사진을 달라 해서 그려라").',
+    '',
+    '샷은 세 종류다. 앞에서부터 쓴다.',
+    '  1) **사진에서 그리는 샷** — person 칸에 위 사람의 이름이 있는 샷.',
+    '     닮음·자세·옷·비율이 전부 사진에 들어 있어 지어낼 것이 없다.',
+    '     이게 **가장 많아야 한다.**',
+    '  2) **글자 카드** — 숫자와 비교를 보여줄 때. 지어낸 그림이 아니다.',
+    '  3) **글로 그리는 그림** — 위 둘로 안 되는 자리에만. **마지막 수단이다.**',
+    '',
+    '28화에서 59샷 중 사진 18 · 카드 7 · 글 그림 34 였다. 거꾸로였다.',
+    '글 그림이 **전체의 삼분의 일을 넘지 않게** 한다. 같은 내용을 사람 샷이나',
+    '카드로 말할 수 있으면 그쪽을 고른다. 사람 이야기를 하는 자리에서',
+    '빈 구장이나 책상 소품으로 때우지 않는다 — 그 사람의 사진이 있다.',
   ].join('\n');
 }
 
@@ -1778,12 +1794,44 @@ export function personOfShot(d, names) {
 }
 
 /**
+ * 장면 설명에서 **렌즈 말**을 걷어낸다.
+ *
+ * ⚠️⚠️ 2026-12-04. 28화 S14-2 에서 팔이 셋 나왔다. 59샷 중 렌즈 말
+ *    (`blurred crowd`)이 든 샷은 **그 하나**였다.
+ *
+ *    금지는 2026-11-14 에 이미 설계 지시에 적어 뒀다 — "out of focus ·
+ *    soft-focus · blurred · depth of field · bokeh 를 적지 마라". 그런데
+ *    설계 AI 가 또 적었다. **부탁으로 지켜지는 규칙이 아니다**(규칙 3).
+ *    모자 마크를 금지로 못 막아 "무엇을 그릴지"로 뒤집었던 것과 같은 자리다
+ *    (규칙 7·13).
+ *
+ *    그래서 지운다. 지우고 그 자리에 **그림의 말**을 넣는다 — 그림에는
+ *    초점이 없고 붓질이 성글 뿐이다(규칙 14).
+ */
+export function dropLensWords(text) {
+  let s = String(text || '');
+  if (!s) return s;
+  // "blurred crowd" 처럼 뒤에 명사가 붙은 꼴은 낱말만 걷어낸다.
+  s = s.replace(/\b(?:slightly\s+|softly\s+|heavily\s+)?(?:blurred|blurry|out[- ]of[- ]focus|soft[- ]focus|defocused)\s+/gi, '');
+  // 홀로 선 렌즈 말은 구절째 걷어낸다.
+  s = s.replace(/,?\s*\b(?:shallow\s+)?depth of field\b/gi, '');
+  s = s.replace(/,?\s*\bbokeh\b/gi, '');
+  s = s.replace(/,?\s*\b(?:telephoto|wide[- ]angle|macro)\s+lens\b/gi, '');
+  s = s.replace(/,?\s*\bf\/\d(?:\.\d)?\b/gi, '');
+  s = s.replace(/\s{2,}/g, ' ').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').trim();
+  return s;
+}
+
+/**
  * 그 샷에 넘길 장면 설명. 번호를 적을 수 있으면 그대로, 못 적으면
  * "번호가 보인다"를 걷어낸 글(dropNumberAsk)을 돌려준다.
+ *
+ * 2026-12-04 부터 **렌즈 말도 같이 걷어낸다**(dropLensWords).
  */
 function 설명(d, 입을것) {
   const 번호를적는다 = /\bnumbers?\s+\d+\b/i.test(String(입을것 || ''));
-  return 번호를적는다 ? d.image_prompt : dropNumberAsk(d.image_prompt);
+  const 글 = 번호를적는다 ? d.image_prompt : dropNumberAsk(d.image_prompt);
+  return dropLensWords(글);
 }
 
 export function mergeVisuals(

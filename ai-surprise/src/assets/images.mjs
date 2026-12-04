@@ -475,6 +475,10 @@ export async function generateImages(prompts, {
           const 여럿 = manyPhotos.has(fromPhoto);
           prompt = repaintPrompt({ name: who }, null, {
             정장,
+            // 여럿 사진은 옷을 사진이 정한다. 빈 문자열만 넘기면
+            // repaintPrompt 가 "모자는 민무늬 천" 으로 떨어져 **모자를
+            // 만들어 낸다**(2026-12-04). 옷 이야기를 아예 안 하게 한다.
+            옷없음: 여럿,
             uniform: 여럿 ? '' : 정장 ? suitClause() : uniformOf.get(who) || '',
           });
           reference = ref;

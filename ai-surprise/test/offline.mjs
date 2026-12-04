@@ -9138,6 +9138,54 @@ test('자세가 앞, 판화 결이 뒤에 온다', () => {
 });
 
 
+// ─────────────────────────────────────────────────────────────
+// 2026-12-04 — 28화에서 터진 셋을 막는다
+// ─────────────────────────────────────────────────────────────
+const { dropLensWords: dropLens, visualsSystemFor: visSys2 } = await import('../src/scenes/visuals.mjs');
+const { repaintPrompt: rp2 } = await import('../src/assets/repaint.mjs');
+
+test('렌즈 말은 코드가 지운다 — 부탁으로는 안 지켜졌다', () => {
+  // 28화 S14-2. 59샷 중 `blurred crowd` 가 든 샷은 그 하나였고 팔이 셋 나왔다.
+  // 금지는 2026-11-14 에 설계 지시에 이미 적혀 있었다. 그래도 설계 AI 가 적었다.
+  const 전 = 'a batter in profile, blurred crowd behind, shallow depth of field, bokeh lights, fine dust';
+  const 후 = dropLens(전);
+  assert.ok(!/blur/i.test(후), `blurred 가 남았습니다: ${후}`);
+  assert.ok(!/depth of field/i.test(후), `depth of field 가 남았습니다: ${후}`);
+  assert.ok(!/bokeh/i.test(후), `bokeh 가 남았습니다: ${후}`);
+  // 장면 자체는 살아 있어야 한다. 통째로 지우면 그림이 비어 버린다.
+  assert.ok(/batter in profile/.test(후), '장면 설명까지 지웠습니다');
+  assert.ok(/crowd/.test(후), '"blurred crowd" 에서 crowd 까지 지웠습니다');
+  assert.ok(/fine dust/.test(후), '뒤쪽 설명이 날아갔습니다');
+});
+
+test('여럿 사진에는 모자를 만들어 내지 않는다', () => {
+  // 2026-12-04 효성님: "이 사진은 모자가 없었는데도 모자가 자동으로 생겼다.
+  //                     임의로 만들지 마라. 전달한 사진은 전달한 대로 해라"
+  // 여럿 사진은 uniform 을 비워 넘기는데, 그 빈 값이 else 로 떨어져
+  // "the cap is plain fabric" 이 붙고 있었다.
+  const 여럿 = rp2({ name: '구자욱' }, null, { 옷없음: true, uniform: '' });
+  assert.ok(!/\bcap\b/i.test(여럿), `여럿 사진에 모자 말이 들어갔습니다: ${여럿}`);
+
+  // 팀을 몰라서 비는 것은 다른 일이다. 거기서는 민무늬를 적어야
+  // 모자에 없는 마크가 안 생긴다(규칙 7).
+  const 팀모름 = rp2({ name: '아무개' }, null, { uniform: '' });
+  assert.ok(/\bcap\b/i.test(팀모름), '팀을 모를 때 민무늬 모자 문장이 빠졌습니다');
+});
+
+test('설계 지시가 글 그림을 마지막 수단으로 둔다', () => {
+  // 2026-12-04 효성님: "영상에 만들어 넣는 사진은 최소한으로 줄인다.
+  //                     언발란스 하고 안 맞는다. 차라리 사진을 달라 해서 그려라"
+  const t = visSys2('SPORTS', { people: [{ name: '구자욱', photos: [{ url: 'https://x/a.jpg' }] }] });
+  assert.ok(/글로 지어내는 그림을 최소로/.test(t), '최소화 지시가 없습니다');
+  assert.ok(/마지막 수단/.test(t), '글 그림이 마지막 수단이라는 말이 없습니다');
+  assert.ok(/삼분의 일을 넘지 않게/.test(t), '글 그림 상한이 없습니다');
+  // 순서가 중요하다 — 사진 샷이 첫째로 적혀야 한다(규칙 13: 앞말이 이긴다).
+  assert.ok(
+    t.indexOf('사진에서 그리는 샷') < t.indexOf('글로 그리는 그림'),
+    '사진 샷이 글 그림보다 뒤에 적혀 있습니다'
+  );
+});
+
 console.log(`\n${'═'.repeat(60)}`);
 console.log(`통과 ${passed}건  실패 ${failed}건` + (skipped ? `  건너뜀 ${skipped}건` : ''));
 console.log(`임시 폴더: ${TMP}`);

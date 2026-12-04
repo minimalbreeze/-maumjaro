@@ -184,7 +184,7 @@ export const REPAINT_CLEAN =
   'plain grass, the sky is plain sky';
 
 /** 한 장에 보낼 지시문. */
-export function repaintPrompt(person, shot = null, { uniform = '', 정장 = false } = {}) {
+export function repaintPrompt(person, shot = null, { uniform = '', 정장 = false, 옷없음 = false } = {}) {
   const bits = [
     `Turn this photograph into ${SPORTS_PAINT}.`,
     // 정장 사진이면 "가슴"이 유니폼이 아니라 재킷이다. 여기서 유니폼을
@@ -212,13 +212,26 @@ export function repaintPrompt(person, shot = null, { uniform = '', 정장 = fals
   //    지금 팀 색으로 칠해진다.
   if (uniform) {
     bits.push(uniform);
-  } else {
+  } else if (!옷없음) {
     // 팀을 모르면 색까지는 못 정한다. 적어도 마크는 안 그리게 한다.
     bits.push(
       'the cap is plain fabric in one solid colour with nothing on it, ' +
         'the front of the jersey is smooth plain fabric'
     );
   }
+  // ⚠️⚠️ 2026-12-04. 위 else 가 **모자를 있다고 전제하고 있었다.**
+  //
+  //   효성님: "이 사진은 모자가 없었는데도 모자가 자동으로 생겼다.
+  //            임의로 만들지 마라. 전달한 사진은 전달한 대로 해라"
+  //
+  // 여럿 사진(규칙 34)은 uniform 을 빈 문자열로 넘긴다. 옷을 사진이
+  // 정하게 두려는 것이다. 그런데 빈 문자열이 else 로 떨어져서 "모자는
+  // 민무늬 천" 이 붙었고, **모자를 안 쓴 사람에게 모자가 생겼다.**
+  //
+  // 규칙 13 그대로다 — 사진이 이미 말하는 것을 글로 다시 적지 않는다.
+  // 옷 이야기를 할 수 없는 샷에서는 **아무 말도 안 하는 것**이 맞다.
+  // 그래서 `옷없음` 을 따로 받는다. 팀을 몰라서 비는 것(민무늬를 적어야
+  // 한다)과 사진에 맡기려고 비우는 것은 다른 일이다.
 
   // ── 얼굴은 **사진이 말한다. 글로 적지 않는다** (2026-11-12 운영자) ──
   //
@@ -322,6 +335,9 @@ export function repaintJobs(people, { spare = false } = {}) {
         //    여럿이 나온 사진은 유니폼 문장을 아예 안 붙인다 (26화).
         prompt: repaintPrompt(p, shot, {
           정장: shot?.정장 === true,
+          // 본편과 같은 길을 탄다(규칙 28-2). 여럿 사진에 모자가
+          // 만들어지던 버그를 미리보기에서도 막는다 (2026-12-04).
+          옷없음: shot?.여럿 === true,
           uniform: shot?.여럿 === true
             ? ''
             : shot?.정장 === true
