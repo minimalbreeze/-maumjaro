@@ -1,0 +1,139 @@
+{
+  "kind": "SPORTS",
+  "title": "기사 다섯 개가 원태인 몸값을 다 다르게 적었다",
+  "premise": "원태인이 12월 5일 저녁 삼성과 계약을 마무리했다. 공식 발표는 6일 오전이라, 자료를 모은 시점에는 금액이 확정되지 않았다. 그래서 같은 계약을 두고 기사 다섯 개가 서로 다른 금액을 적었다 — 류현진 170억을 넘는다, 200억에 살짝 못 미친다, 예상보다 크지 않다, 구자욱 수준은 아니다, 200억원설.",
+  "angle": "금액을 하나로 말하지 않는다. 기사 다섯 개를 나란히 놓고 '무엇이 다르고 무엇이 같은지'를 가른다. 다섯이 공통으로 말하는 것만 사실로 쓴다. 5분짜리 짧은 편이다.",
+  "sections": [
+    {
+      "key": "HOOK",
+      "label": "걸었고, 맞았다",
+      "note": "전에 잔류를 열에 여섯으로 걸었다. 이틀 만에 결판났다. 한 줄로 끝낸다"
+    },
+    {
+      "key": "FIVE",
+      "label": "다섯 개가 다 다르다",
+      "note": "같은 계약인데 매체마다 금액이 다르다. 표로 나란히 놓는다"
+    },
+    {
+      "key": "SAME",
+      "label": "그래도 겹치는 것",
+      "note": "4년, 200억 넘는 오퍼 거절, 양보, 구자욱 예산 전용 — 다섯이 공통으로 말하는 것"
+    },
+    {
+      "key": "WHY",
+      "label": "왜 남았나",
+      "note": "내가 댄 근거 둘 중 하나가 기사로 확인됐다. 다만 맞힌 것은 잔류 여부뿐이고 금액은 애초에 안 걸었다"
+    },
+    {
+      "key": "NEXT",
+      "label": "다음 차례",
+      "note": "남은 FA 와 1월 25일. 인원수는 기사끼리 안 맞으니 단정하지 않는다"
+    }
+  ],
+  "people": [
+    {
+      "name": "원태인",
+      "team": "삼성",
+      "number": "18",
+      "look": "",
+      "role": "삼성 라이온즈 선발투수. 26세. 2019년 신인드래프트 1차지명. 통산 8시즌 213경기 1197⅔이닝 75승 59패 평균자책점 3.86. 2024년 15승으로 다승왕, 2025년 12승 4패 평균자책점 3.24. 2026시즌은 팔꿈치 부상으로 26경기 7승 9패 평균자책점 4.52였지만 포스트시즌 5경기 2승 평균자책점 1.74, 한국시리즈 5차전 5이닝 1실점 선발승으로 12년 만의 우승을 이끌었다. 이번 겨울 FA 로 삼성 잔류를 택했다.",
+      "tell": "⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️ **등번호 18 은 사진에서 눈으로 확인했다** — 뒷모습 샷의 등에 「원태인 18」이 또렷하고 글러브에도 18 이 있다. 전에는 못 찾아 비워 뒀던 값이다.\n⚠️ 번호가 있으므로 **뒷모습 샷을 써도 된다**(규칙 23). 사진에 그 샷이 들어 있다.\n⚠️ 우승 티셔츠·퍼레이드 복장 사진 셋은 야구 유니폼이 아니라 `옷없음` 으로 뒀다. 옷은 사진이 정한다(규칙 36).\n⚠️ 포수와 둘이 나온 사진은 `여럿` 이다(규칙 34).\n⚠️ 투수다. 와인드업 꼭대기·공 놓은 직후·마운드 보행이 사진에 있으니 그대로 간다(규칙 18).",
+      "photos": [
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/HockeyNewsKorea/20261205222059610ocme.jpg",
+          "쓰임": "와인드업 꼭대기 — 앞 무릎 올라가고 글러브 가슴에"
+        },
+        {
+          "url": "https://img4.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/ilgansports/20261205211806174zbxy.jpg",
+          "쓰임": "뒷모습, 등번호 18 이 또렷하다"
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/xportsnews/20261205211235578ticr.jpg",
+          "쓰임": "투구 팔로스루"
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/mydaily/20261205173607824yyru.jpg",
+          "쓰임": "비 오는 날 투구 폴로스루, 파란 원정"
+        },
+        {
+          "url": "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/HockeyNewsKorea/20261205222057072ikbj.jpg",
+          "쓰임": "주먹 쥐고 포효, 상반신"
+        },
+        {
+          "url": "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/HockeyNewsKorea/20261205222058338snrd.jpg",
+          "쓰임": "주먹 쥐고 포효, 다른 각도"
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/SpoChosun/20261205223218126cqet.jpg",
+          "쓰임": "주먹 쥐고 포효, 글러브 들고"
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/xportsnews/20261205211235341zwzf.jpg",
+          "쓰임": "두 팔 들어 포효"
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/SpoChosun/20261205223217225nmlo.jpg",
+          "쓰임": "두 팔 들어 포효, 전신"
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/HockeyNewsKorea/20261205222100906xfar.jpg",
+          "쓰임": "마운드에서 손 들고 걸어감"
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/mydaily/20261205173607618njsw.jpg",
+          "쓰임": "걸어가며 미소, 파란 원정"
+        },
+        {
+          "url": "https://img4.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/ilgansports/20261205211804504eqcf.jpg",
+          "쓰임": "우승 트로피를 머리 위로 들어올림 (V9 티셔츠)",
+          "옷없음": true
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/SpoChosun/20261205223217764fwbr.jpg",
+          "쓰임": "우승 세리머니, 메달 걸고 두 팔 벌림 (V9 티셔츠)",
+          "옷없음": true
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/SpoChosun/20261205223217438ysyz.jpg",
+          "쓰임": "우승 퍼레이드, 깃발 들고 손 흔듦 (후드와 선글라스)",
+          "옷없음": true
+        },
+        {
+          "url": "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/05/HockeyNewsKorea/20261205222102227dprm.jpg",
+          "쓰임": "포수가 머리를 쓰다듬는다 — 둘이 나온다",
+          "여럿": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "엑스포츠뉴스 김근한 (2026-12-05) — [단독] 원태인 삼성 잔류 결단, NC 구애 고사",
+      "url": "https://v.daum.net/v/20261205203923214"
+    },
+    {
+      "name": "엑스포츠뉴스 김근한 (2026-12-05) — 200억 이상 타 구단 오퍼 고사, 4년 유력, 류현진 8년 170억 비교",
+      "url": "https://v.daum.net/v/20261205220235848"
+    },
+    {
+      "name": "스포츠조선 이종서 (2026-12-05) — 4년 총액 200억에 살짝 못 미치는 계약, 구자욱 예산을 원태인에게",
+      "url": "https://v.daum.net/v/20261205223217052"
+    },
+    {
+      "name": "일간스포츠 윤승재 (2026-12-05) — 5일 저녁 구단 사무실에서 계약, 원태인이 조건 일부를 양보",
+      "url": "https://v.daum.net/v/20261205211804508"
+    },
+    {
+      "name": "MHN 정철우 (2026-12-05) — 관계자 \"구자욱 수준의 파괴적인 조건은 아니다\", 6일 발표 예정",
+      "url": "https://v.daum.net/v/20261205222055987"
+    },
+    {
+      "name": "마이데일리 김진성 (2026-12-05) — 200억원설과 남은 FA, 스프링캠프 1월 25일",
+      "url": "https://v.daum.net/v/20261205173607728"
+    },
+    {
+      "name": "스포츠서울 김동영 (2026-12-05) — 이종열 단장 \"충격적인 금액\", 구자욱·페덱 이탈 뒤 원태인은 지켰다",
+      "url": "https://v.daum.net/v/20261205214208702"
+    }
+  ]
+}
