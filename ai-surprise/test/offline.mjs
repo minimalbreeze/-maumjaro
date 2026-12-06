@@ -3130,10 +3130,57 @@ test('두 줄이 어떤 길이여도 화면 안에 들어간다', () => {
   ];
   for (const [a, b] of cases) {
     const L = layoutText(a, b);
-    assert.ok(L.y1 >= L.bandY, `"${a}" 윗줄이 띠 위로 올라갔습니다 (y1=${L.y1}, bandY=${L.bandY})`);
+    // ⚠️ 2026-12-06 에 **검은 띠를 없앴다**(효성님이 손으로 고친 판).
+    //    전에는 "글자가 띠 안에 있나" 를 봤는데 띠가 없으므로 그 조건을
+    //    버리고 **화면 안에 있나 · 아래에 붙었나 · 왼쪽에 붙었나** 를 본다.
+    assert.ok(L.y1 >= 0, `"${a}" 윗줄이 화면 위로 넘어갔습니다 (y1=${L.y1})`);
     assert.ok(L.bottom <= THUMB_HEIGHT, `"${a}/${b}" 가 ${L.bottom}px 로 화면(${THUMB_HEIGHT})을 넘습니다`);
+    // 아래쪽에 몰려 있어야 한다. 화면 한가운데 떠 있으면 효성님 판이 아니다.
+    assert.ok(
+      L.bottom > THUMB_HEIGHT * 0.8,
+      `"${a}" 글자가 아래에 안 붙었습니다 (bottom=${L.bottom}, 화면=${THUMB_HEIGHT})`
+    );
+    // 왼쪽 여백이 있어야 한다 — 가운데 정렬이 아니다.
+    assert.ok(L.left > 0, `"${a}" 왼쪽 여백이 없습니다`);
     if (b) assert.ok(L.y2 > L.y1, '아랫줄이 윗줄보다 위에 있습니다');
   }
+});
+
+test('썸네일에 검은 띠를 깔지 않는다 — 효성님 판', () => {
+  // 2026-12-06. "썸네일을 이렇게 수정했다. 앞으로는 만들 때 아예 이렇게
+  //              만들어 달라"
+  // 띠가 화면의 30% 를 가려 선수가 눌려 보였다. 글자를 그림 위에 바로 올린다.
+  const L = layoutText('입단 3억5천', '7년 뒤 100억');
+  assert.equal(L.band, 0, '띠 높이가 0 이 아닙니다');
+  const args = thumbnailArgs({
+    imagePath: '/x/a.png',
+    line1: '입단 3억5천',
+    line2: '7년 뒤 100억',
+    line1File: '/tmp/1.txt',
+    line2File: '/tmp/2.txt',
+    labelFile: '/tmp/l.txt',
+    outputPath: '/x/o.jpg',
+  }).join('\n');
+  assert.ok(!/\(w-text_w\)\/2/.test(args), '가운데 정렬이 남아 있습니다');
+  assert.ok(/x=\d+:y=/.test(args), '왼쪽 정렬이 아닙니다');
+  // 윗줄 흰색, 아랫줄 노란색 — 전에는 반대였다.
+  const i1 = args.indexOf('fontcolor=white');
+  const i2 = args.indexOf('fontcolor=#ffd54a');
+  assert.ok(i1 >= 0 && i2 >= 0, '두 색이 다 안 쓰였습니다');
+  assert.ok(i1 < i2, '윗줄이 흰색, 아랫줄이 노란색이어야 합니다');
+  // 왼쪽 위 파란 라벨
+  assert.ok(/boxcolor=#1a4fb4/.test(args), '파란 라벨이 없습니다');
+});
+
+test('라벨 글이 없으면 라벨을 안 그린다', () => {
+  // 빈 상자를 남기지 않는다. 사람을 못 찾는 편이 있다.
+  const args = thumbnailArgs({
+    imagePath: '/x/a.png',
+    line1: '한 줄',
+    line1File: '/tmp/1.txt',
+    outputPath: '/x/o.jpg',
+  }).join('\n');
+  assert.ok(!/boxcolor=#1a4fb4/.test(args), 'labelFile 이 없는데 라벨을 그렸습니다');
 });
 
 test('아랫줄이 윗줄보다 크지 않다', () => {

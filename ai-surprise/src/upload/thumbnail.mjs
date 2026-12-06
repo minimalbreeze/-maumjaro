@@ -52,7 +52,7 @@ export function layoutText(line1, line2 = null, {
   height = THUMB_HEIGHT,
   margin = 80,
   max = 128,
-  min = 48,
+  min = 56,
 } = {}) {
   const sizeFor = (line) => {
     const chars = Math.max(1, String(line || '').trim().length);
@@ -63,13 +63,29 @@ export function layoutText(line1, line2 = null, {
   // 둘째 줄이 첫 줄보다 크면 눈에 거슬린다. 첫 줄을 넘지 않게 둔다.
   let s2 = line2 ? Math.min(sizeFor(line2), s1) : 0;
 
-  const band = Math.round(height * BAND_RATIO);
-  const bandY = height - band;
-  const gapOf = (a) => Math.round(a * 0.22);
+  // ── 2026-12-06. 효성님이 손으로 고친 판에 맞췄다 ──
+  //
+  //   "썸네일을 이렇게 수정했다. 앞으로는 만들 때 아예 이렇게 만들어 달라"
+  //
+  // 바뀐 것 다섯 —
+  //   1. **검은 띠를 없앴다.** 글자가 그림 위에 바로 올라간다. 띠가 화면의
+  //      30% 를 가려서 선수가 눌려 보였다
+  //   2. **왼쪽 아래**로 몰았다. 가운데 정렬이 아니다
+  //   3. **윗줄 흰색, 아랫줄 노란색.** 전에는 반대였다 — 아래가 받는 줄이라
+  //      거기에 색을 주는 쪽이 눈이 먼저 간다
+  //   4. 글자를 **키웠다.** 띠에 맞출 이유가 없어졌다
+  //   5. 왼쪽 위에 **파란 라벨**(팀 · 사람)을 붙인다
+  //
+  // 띠가 없으니 글자가 밝은 배경에 묻힐 수 있다. 외곽선을 두껍게 하고
+  // 글자 뒤에만 좁은 그늘을 깐다 — 화면 전체를 덮지 않는다.
+  const gapOf = (a) => Math.round(a * 0.14);
 
-  // 띠의 92%까지만 쓴다. 가장자리에 붙으면 답답해 보인다.
-  const room = band * 0.92;
+  // 아래 여백. 유튜브가 오른쪽 아래에 재생 시간을 얹으므로 그만큼 띄운다.
+  const bottomPad = Math.round(height * 0.055);
   let blockH = s1 * LINE_BOX + (line2 ? gapOf(s1) + s2 * LINE_BOX : 0);
+
+  // 글자 덩어리가 화면 절반을 넘으면 그림이 안 보인다.
+  const room = height * 0.52;
   if (blockH > room) {
     const shrink = room / blockH;
     s1 = Math.max(min, Math.floor(s1 * shrink));
@@ -78,12 +94,15 @@ export function layoutText(line1, line2 = null, {
   }
 
   const gap = line2 ? gapOf(s1) : 0;
-  const top = Math.round(bandY + (band - blockH) / 2);
+  const top = Math.round(height - bottomPad - blockH);
   return {
-    band,
-    bandY,
+    // 띠는 안 쓰지만 쓰던 쪽이 깨지지 않게 0 으로 남긴다.
+    band: 0,
+    bandY: height,
     size1: s1,
     size2: s2,
+    // 왼쪽 여백. 글자를 왼쪽에 붙인다.
+    left: margin,
     // drawtext 의 y 는 글자 상자의 위쪽이다.
     y1: top,
     y2: line2 ? Math.round(top + s1 * LINE_BOX + gap) : null,
@@ -121,10 +140,12 @@ export function thumbnailArgs({
   line2File = null,
   outputPath,
   fontFile = FONT_FILE,
+  // 왼쪽 위 파란 라벨에 쓸 글(팀 · 사람). 없으면 라벨을 안 그린다.
+  labelFile = null,
 }) {
   const esc = (p) => String(p).replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
   const L = layoutText(line1, line2File ? line2 : null);
-  const { band, bandY, size1: s1, size2: s2, y1, y2 } = L;
+  const { size1: s1, size2: s2, y1, y2, left } = L;
 
   // 확대는 **키운 뒤 잘라내는** 것이다. 기준을 위로 당겨 머리가 안 잘리게 한다.
   const z = Math.max(1, Number(zoom) || 1);
@@ -138,17 +159,32 @@ export function thumbnailArgs({
     `crop=${THUMB_WIDTH}:${THUMB_HEIGHT}:${offX}:${offY}`,
     // 글자가 읽히게 조금 눌러 준다. 원본을 알아볼 수 없게 만들지는 않는다.
     'eq=contrast=1.08:brightness=-0.05:saturation=0.95',
-    // 글자 뒤에 어두운 띠. 밝은 장면에서도 글자가 읽힌다.
-    `drawbox=x=0:y=${bandY}:w=${THUMB_WIDTH}:h=${band}:color=black@0.45:t=fill`,
+    // ⚠️ 그늘 상자를 깔지 않는다(2026-12-06). 한 번 넣어 봤는데 밝은
+    //    낮 그림에서 **오른쪽 경계가 직선으로 뚝 끊겨** 더 지저분했다.
+    //    효성님 판에도 그늘이 없다 — 그 그림이 야간이라 원래 어두웠을 뿐이다.
+    //    글자는 두꺼운 검은 외곽선(borderw=11)만으로 읽힌다.
+    // 윗줄 **흰색**, 아랫줄 **노란색**, 둘 다 **왼쪽 정렬**(효성님 판).
     `drawtext=fontfile='${esc(fontFile)}':textfile='${esc(line1File)}':` +
-      `fontsize=${s1}:fontcolor=#ffd54a:borderw=9:bordercolor=black@0.92:` +
-      `x=(w-text_w)/2:y=${y1}`,
+      `fontsize=${s1}:fontcolor=white:borderw=11:bordercolor=black@0.95:` +
+      `x=${left}:y=${y1}`,
   ];
   if (line2File) {
     filters.push(
       `drawtext=fontfile='${esc(fontFile)}':textfile='${esc(line2File)}':` +
-        `fontsize=${s2}:fontcolor=white:borderw=9:bordercolor=black@0.92:` +
-        `x=(w-text_w)/2:y=${y2}`
+        `fontsize=${s2}:fontcolor=#ffd54a:borderw=11:bordercolor=black@0.95:` +
+        `x=${left}:y=${y2}`
+    );
+  }
+  // 왼쪽 위 파란 라벨 — 누구 이야기인지 한눈에 보인다(효성님 판).
+  if (labelFile) {
+    const ls = Math.round(THUMB_HEIGHT * 0.052);
+    const padX = Math.round(ls * 0.6);
+    const padY = Math.round(ls * 0.34);
+    filters.push(
+      `drawtext=fontfile='${esc(fontFile)}':textfile='${esc(labelFile)}':` +
+        `fontsize=${ls}:fontcolor=white:` +
+        `box=1:boxcolor=#1a4fb4@0.95:boxborderw=${padY}|${padX}|${padY}|${padX}:` +
+        `x=${left}:y=${Math.round(THUMB_HEIGHT * 0.062)}`
     );
   }
 

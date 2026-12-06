@@ -1450,6 +1450,20 @@ async function cmdUpload(flags) {
     const dir = contentPath(id, 'upload');
     fs.mkdirSync(dir, { recursive: true });
     const slug = fileSlug(loaded.research?.title);
+    // ── 왼쪽 위 파란 라벨 (2026-12-06 효성님이 손으로 고친 판) ──
+    //
+    // "팀 · 사람" 을 적는다. 썸네일만 보고도 누구 이야기인지 알게 한다.
+    // 그 샷의 person 을 먼저 보고, 없으면 이 편의 첫 사람을 쓴다.
+    // 사람을 못 찾으면 라벨을 안 그린다 — 빈 상자를 남기지 않는다.
+    const people = loaded.research?.people || [];
+    const labelFor = (who) => {
+      const p0 = people.find((x) => String(x?.name || '').trim() === String(who || '').trim())
+        || people[0];
+      const name = String(p0?.name || '').trim();
+      if (!name) return '';
+      const team = String(p0?.team || '').trim();
+      return team ? `${team} · ${name}` : name;
+    };
     for (const [i, copy] of copies.entries()) {
       const at = moments[i].at;
       // ⚠️⚠️ 자막이 구워진 final.mp4 가 아니라 **원본 그림**에서 뽑는다
@@ -1462,8 +1476,11 @@ async function cmdUpload(flags) {
       // 아랫줄이 비어 있으면 파일을 만들지 않는다. 빈 파일을 drawtext 에
       // 넘기면 ffmpeg 가 거기서 죽는다.
       const f2 = copy.line2 ? path.join(dir, `.line2-${i}.txt`) : null;
+      const labelText = labelFor(moments[i].person);
+      const fl = labelText ? path.join(dir, `.label-${i}.txt`) : null;
       fs.writeFileSync(f1, copy.line1, 'utf8');
       if (f2) fs.writeFileSync(f2, copy.line2, 'utf8');
+      if (fl) fs.writeFileSync(fl, labelText, 'utf8');
       try {
         await runFfmpegArgs(
           thumbnailArgs({
@@ -1477,6 +1494,7 @@ async function cmdUpload(flags) {
             line2: copy.line2 || null,
             line1File: f1,
             line2File: f2,
+            labelFile: fl,
             outputPath: path.join(dir, `${slug}-썸네일-${i + 1}.jpg`),
           })
         );
@@ -1490,6 +1508,7 @@ async function cmdUpload(flags) {
       }
       fs.rmSync(f1, { force: true });
       if (f2) fs.rmSync(f2, { force: true });
+      if (fl) fs.rmSync(fl, { force: true });
     }
   }
 
