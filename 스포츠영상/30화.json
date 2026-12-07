@@ -110,6 +110,12 @@
         {
           "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDdfMjE0%2FMDAxNzk2NjE5MjUzOTI3.NR4BW4XrZjDzgq1Qjvs-B91jDZ5_GLDjQshk5a6WixAg.2EhsIlR7eGIb57dfM7JXHAs0FKBRSIfH2wPY2d6bIbQg.PNG%2F%25B1%25E8%25C5%25C2%25B1%25BA-1.png&type=a340",
           "쓰임": "타격 직후 손가락으로 더그아웃을 가리키며 소리친다 — 헬멧, 상반신"
+        },
+        {
+          "url": "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/07/SpoChosun/20261207172006856hyye.jpg",
+          "쓰임": "1루에서 코치와 주먹을 맞댄다 — 헬멧 쓰고 등번호 42, 코치가 함께 나온다",
+          "여럿": true,
+          "아래": 9
         }
       ]
     },
@@ -166,6 +172,10 @@
     {
       "name": "스포츠서울 김동영 (2026-12-07) — [공식] '마무리 다음은 포수!' KIA, 김태군과 3년 총액 25억원 FA 계약",
       "url": "https://v.daum.net/v/20261207165109232"
+    },
+    {
+      "name": "스포츠조선 김민경 (2026-12-07) — \"구단이 먼저 미안하다고\" KIA의 진정성, 왜 3년 25억 동결에도 3번 만나 사인했나 [일문일답]",
+      "url": "https://v.daum.net/v/20261207171654560"
     }
   ]
 }
