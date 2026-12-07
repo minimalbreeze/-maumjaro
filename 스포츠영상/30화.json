@@ -39,20 +39,79 @@
     {
       "name": "전상현",
       "team": "KIA",
-      "number": "",
+      "number": "51",
       "look": "",
       "role": "KIA 타이거즈 우완 불펜투수. 30세. 대구 상원고 졸업, 2016년 신인드래프트 KIA 지명. 통산 432경기 38승 28패 30세이브 124홀드 평균자책점 3.27. 2021년을 제외한 7시즌 두 자릿수 홀드. 2026년 4승 2패 4세이브 15홀드 평균자책점 2.33. 2026 가을야구 5경기 7⅓이닝 무실점 3세이브. 2026년 12월 7일 4년 총액 56억원 비FA 다년 계약, 구단 역대 최고액.",
-      "tell": "⚠️ 사진이 오면 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️ **등번호를 아직 모른다. 비워 둔다**(규칙 3) — 사진에서 눈으로 확인되면 그때 적는다.\n⚠️ 번호를 모르므로 **뒷모습·번호 샷을 쓰지 않는다**(규칙 23). 코드가 번호 요구를 지우지만 설계 단계에서 아예 안 꺼낸다.\n⚠️ 투수다. 와인드업 꼭대기나 공 놓기 직전으로 멈춘다(규칙 18).",
-      "photos": []
+      "tell": "⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️ **등번호 51 은 사진에서 눈으로 확인했다** — 세트 포지션 샷과 투구 샷의 가슴·등에 51 이 또렷하다.\n⚠️ 번호가 있으므로 뒷모습 샷을 써도 된다(규칙 23).\n⚠️ 계약서 사인 사진은 구단 재킷이라 `옷없음` 으로 뒀다. 옷은 사진이 정한다(규칙 36).\n⚠️ 심재학 단장과 둘이 선 사진은 `여럿` 이다(규칙 34).\n⚠️ 투수다. 와인드업 꼭대기·공 놓기 직전으로 멈춘다(규칙 18).",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F241%2F2026%2F12%2F07%2F0003545641_001_20261207144509305.jpg&type=a340",
+          "쓰임": "계약 발표 — 심재학 단장과 전상현이 구단 재킷 차림으로 악수",
+          "여럿": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F076%2F2026%2F12%2F07%2F2026120801000434700031523_20261207145310695.jpg&type=a340",
+          "쓰임": "세트 포지션 — 공을 오른손에 쥐고 글러브는 앞, 등번호 51",
+          "아래": 10
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F214%2F2026%2F12%2F07%2F0001540464_001_20261207153107790.jpg&type=a340",
+          "쓰임": "투구 팔로스루 — 흰 홈 유니폼, 가슴에 51"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F5158%2F2026%2F12%2F07%2F0000309044_002_20261207163212419.jpg&type=a340",
+          "쓰임": "계약서에 사인하는 모습 — 구단 재킷",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDdfMTA2%2FMDAxNzk2NjI0NjI0MjI5.wGou1cNPyTS0BPJw3m108rBpQUKKNpGNVuveGKUr-Swg.E72k458UHDD2DYMVUtAEdqrAu3irQ2mfGK2AHExhTBsg.PNG%2Fimage.png&type=a340",
+          "쓰임": "공 놓기 직전 — 뒷발이 투수판에, 검정 유니폼 가슴에 51"
+        }
+      ]
     },
     {
       "name": "김태군",
       "team": "KIA",
-      "number": "",
+      "number": "42",
       "look": "",
       "role": "KIA 타이거즈 포수. 37세. 2008년 신인드래프트 2차 3라운드 전체 17순위 LG 지명, NC와 삼성을 거쳐 2023년 트레이드로 KIA 이적. 통산 1588경기 타율 0.250 906안타 43홈런 395타점 335득점. 2024년 KIA 통합우승 당시 한국시리즈 타율 0.353(17타수 6안타) 1홈런 7타점 OPS 1.047, 4차전 만루홈런. 2026년 88경기 타율 0.252 54안타 6홈런 27타점 24득점. 2023시즌 후 맺은 3년 25억원 비FA 다년 계약이 만료돼 FA 자격을 얻었고, 2026년 12월 7일 3년 총액 25억원에 잔류했다.",
-      "tell": "⚠️ 사진이 오면 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️ **등번호를 아직 모른다. 비워 둔다.** 번호 샷을 안 쓴다(규칙 23).\n⚠️ 포수다. 마스크를 쓴 샷은 얼굴이 가려 사람이 안 읽힌다 — 마스크 벗은 샷이나 타석 샷을 섞어 달라고 한다.\n⚠️ 계약 발표 사진이 오면 유니폼이 아니라 구단 재킷이므로 `옷없음` 으로 둔다(규칙 36).",
-      "photos": []
+      "tell": "⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️ **등번호 42 는 사진에서 눈으로 확인했다** — 포수 헬멧 챙에 42 가 또렷하다.\n⚠️ 포수다. 마스크를 쓴 샷은 얼굴이 가려 사람이 안 읽히는데, 받은 사진은 전부 마스크를 벗었거나 헬멧만 쓴 것이라 그대로 쓴다.\n⚠️ 계약 발표·사인 사진은 구단 재킷이라 `옷없음` 으로 뒀다. 옷은 사진이 정한다(규칙 36).\n⚠️ 심재학 단장과 둘이 악수한 사진은 `여럿` 이다(규칙 34).\n⚠️ 포수 장비 샷은 가슴보호대·레그가드가 유니폼을 거의 덮는다. 옷은 사진이 정하게 둔다.",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F5379%2F2026%2F12%2F07%2F0000333209_001_20261207163612808.png&type=a340",
+          "쓰임": "계약 발표 — 심재학 단장과 김태군이 구단 재킷 차림으로 악수",
+          "여럿": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F109%2F2026%2F12%2F07%2F0005650500_002_20261207163418022.jpg&type=a340",
+          "쓰임": "계약서에 사인하는 모습 — 구단 재킷",
+          "옷없음": true,
+          "아래": 8
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDdfNzYg%2FMDAxNzk2NTY5NTI0ODYw.N2WlSoutCHiNgxTW3ObNq1DaXj9AiQtm8jhxC0dTJnkg.40pJnWraW6wSq5w78ms5kIquvWvbKXp6JHBnoZPOT3wg.PNG%2Fimage.png&type=a340",
+          "쓰임": "포수 장비 차림으로 마운드 쪽을 보며 걷는다. 헬멧에 42, 마스크 벗음",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDFfMjkz%2FMDAxNzk2MDkwNTk0OTY2.nlBQ0VcStPdBa5CSc30GhZLCue2v_BZHjWvB_GaV3LYg.fumX5w4OO3cgaSjsoAvImq0jvROMB8fG876XHas6zGAg.JPEG%2F1796089663250.jpeg&type=ofullfill340_600_png",
+          "쓰임": "타격 직후 주먹 쥐고 포효 — 헬멧 쓰고 레그가드, 전신 세로"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDJfODUg%2FMDAxNzk2MTg3MDM4ODUw.8qswgKQ-fsRy8yUGbs4TPxwlzPkGOvNIpi_HdfX_5VMg.MP50AwNm0mXoyj_NGbdfPV5mrEbZzr78R8DHwuK_Smsg.PNG%2Fimage.png&type=a340",
+          "쓰임": "포수 장비 차림으로 엄지를 들며 환호 — 마스크 벗음",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDJfMTIw%2FMDAxNzk2MTc3MTEyNTYx.1w97uRG5o65oJ3wH5Y2YTWrokQffT_noMmALpb6CFNAg.TpKsU4drbo_lozD1nqB-9HNEh5Q10vcacn42WII4kFUg.PNG%2Fimage.png&type=a340",
+          "쓰임": "포수 장비 차림으로 옆을 본다, 마스크를 손에 들었다",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDdfMjE0%2FMDAxNzk2NjE5MjUzOTI3.NR4BW4XrZjDzgq1Qjvs-B91jDZ5_GLDjQshk5a6WixAg.2EhsIlR7eGIb57dfM7JXHAs0FKBRSIfH2wPY2d6bIbQg.PNG%2F%25B1%25E8%25C5%25C2%25B1%25BA-1.png&type=a340",
+          "쓰임": "타격 직후 손가락으로 더그아웃을 가리키며 소리친다 — 헬멧, 상반신"
+        }
+      ]
     },
     {
       "name": "심재학",
@@ -60,8 +119,39 @@
       "number": "",
       "look": "",
       "role": "KIA 타이거즈 단장. 두 계약을 발표하며 전상현을 \"불펜에 꼭 필요한 핵심 전력\", 김태군을 \"풍부한 경험과 수비력을 갖춘\" 선수로 평가했다.",
-      "tell": "⚠️ **단장이다. 유니폼을 입지 않는다**(규칙 12 끝) — 정장이나 구단 재킷, 등번호 없음.\n⚠️ 정장 사진은 `\"정장\": true` 를 적는다(규칙 28). 팀 색을 적지 않는다.\n⚠️ 사진이 오면 생김새(look)를 글로 적지 않는다.",
-      "photos": []
+      "tell": "⚠️ **단장이다. 유니폼을 입지 않는다**(규칙 12 끝) — 구단 재킷이나 정장, 등번호 없음.\n⚠️ 받은 사진은 **구단 재킷 셋과 정장 하나**다. 정장 사진에는 `\"정장\": true` 를 적어 모자가 저절로 생기지 않게 한다(규칙 28·36).\n⚠️ 재킷 사진은 `옷없음` 이다. 옷은 사진이 정한다 — 팀 색을 글로 다시 적지 않는다(규칙 36).\n⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다.\n⚠️ 선수와 둘이 악수한 사진은 `여럿` 이다(규칙 34).",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDRfMjk4%2FMDAxNzk2MzU5MTIyNjkx.F8OArxcWFvD4QGNWBHw4i6vBZAt5IZVKzGm1vlwQtcIg.3zyiksjoLrYQuHsiUIPDOz1JXus0V-EO1nlC3aCDUWAg.PNG%2F%25BD%25BA%25C5%25A9%25B8%25B0%25BC%25A6_2026-12-04_133838.png&type=a340",
+          "쓰임": "구단 엠블럼 앞에서 주먹을 쥐어 보인다 — 구단 재킷",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDVfNzIg%2FMDAxNzk2NDY5Njg1NDYz.4aAZMZ9L8MI5fO5lsOyUYXjiv_JtaStscw-C_ItvQGUg.bTEYIePYiMjd4Y7RejzumAteP_Mx4_AleDM3n9SajUIg.PNG%2F%25B1%25E2%25BE%25C6_%25BD%25C9%25C0%25E7%25C7%25D0_%25B4%25DC%25C0%25E5_FA_%25C7%25E0%25BA%25B8_%25BF%25EC%25B7%25C1%252C_%25B1%25B8%25C0%25DA%25BF%25ED_%25BF%25F8%25C5%25C2%25C0%25CE_%25BF%25C0%25C6%25DB%25BC%25B3%25BF%25A1%25B5%25B5_%25BA%25F3%25BC%25D5_%25283%2529.png&type=a340",
+          "쓰임": "앉아서 두 손을 모으고 생각하는 표정 — 구단 재킷",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDZfMjcw%2FMDAxNzk2NTEwNTI4NTYz.heMtnYrlya2DTZuwhZklJeE1fMXp2vWA_zMTf4aYs2kg.wyIgvAHx7S9ZTbCbFDRcvGRUXCqVVPJP8PWMSknwW3Ug.JPEG%2F112.jpg&type=a340",
+          "쓰임": "회의 자리에서 웃으며 말한다 — 밝은 색 정장 재킷",
+          "정장": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDRfOCAg%2FMDAxNzk2MzQ0NjgwMDA3.NXc9JUSowYh_c48sJKfXzMWrwQJ3XMwmt_LMTBGESJ8g.nk7pqImS3paa187jWWsOgu2OafWdGNQ_-_CLj9uVwZIg.JPEG%2F1796344679443.jpg&type=a340",
+          "쓰임": "야외에서 옆을 보며 말한다 — 구단 재킷, 측면",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F241%2F2026%2F12%2F07%2F0003545641_001_20261207144509305.jpg&type=a340",
+          "쓰임": "계약 발표 — 전상현과 구단 재킷 차림으로 악수",
+          "여럿": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F5379%2F2026%2F12%2F07%2F0000333209_001_20261207163612808.png&type=a340",
+          "쓰임": "계약 발표 — 김태군과 구단 재킷 차림으로 악수",
+          "여럿": true
+        }
+      ]
     }
   ],
   "sources": [
