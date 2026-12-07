@@ -474,6 +474,30 @@ async function cmdScenes(flags) {
   log.info(`합계 약 $${cost.totalUsd}`);
   log.info(cost.note);
 
+  // ⚠⚠ 돈을 쓰기 **전에** 멈춘다 (2026-12-07).
+  //
+  // 30화에서 새었다. 상한은 images.mjs 에 $3 으로 있었지만
+  // **이미지에만** 걸려 있었다. 이미지 $0.98 은 그 안이라 통과했고,
+  // AI 영상 $2.22 는 세는 사람이 없어서 합계 $3.20 이 그냥 나갔다.
+  // 예상 비용은 바로 위에 찍히고 있었는데 **보는 사람이 없었다.**
+  // 사람의 주의력이 아니라 코드가 세게 했다(규칙 3·13·37 과 같은 자리).
+  //
+  // ⚠️ 여기서 멈추면 **0원**이다. 그림은 다음 단계에서 그린다.
+  // ⚠️ 올려야 하면 MAX_USD 환경변수를 쓴다. 다만 그건 운영자가
+  //    올리라고 할 때만이고, 내가 혼자 올리지 않는다.
+  const costCap = Number(env('MAX_USD', String(DEFAULT_MAX_USD)));
+  if (Number.isFinite(costCap) && costCap > 0 && cost.totalUsd > costCap) {
+    log.raw('');
+    log.error(`예상 비용 $${cost.totalUsd} 이 상한 $${costCap} 을 넘습니다. 그림을 그리기 전에 멈춥니다 (여기까지 0원).`);
+    log.info(`이미지 ${cost.imageCount}장 $${cost.imageUsd} · AI 영상 ${cost.videoCount}클립 $${cost.videoUsd}`);
+    if (cost.videoUsd > 0) {
+      log.info('AI 영상이 비용의 대부분입니다. video_ratio 를 0 으로 두면 그만큼 빠집니다.');
+    }
+    log.info('대본을 줄이거나, 운영자가 올리라고 하면 MAX_USD 로 상한을 올려서 다시 거세요.');
+    log.info(`장면 파일은 저장했습니다: ${contentPath(id, 'scenes.json')}`);
+    throw new Error(`예상 비용 $${cost.totalUsd} > 상한 $${costCap}`);
+  }
+
   log.raw('');
   if (problems.length) {
     log.error(`확인이 필요한 문제 ${problems.length}건 — 상태를 SCENES_READY로 올리지 않았습니다:`);

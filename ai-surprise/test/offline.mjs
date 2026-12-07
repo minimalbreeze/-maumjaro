@@ -7648,6 +7648,44 @@ await asyncTest('물결표 범위를 "에서" 로 읽고 한 꼴로 맞춘다 (2
   }
 });
 
+await asyncTest('AI 영상은 기본으로 안 쓴다 — 코드와 워크플로가 같다 (2026-12-07)', async () => {
+  // ⚠⚠ 운영자: "다음부터 영상 비용 줄여라" / "수익도 없는데 비용이
+  //    너무 과다하다" / "비용 1500원을 넘기지 마라".
+  //
+  //    30화 실측 — 이미지 49장 $0.98, AI 영상 7클립 $2.22, 합계 $3.20.
+  //    **영상이 69%** 다. 길이를 반으로 줄여도 영상이 남아 있으면
+  //    상한을 못 맞춘다.
+  //
+  // ⚠️ 코드 기본값만 고치면 소용없다 — 워크플로의 `video_ratio`
+  //    기본값이 이긴다. SPORTS_MINUTES 를 5 로 내렸을 때 워크플로가
+  //    8 을 덮어쓰던 것과 같은 자리다. 둘을 함께 본다.
+  const { DEFAULT_VIDEO_RATIO, assignAssetTypes, ASSET_TYPE } =
+    await import('../src/scenes/assets.mjs');
+
+  assert.equal(DEFAULT_VIDEO_RATIO, 0, 'AI 영상 기본값은 0 입니다');
+
+  // 기본값으로 돌리면 영상 샷이 하나도 안 나온다.
+  const out = assignAssetTypes(designedScenes(), {});
+  const videos = out
+    .flatMap((sc) => sc.shots || [])
+    .filter((sh) => sh.assetType === ASSET_TYPE.VIDEO);
+  assert.equal(videos.length, 0, '기본값인데 AI 영상 샷이 생겼습니다');
+
+  // 워크플로의 기본값도 0 이어야 한다.
+  const fsMod = await import('node:fs');
+  const yml = fsMod.readFileSync(
+    new URL('../../.github/workflows/ai-surprise.yml', import.meta.url),
+    'utf8'
+  );
+  const block = yml.match(/video_ratio:[\s\S]{0,260}?default:\s*'([^']*)'/);
+  assert.ok(block, '워크플로에서 video_ratio 기본값을 못 찾았습니다');
+  assert.equal(
+    Number(block[1]),
+    DEFAULT_VIDEO_RATIO,
+    `워크플로 기본값(${block[1]})과 코드 기본값(${DEFAULT_VIDEO_RATIO})이 다릅니다`
+  );
+});
+
 await asyncTest('이닝 분수 기호를 풀어 읽는다 (2026-12-07, 30화)', async () => {
   // ⚠️ 야구 기사는 이닝을 ⅓·⅔ 로 적는다("5경기 7⅓이닝 무실점").
   //    자막에는 그 꼴이 눈에 익으니 대본은 그대로 쓰고 **읽기만** 푼다.

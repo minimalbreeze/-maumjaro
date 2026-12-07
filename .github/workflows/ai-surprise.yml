@@ -80,9 +80,9 @@ on:
         default: false
         type: boolean
       video_ratio:
-        description: 'AI 영상 비중 (0.15 = 샷의 15%만 영상. 올리면 비싸집니다)'
+        description: 'AI 영상 비중 (0 = 안 씀. 0.15 로 올리면 편당 2천원쯤 더 듭니다)'
         required: false
-        default: '0.15'
+        default: '0'
       count:
         description: '찾을 소재 수'
         required: false
