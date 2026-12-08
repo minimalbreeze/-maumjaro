@@ -1,0 +1,146 @@
+{
+  "kind": "SPORTS",
+  "title": "대체 선수로 두 번 들어왔다 나간 투수가 포스트시즌 승리투수가 됐다",
+  "premise": "시라카와 케이쇼(25)가 KIA와 총액 20만 달러(약 2억 6000만원)에 재계약했다. 그런데 금액보다 그가 걸어온 길이 특이하다 — 2024년 SSG에 로에니스 엘리아스의 부상 대체 선수로 6주 단기 계약으로 KBO에 들어왔고, 두산에서도 브랜든 와델의 대체 선수로 뛰었다. 12경기 57⅓이닝 4승 5패 평균자책점 5.60을 남기고 팔꿈치 부상으로 시즌을 완주하지 못한 채 일본으로 돌아가 수술을 받았다. 재활 뒤 독립리그를 거쳐 2026년 5월 제리드 데일의 후임으로 KIA에 입단했고, 정규시즌 18경기(17선발) 83⅓이닝 4승 5패 평균자책점 4.75를 기록했다. 10월 20일 LG와의 준플레이오프 3차전에서 5이닝 9탈삼진 1실점으로 데일리 MVP에 뽑히며 아시아쿼터 선수로는 처음으로 포스트시즌 승리투수가 됐다. 2027시즌에는 처음으로 스프링캠프부터 KBO 소속으로 뛴다.",
+  "angle": "한 사람만 본다. 2024년부터 지금까지를 시간순으로 되짚는다 — 대체 선수로 두 번, 팔꿈치 수술, 독립리그, 그리고 10월 20일. 금액은 마지막에 한 번만 꺼낸다. 어제 KIA가 쓴 81억은 비교용으로 한 줄만 쓰고 더 끌지 않는다. ⚠️ 아시아쿼터의 금액 제도가 FA 와 어떻게 다른지는 기사에 없으므로 '싸게 데려왔다'고 말하지 않는다. 5분짜리 짧은 편이다.",
+  "sections": [
+    {
+      "key": "HOOK",
+      "label": "처음 들어온 방식",
+      "note": "2024년 KBO 데뷔가 6주 단기 계약이었다. 남의 자리를 메우러 온 사람이다. 한 줄로 끝낸다"
+    },
+    {
+      "key": "TWICE",
+      "label": "대체 선수로 두 번",
+      "note": "SSG 엘리아스 대체 6주, 두산 와델 대체. 12경기 57⅓이닝 4승 5패 ERA 5.60. 그리고 팔꿈치 부상으로 완주 못 하고 일본으로"
+    },
+    {
+      "key": "BACK",
+      "label": "수술하고 독립리그로",
+      "note": "수술·재활·독립리그. 2026년 5월 제리드 데일 후임으로 KIA 입단. 복귀 첫 경기 롯데 상대 5이닝 무실점 승리"
+    },
+    {
+      "key": "OCT",
+      "label": "10월 20일",
+      "note": "LG와의 준플레이오프 3차전 5이닝 9탈삼진 1실점, 팀은 13-1 승. 데일리 MVP. 아시아쿼터 선수로는 처음 포스트시즌 승리투수"
+    },
+    {
+      "key": "PRICE",
+      "label": "그래서 받은 것",
+      "note": "총액 20만 달러 — 계약금 3만·연봉 12만·인센티브 5만. 어제 같은 구단이 81억을 썼다는 건 한 줄만. 아시아쿼터 제도는 모른다고 적는다"
+    },
+    {
+      "key": "CLOSE",
+      "label": "내년 2월",
+      "note": "처음으로 스프링캠프부터 KBO 소속이다. 본인 말로 닫는다"
+    }
+  ],
+  "people": [
+    {
+      "name": "시라카와",
+      "team": "KIA",
+      "number": "63",
+      "look": "",
+      "role": "KIA 타이거즈 아시아쿼터 투수. 25세. 등번호 63. 2024년 SSG 랜더스에 로에니스 엘리아스의 부상 대체 선수로 6주 단기 계약을 맺으며 KBO리그에 데뷔했고, 두산 베어스에서도 브랜든 와델의 대체 선수로 뛰었다. 그해 12경기 57⅓이닝 4승 5패 평균자책점 5.60을 남기고 팔꿈치 부상으로 시즌을 완주하지 못한 채 일본으로 돌아가 수술을 받았다. 재활 뒤 독립리그에서 뛰다 2026년 5월 제리드 데일의 후임으로 KIA에 입단했다. 2026 정규시즌 18경기(17선발) 83⅓이닝 4승 5패 평균자책점 4.75. KBO 복귀 첫 경기에서 롯데를 상대로 5이닝 무실점 승리. 10월 20일 LG와의 준플레이오프 3차전에서 5이닝 9탈삼진 1실점으로 데일리 MVP에 선정됐고, 아시아쿼터 선수로는 처음으로 포스트시즌 승리투수가 됐다. 2026년 12월 8일 총액 20만 달러(계약금 3만·연봉 12만·인센티브 5만)에 재계약했다.",
+      "tell": "⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다(규칙 12).\n⚠️⚠️ **이 사람이 전에 중학생으로 나온 적이 있다.** `the youngest here` + `a lean build` + `a soft youthful face` 로 적었더니 그랬다. **25세 성인 프로 선수**이고, 지금은 사진이 아홉 장 있으니 글로 적을 일이 없다.\n⚠️ **등번호 63 은 사진에서 눈으로 확인했다** — 가슴과 등에 63 이 또렷하고 등에 「시라카와」 가 한글로 적혀 있다.\n⚠️ 번호가 있으므로 **뒷모습 샷을 써도 된다**(규칙 23). 사진에 그 샷이 들어 있다.\n⚠️ 계약 사인 사진은 **정장**이고 KIA 모자는 책상 위에 놓여 있다. 모자를 씌우지 않는다(규칙 28·36).\n⚠️ 투수다. 와인드업 꼭대기·공 놓기 직전으로 멈춘다(규칙 18).",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F117%2F2026%2F12%2F08%2F0004131400_001_20261208110707280.jpg&type=a340",
+          "쓰임": "재계약 사인 — 검은 정장 차림으로 책상에 앉아 펜을 들었다. KIA 모자는 책상 위에 놓여 있다",
+          "정장": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F076%2F2026%2F12%2F08%2F2026120901000488800036543_20261208111511581.jpg&type=a340",
+          "쓰임": "공 놓기 직전 — 글러브를 앞으로 들고, 등에 「시라카와 63」",
+          "아래": 10
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fimgnews.naver.net%2Fimage%2F660%2F2026%2F12%2F08%2F0000123143_002_20261208141110432.jpg&type=a340",
+          "쓰임": "투구 팔로스루 전신 — 흰 홈 유니폼, 마운드 위"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDFfMjY5%2FMDAxNzk2MTI0NDIzNzU2.Ppb8Sr_43dSh4JmchPSCqmc6ohSbrvN9l5gOb1lo-QYg.XQ-VDOY6wrkSDl3geowjDHnbIp19ZzX7EO5iZKEsrugg.PNG%2F%25BD%25BA%25C5%25A9%25B8%25B0%25BC%25A6_2026-12-01_202648.png&type=a340",
+          "쓰임": "주먹 쥐고 포효 — 글러브를 든 상반신"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDFfMTUg%2FMDAxNzk2MTI0NDMyNTIy.6XNMG5HiBLsdYcLOV1xfQ_oH2IQFtTZvSa7fnzUl50Ig.ALXONuZ1R6fibqAxNxGxeDMWzQEhi8w6HwT5mGdbyCQg.PNG%2F%25BD%25BA%25C5%25A9%25B8%25B0%25BC%25A6_2026-12-01_202613.png&type=a340",
+          "쓰임": "와인드업에서 팔이 나오는 옆모습 — 가슴에 63, 관중석이 보인다"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDFfOCAg%2FMDAxNzk2MTMwMzQ1NjY3.PMIjVdD01i30YNy5N7EvwWzKOxf55jXuWCKhkUGIjzIg.Ev_-L4A70vxwjLypVhJ-Yqna50YgC52HzAWNFnI3cK4g.PNG%2Fimage.png&type=a340",
+          "쓰임": "공을 든 손을 앞으로 내민 정면 상반신 — 가슴에 63"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDhfMTcz%2FMDAxNzk2NzIwMTUwNzY5.UYENBNAEnO5ODqhNaYZ6VSV2P4JBuqVzoyzbRvmuwmwg.pUj4sCZvTuDmw7AZPOyNd5MdXRQrgOO2Dmgj25dOGJwg.PNG%2F11.png&type=a340",
+          "쓰임": "뒷모습 — 등에 「시라카와 63」 이 또렷하고 고개를 돌려 웃는다"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDhfMjY2%2FMDAxNzk2NzEwODYzNDI3.VlpmSZ6ubi916LXWC_D5cq0MzWZV1xv48i6-FEG5Fngg.atJqw14xYC26PnhwQfjuLndBSo2NeC23-6hF2TOvvN8g.PNG%2F08.png&type=a340",
+          "쓰임": "공을 놓는 순간 정면 — 가슴에 63"
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDhfODAg%2FMDAxNzk2NzAxODgzMTI1.ysnTKzMYVo8LtxgqwAurafwNhQDJvPMZF38EhO2GRmUg.vh2zy1h6jX6XEKtod0a2EaI3MJa4eopOLT1WBCYRE7wg.PNG%2Fimage.png&type=a340",
+          "쓰임": "글러브를 들고 웃는 상반신 — 가슴에 63"
+        },
+        {
+          "url": "https://img4.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/08/sportalkr/20261208120437980ipas.jpg",
+          "쓰임": "재계약 사인 — 검은 정장으로 책상에 앉아 웃는다. KIA 모자는 책상 위에 놓여 있다",
+          "정장": true
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/08/sportalkr/20261208120439227flma.jpg",
+          "쓰임": "주먹을 쥐고 포효하는 전신 — 검정 상의에 빨간 소매, 글러브를 들었다"
+        },
+        {
+          "url": "https://img4.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/08/sportalkr/20261208120440453zrsx.jpg",
+          "쓰임": "준플레이오프 3차전 데일리 MVP 보드를 두 손으로 들고 섰다 — 검은 점퍼 차림",
+          "옷없음": true,
+          "아래": 9
+        },
+        {
+          "url": "https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/08/sportalkr/20261208120441890iljw.jpg",
+          "쓰임": "와인드업 꼭대기 — 앞 무릎이 가슴까지 올라오고 글러브는 가슴에, 뒷발이 투수판에"
+        },
+        {
+          "url": "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/08/sportalkr/20261208120443114kndj.jpg",
+          "쓰임": "던지는 팔이 뒤로 젖혀진 옆모습 — 등에 「시라카와 63」, 반대 손에 공"
+        }
+      ]
+    },
+    {
+      "name": "심재학",
+      "team": "KIA",
+      "number": "",
+      "look": "",
+      "role": "KIA 타이거즈 단장. 시라카와 재계약을 발표하며 \"선발진의 한 축을 맡아 순위 경쟁에서 큰 역할을 했다\", \"올 시즌 보여준 경쟁력을 높이 평가해 재계약을 추진하게 됐다\"고 말했다.",
+      "tell": "⚠️ **단장이다. 유니폼을 입지 않는다** — 구단 재킷이나 정장, 등번호 없음.\n⚠️ 재킷 사진은 `옷없음`, 정장 사진은 `정장` 으로 둔다(규칙 28·36).\n⚠️ 사진이 있으므로 생김새(look)를 글로 적지 않는다.\n⚠️ 이 편은 **시라카와 한 사람을 깊게 보는 편**이다. 단장은 말하는 자리에만 나온다.",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDRfMjk4%2FMDAxNzk2MzU5MTIyNjkx.F8OArxcWFvD4QGNWBHw4i6vBZAt5IZVKzGm1vlwQtcIg.3zyiksjoLrYQuHsiUIPDOz1JXus0V-EO1nlC3aCDUWAg.PNG%2F%25BD%25BA%25C5%25A9%25B8%25B0%25BC%25A6_2026-12-04_133838.png&type=a340",
+          "쓰임": "구단 엠블럼 앞에서 주먹을 쥐어 보인다 — 구단 재킷",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDVfNzIg%2FMDAxNzk2NDY5Njg1NDYz.4aAZMZ9L8MI5fO5lsOyUYXjiv_JtaStscw-C_ItvQGUg.bTEYIePYiMjd4Y7RejzumAteP_Mx4_AleDM3n9SajUIg.PNG%2F%25B1%25E2%25BE%25C6_%25BD%25C9%25C0%25E7%25C7%25D0_%25B4%25DC%25C0%25E5_FA_%25C7%25E0%25BA%25B8_%25BF%25EC%25B7%25C1%252C_%25B1%25B8%25C0%25DA%25BF%25ED_%25BF%25F8%25C5%25C2%25C0%25CE_%25BF%25C0%25C6%25DB%25BC%25B3%25BF%25A1%25B5%25B5_%25BA%25F3%25BC%25D5_%25283%2529.png&type=a340",
+          "쓰임": "앉아서 두 손을 모으고 생각하는 표정 — 구단 재킷",
+          "옷없음": true
+        },
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjEyMDRfOCAg%2FMDAxNzk2MzQ0NjgwMDA3.NXc9JUSowYh_c48sJKfXzMWrwQJ3XMwmt_LMTBGESJ8g.nk7pqImS3paa187jWWsOgu2OafWdGNQ_-_CLj9uVwZIg.JPEG%2F1796344679443.jpg&type=a340",
+          "쓰임": "야외에서 옆을 보며 말한다 — 구단 재킷, 측면",
+          "옷없음": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "스타뉴스 김우종 (2026-12-08) — [오피셜] KIA 또 공식발표, 시라카와와 총액 2억 6000만원에 재계약",
+      "url": "https://m.sports.naver.com/kbaseball/article/108/0003493881"
+    },
+    {
+      "name": "스포탈코리아 한휘 (2026-12-08) — [공식발표] \"NPB보다 한국 가고 싶었을지도\" 시라카와 20만$에 사인 완료",
+      "url": "https://v.daum.net/v/20261208120436863"
+    }
+  ]
+}
