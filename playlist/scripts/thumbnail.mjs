@@ -159,37 +159,51 @@ if (LOGO) {
   const mark = (() => {
     const light = existsSync(bold) ? bold : lockup;
     if (!existsSync(boldDark)) return light;
-    const sz = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height',
-      '-of', 'csv=p=0:s=x', light], { encoding: 'utf8' }).trim().split('x').map(Number);
-    const lh = Math.round(sz[1] * (lw / sz[0]));
-    const bx = Math.round((w - lw) / 2);
-    const by = Math.round((h - lh) / 2);
-    const r = spawnSync('ffmpeg', ['-v', 'info', '-i', art,
-      '-vf', `scale=${w}:${h},crop=${lw}:${lh}:${bx}:${by},format=gray,signalstats,metadata=print`,
-      '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
-    const txt = `${r.stdout || ''}${r.stderr || ''}`;
-    const grab = (k) => { const m = txt.match(new RegExp(`lavfi\\.signalstats\\.${k}=([\\d.]+)`)); return m ? Number(m[1]) : null; };
-    const avg = grab('YAVG');
-    if (avg === null) { console.log('   (로고 자리 밝기를 못 재서 밝은 로고를 씁니다)'); return light; }
-    /* ⚠️ 평균만 보면 안 된다 (2026-12-08).
+    /* ⚠️ 평균도 상위·하위 10% 도 답이 아니다 (2026-12-08).
      * 28집 긴 버전 그림은 왼쪽이 어두운 피아노, 오른쪽이 밝은 눈밭이라
-     * 평균 108 → 밝은 로고 4.57 로 **통과**가 떴다. 그런데 실제로는
-     * 글씨 픽셀의 34.6% 가 명암비 4.5 아래였다 — "lmalbreeze" 뒷부분이
-     * 눈 위에서 사라졌다. 평균은 밝은 쪽과 어두운 쪽이 서로를 가린다.
-     * 그래서 밝은 로고는 **가장 밝은 쪽(YHIGH, 상위 10%)** 에서,
-     * 어두운 로고는 **가장 어두운 쪽(YLOW, 하위 10%)** 에서 잰다.
-     * 둘 다 떨어지면 그 그림에는 가운데 로고를 못 쓴다. */
-    const hi = grab('YHIGH') ?? avg;
-    const lo = grab('YLOW') ?? avg;
-    const lum = (v) => ((v / 255) ** 2.2);
+     * 평균 108 → 흰 로고 4.57 로 **통과**가 떴다. 그런데 글씨를 하나하나
+     * 재 보니 33.4% 가 기준 4.5 아래였고, "lmalbreeze" 뒷부분이 눈 위에서
+     * 실제로 사라져 있었다. 평균은 밝은 쪽과 어두운 쪽이 서로를 가린다.
+     *
+     * 그래서 **로고 글씨가 실제로 놓이는 픽셀만** 골라서 잰다.
+     * 로고의 알파 채널을 뽑아 글씨 자리를 알아내고, 그 자리의 그림 밝기와
+     * 로고 색의 명암비를 하나씩 계산한다. 추정이 아니라 실측이다. */
+    const grayOf = (args) => {
+      const r2 = spawnSync('ffmpeg', ['-v', 'error', ...args, '-frames:v', '1', '-f', 'rawvideo', '-'],
+        { maxBuffer: 1 << 28 });
+      return r2.status === 0 ? r2.stdout : null;
+    };
+    const sz2 = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height',
+      '-of', 'csv=p=0:s=x', light], { encoding: 'utf8' }).trim().split('x').map(Number);
+    const lh2 = Math.round(sz2[1] * (lw / sz2[0]));
+    const bx2 = Math.round((w - lw) / 2);
+    const by2 = Math.round((h - lh2) / 2);
+    const bgPx = grayOf(['-i', art, '-vf', `scale=${w}:${h},crop=${lw}:${lh2}:${bx2}:${by2},format=gray`]);
+    const alPx = grayOf(['-i', light, '-vf', `scale=${lw}:${lh2},format=rgba,alphaextract`]);
+    const lum = (v) => { const s2 = v / 255; return s2 > 0.03928 ? (((s2 + 0.055) / 1.055) ** 2.4) : s2 / 12.92; };
     const cr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    const crLight = cr(lum(239), lum(hi));    // 밝은 로고 #f2efe9 — 밝은 쪽에서 가장 불리하다
-    const crDark = cr(lum(72), lum(lo));      // 어두운 로고 #1f5c50 — 어두운 쪽에서 가장 불리하다
-    const dark = crDark > crLight;
-    console.log(`   로고 자리 밝기 ${avg.toFixed(0)} (어두운 쪽 ${lo.toFixed(0)} · 밝은 쪽 ${hi.toFixed(0)})`
-      + ` → 밝은 ${crLight.toFixed(2)} · 어두운 ${crDark.toFixed(2)}  ⇒ ${dark ? '어두운' : '밝은'} 로고`);
-    if (Math.max(crLight, crDark) < 4.5) {
-      console.log(`   ⚠️ 가장 불리한 자리의 명암비가 ${Math.max(crLight, crDark).toFixed(2)} 입니다 (기준 4.5).`
+    if (!bgPx || !alPx || !bgPx.length) {
+      console.log('   (로고 자리 밝기를 못 재서 밝은 로고를 씁니다)');
+      return light;
+    }
+    const n = Math.min(bgPx.length, alPx.length);
+    const ink = [];
+    for (let i = 0; i < n; i += 1) if (alPx[i] > 160) ink.push(bgPx[i]);
+    if (!ink.length) { console.log('   (로고 글씨 자리를 못 찾아서 밝은 로고를 씁니다)'); return light; }
+    const miss = (v) => {
+      const Li = lum(v);
+      let bad = 0;
+      for (const b of ink) if (cr(Li, lum(b)) < 4.5) bad += 1;
+      return (100 * bad) / ink.length;
+    };
+    const mLight = miss(239);   // 밝은 로고 #f2efe9
+    const mDark = miss(72);     // 어두운 로고 #1f5c50
+    const dark = mDark < mLight;
+    const worst = Math.min(mLight, mDark);
+    console.log(`   로고 글씨 ${ink.length}px — 명암비 4.5 미달: 밝은 ${mLight.toFixed(1)}% · 어두운 ${mDark.toFixed(1)}%`
+      + `  ⇒ ${dark ? '어두운' : '밝은'} 로고`);
+    if (worst >= 5) {
+      console.log(`   ⚠️ 글씨의 ${worst.toFixed(1)}% 가 기준 4.5 아래입니다.`
         + ' 이 그림은 로고 자리의 밝기 폭이 너무 넓습니다 —'
         + ' 가운데 로고 대신 기본 썸네일(자막 띠)을 쓰세요.');
     }
