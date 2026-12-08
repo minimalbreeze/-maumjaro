@@ -93,6 +93,9 @@ const COPYRIGHTED_SONGS = [
   'have yourself a merry little christmas', 'santa claus is coming', 'santa claus is comin',
   'let it snow', 'the christmas song', 'chestnuts roasting', 'silver bells',
   'blue christmas', 'feliz navidad', 'last christmas', 'all i want for christmas',
+  /* 2026-12-08. 28집 후보에 그대로 통과해서 더한다. 'holly jolly christmas' 는
+   * 제목이 'Christmas Songs - Holly Jolly' 로 와서 안 걸렸다. */
+  "i'll be home for christmas", 'ill be home for christmas', 'holly jolly',
   'sleigh ride', 'holly jolly christmas', 'little drummer boy', 'do you hear what i hear',
   "it's the most wonderful time", 'its the most wonderful time', 'mary did you know',
   /* 2026-11-19. 캐럴 집을 다시 보다가 걸렸다. 제목이 전통 캐럴처럼
@@ -564,7 +567,26 @@ function badTitle(t) {
   /* 저작권 살아 있는 곡의 제목은 무드와 상관없이 막는다.
    * 구두점을 빼고 견준다 — "It's" 와 "Its" 가 둘 다 온다. */
   const flat = String(t).toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ');
-  const song = COPYRIGHTED_SONGS.find((x) => flat.includes(x.replace(/[^a-z0-9 ]/g, '')));
+  let song = COPYRIGHTED_SONGS.find((x) => flat.includes(x.replace(/[^a-z0-9 ]/g, '')));
+  /* ⚠️ 제목이 잘려서 오는 경우 (2026-12-08).
+   * Jamendo 는 긴 제목을 42자에서 "…" 로 끊어 준다. 그래서
+   *   "It's beginning to look a lot like Christm…"
+   * 이 통째 비교를 빠져나갔다 — 4집을 멜로디 주장으로 망친 **바로 그 곡**이
+   * 28집 후보로 다시 들어왔다. 끝의 잘린 낱말을 떼고, 막아야 할 곡과
+   * **연속 다섯 낱말**이 겹치면 막는다. 통째 비교만으로는 못 잡는다. */
+  if (!song) {
+    const ws = flat.trim().split(' ').filter(Boolean);
+    if (/…|\.\.\.\s*$/.test(String(t))) ws.pop();
+    const grams = new Set();
+    for (let i = 0; i + 5 <= ws.length; i += 1) grams.add(ws.slice(i, i + 5).join(' '));
+    if (grams.size) {
+      song = COPYRIGHTED_SONGS.find((x) => {
+        const fw = x.replace(/[^a-z0-9 ]/g, '').trim().split(' ').filter(Boolean);
+        for (let i = 0; i + 5 <= fw.length; i += 1) if (grams.has(fw.slice(i, i + 5).join(' '))) return true;
+        return false;
+      });
+    }
+  }
   if (song) return `저작권 살아 있는 곡: ${song}`;
 
   /* 남의 곡을 다시 연주한 것·타입 비트. 구두점을 뗀 제목과 견준다. */
