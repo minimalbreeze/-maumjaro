@@ -167,19 +167,31 @@ if (LOGO) {
     const r = spawnSync('ffmpeg', ['-v', 'info', '-i', art,
       '-vf', `scale=${w}:${h},crop=${lw}:${lh}:${bx}:${by},format=gray,signalstats,metadata=print`,
       '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
-    const m = `${r.stdout || ''}${r.stderr || ''}`.match(/lavfi\.signalstats\.YAVG=([\d.]+)/);
-    if (!m) { console.log('   (로고 자리 밝기를 못 재서 밝은 로고를 씁니다)'); return light; }
-    const avg = Number(m[1]);
+    const txt = `${r.stdout || ''}${r.stderr || ''}`;
+    const grab = (k) => { const m = txt.match(new RegExp(`lavfi\\.signalstats\\.${k}=([\\d.]+)`)); return m ? Number(m[1]) : null; };
+    const avg = grab('YAVG');
+    if (avg === null) { console.log('   (로고 자리 밝기를 못 재서 밝은 로고를 씁니다)'); return light; }
+    /* ⚠️ 평균만 보면 안 된다 (2026-12-08).
+     * 28집 긴 버전 그림은 왼쪽이 어두운 피아노, 오른쪽이 밝은 눈밭이라
+     * 평균 108 → 밝은 로고 4.57 로 **통과**가 떴다. 그런데 실제로는
+     * 글씨 픽셀의 34.6% 가 명암비 4.5 아래였다 — "lmalbreeze" 뒷부분이
+     * 눈 위에서 사라졌다. 평균은 밝은 쪽과 어두운 쪽이 서로를 가린다.
+     * 그래서 밝은 로고는 **가장 밝은 쪽(YHIGH, 상위 10%)** 에서,
+     * 어두운 로고는 **가장 어두운 쪽(YLOW, 하위 10%)** 에서 잰다.
+     * 둘 다 떨어지면 그 그림에는 가운데 로고를 못 쓴다. */
+    const hi = grab('YHIGH') ?? avg;
+    const lo = grab('YLOW') ?? avg;
     const lum = (v) => ((v / 255) ** 2.2);
     const cr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    const crLight = cr(lum(239), lum(avg));   // 밝은 로고 #f2efe9
-    const crDark = cr(lum(72), lum(avg));     // 어두운 로고 #1f5c50
+    const crLight = cr(lum(239), lum(hi));    // 밝은 로고 #f2efe9 — 밝은 쪽에서 가장 불리하다
+    const crDark = cr(lum(72), lum(lo));      // 어두운 로고 #1f5c50 — 어두운 쪽에서 가장 불리하다
     const dark = crDark > crLight;
-    console.log(`   로고 자리 밝기 ${avg.toFixed(0)} → 밝은 ${crLight.toFixed(2)} · 어두운 ${crDark.toFixed(2)}`
-      + `  ⇒ ${dark ? '어두운' : '밝은'} 로고`);
+    console.log(`   로고 자리 밝기 ${avg.toFixed(0)} (어두운 쪽 ${lo.toFixed(0)} · 밝은 쪽 ${hi.toFixed(0)})`
+      + ` → 밝은 ${crLight.toFixed(2)} · 어두운 ${crDark.toFixed(2)}  ⇒ ${dark ? '어두운' : '밝은'} 로고`);
     if (Math.max(crLight, crDark) < 4.5) {
-      console.log(`   ⚠️ 그래도 명암비가 ${Math.max(crLight, crDark).toFixed(2)} 입니다 (기준 4.5).`
-        + ' 그림 자리를 바꾸거나 로고를 다른 데로 옮겨야 합니다.');
+      console.log(`   ⚠️ 가장 불리한 자리의 명암비가 ${Math.max(crLight, crDark).toFixed(2)} 입니다 (기준 4.5).`
+        + ' 이 그림은 로고 자리의 밝기 폭이 너무 넓습니다 —'
+        + ' 가운데 로고 대신 기본 썸네일(자막 띠)을 쓰세요.');
     }
     return dark ? boldDark : light;
   })();
