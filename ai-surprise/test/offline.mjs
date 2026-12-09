@@ -5490,11 +5490,11 @@ section('4-r. 쇼츠를 여덟 편으로 늘린다');
 
 const shortsMod = await import('../src/video/shorts.mjs');
 
-test('스포츠만 열 편 40~70초, 나머지는 그대로', () => {
+test('스포츠만 열 편 15~25초, 나머지는 그대로', () => {
   // 본편보다 쇼츠 반응이 좋아서 늘렸다. 다른 종류까지 같이 바꾸면
   // 이야기 편이 토막난다 — 거기는 한 편이 완결돼야 한다.
   assert.equal(shortsMod.shortsCountFor('SPORTS'), 10);
-  assert.deepEqual(shortsMod.shortsLengthFor('SPORTS'), { min: 40, max: 70 });
+  assert.deepEqual(shortsMod.shortsLengthFor('SPORTS'), { min: 15, max: 25 });
   assert.equal(shortsMod.shortsCountFor('TALE'), 3);
   assert.deepEqual(shortsMod.shortsLengthFor('TALE'), { min: 60, max: 90 });
   assert.deepEqual(shortsMod.shortsLengthFor(null), { min: 60, max: 90 });
@@ -5518,7 +5518,11 @@ test('길이를 안 넘기면 0초가 되지 않는다', () => {
     const picked = shortsMod.pickShorts(scenes, { kind: 'SPORTS', ...opts });
     assert.ok(picked.length > 1, `${JSON.stringify(opts)} 에서 ${picked.length}편만 나왔습니다`);
     for (const p of picked) {
-      assert.ok(p.duration >= 40, `${p.duration}초짜리가 나왔습니다 — 길이가 0으로 떨어졌습니다`);
+      // ⚠️ 하한을 글로 박지 않는다. SHORTS_LENGTH 를 바꿀 때마다 여기가 깨졌다
+      //    (2026-12-09 에 40→15 로 내리면서 한 번). 이 검사가 보려는 것은
+      //    「길이가 0 으로 떨어지지 않는다」이지 특정 초가 아니다.
+      const 하한 = shortsMod.shortsLengthFor('SPORTS').min;
+      assert.ok(p.duration >= 하한, `${p.duration}초짜리가 나왔습니다 — 길이가 0 으로 떨어졌습니다 (하한 ${하한})`);
     }
   }
   // 넘긴 값은 그대로 이긴다.
@@ -7646,6 +7650,64 @@ await asyncTest('물결표 범위를 "에서" 로 읽고 한 꼴로 맞춘다 (2
   for (const 물결 of ['~', '\u223c', '\u301c']) {
     assert.equal(r(`최소 5${물결}6년입니다.`), '최소 오에서 육년입니다.', '물결표 꼴 하나를 못 읽습니다');
   }
+});
+
+const FFM = await import('../src/video/ffmpeg.mjs');
+
+await asyncTest('첫머리 자막은 띠 없이 그림 위에 바로 올린다 (2026-12-09)', async () => {
+  // ⚠⚠ 운영자: **"0초부터 선수 얼굴에 큰 숫자나 인용 자막을 넣고,
+  //    인트로는 없애기"**
+  //
+  //    코드에 따로 붙는 인트로는 없었다. 인트로처럼 보이던 것은 화면 위
+  //    300px 를 78% 불투명으로 덮던 **검은 띄**였다. 그 띄가 선수 얼굴을
+  //    가리면 첫 세 초가 그림이 아니라 검은 판이 된다.
+  const { hookFilters, HOOK_SECONDS, HOOK_BAR_HEIGHT } = FFM;
+
+  const f = hookFilters({ textPath: 'h.txt', fontFile: '/f.ttf', width: 1080, height: 1920 });
+  const all = f.join(' | ');
+
+  // 띄가 없다.
+  assert.equal(HOOK_BAR_HEIGHT, 0, '띄 높이는 0 입니다');
+  assert.ok(!/drawbox/.test(all), '검은 띄(drawbox)가 남아 있습니다');
+  assert.equal(f.length, 1, '글자 하나만 그린다');
+
+  // 썸네일과 같은 방식 — 두꺼운 검은 외곡선으로 읽힌다(규칙 29-5).
+  assert.ok(/borderw=\d\d/.test(all), '외곡선이 없거나 너무 얇습니다');
+  assert.ok(/bordercolor=black/.test(all), '외곡선이 검정이 아닙니다');
+
+  // 숫자가 결론이므로 노란이다(썸네일 아랫줄과 같은 자리).
+  assert.ok(/fontcolor=#ffd54a/.test(all), '글자가 노란색이 아닙니다');
+
+  // 0초부터 나온다.
+  assert.ok(/enable='lt\(t,/.test(all), '0초부터 나오는 조건이 아닙니다');
+  assert.ok(HOOK_SECONDS >= 2.5, `읽을 시간이 모자랍니다 (${HOOK_SECONDS}초)`);
+
+  // 전보다 크다(92px 였다).
+  const size = Number(all.match(/fontsize=(\d+)/)[1]);
+  assert.ok(size > 92, `글자가 안 커졌습니다 (${size}px)`);
+
+  // 나레이션 자막은 아래에 깔리므로 위쪽에 둔다.
+  const y = Number(all.match(/:y=(\d+):/)[1]);
+  assert.ok(y < 1920 / 2, `위쪽이 아닙니다 (y=${y})`);
+});
+
+await asyncTest('첫머리 자막은 따옴표 안의 말을 숫자보다 먼저 고른다 (2026-12-09)', async () => {
+  // 운영자가 "큰 숫자나 **인용**" 을 함께 적었다. 사람의 말은 숫자보다
+  // 먼저 읽히고, 기사에서 그대로 온 것이라 지어낼 여지가 없다.
+  const { hookLine } = await import('../src/video/shorts.mjs');
+
+  const 나온것 = hookLine(
+    ['시라카와는 "한국으로 돌아가고 싶었다"고 말했습니다.', '그해 12경기를 던졌습니다.'],
+    { names: ['시라카와'] }
+  );
+  assert.ok(나온것.includes('한국으로'), `인용을 안 골랐습니다: ${JSON.stringify(나온것)}`);
+
+  // ⚠️ 따옴표는 벗겨서 내보낸다. 큰 글자에 따옴표까지 넣으면 자리만 먹는다.
+  assert.ok(!나온것.includes('"'), `따옴표가 남았습니다: ${JSON.stringify(나온것)}`);
+
+  // 따옴표가 없으면 전처럼 숫자를 고른다.
+  const 숫자 = hookLine(['그해 12경기를 던졌습니다.'], { names: [] });
+  assert.ok(/12/.test(숫자), `숫자를 안 골랐습니다: ${JSON.stringify(숫자)}`);
 });
 
 await asyncTest('AI 영상은 기본으로 안 쓴다 — 코드와 워크플로가 같다 (2026-12-07)', async () => {

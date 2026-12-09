@@ -297,18 +297,47 @@ export function outroFilters({ textPath, fontFile, duration, seconds = OUTRO_SEC
  * 첫 줄과 겹쳐 둘 다 못 읽는다.
  * 왜 글씨가 마무리보다 큰가 — 이 글자 하나가 엄지를 멈추는 일을 한다.
  */
-export const HOOK_SECONDS = 1.4;
-export const HOOK_BAR_HEIGHT = 300;
-export const HOOK_BAR_TOP = 300;
+// ⚠⚠ **2026-12-09: 검은 띄를 없았다**(운영자 **"0초부터 선수 얼굴에 큰
+// 숫자나 인용 자막을 넣고, 인트로는 없애기"**).
+//
+// 코드에 따로 붙는 인트로는 원래 없었다 — 영상은 바로 첫 샷으로 시작한다.
+// 인트로처럼 보이던 것은 **이 검은 띄**였다. 화면 위 300px 를 78% 불투명으로
+// 덮어서, 첫 두 초가 그림이 아니라 **검은 판 위의 글자**로 보였다.
+// 선수 얼굴이 거기 가려지면 그게 곧 인트로다.
+//
+// 지금은 썸네일과 **같은 방식**이다(규칙 29-5) — 띄 없이 그림 위에
+// 바로, 두꺼운 검은 외곡선만으로 읽힌다. 그래서 0초에 보이는 것이
+// **얼굴 + 숫자**가 된다.
+//
+// ⚠️ 글자는 **노란색**이다. 썸네일에서 운영자가 아랫줄(결론)에 노란을
+//    준 것과 같은 자리다 — 숫자가 결론이므로 노란이 먼저 눈에 든다.
+// ⚠️ 위쪽에 둔다. 나레이션 자막이 아래에 깔리므로 같은 자리에 두면
+//    둘 다 못 읽는다(전에 띄를 위에 둔 까닭과 같다).
+// ⚠️ 1.4초 → **3초**. 쇼츠가 15~25초로 짧아졌으므로 비율로는 더 커졌고,
+//    소리를 끄고 넘기는 사람이 읽을 시간이 필요하다.
+export const HOOK_SECONDS = 3;
 
-export function hookFilters({ textPath, fontFile, seconds = HOOK_SECONDS, width = 1080 }) {
+/** 띄는 안 깔지만, 예전 값을 읽던 곳이 있으므로 이름은 남긴다. 둘 다 0 이다. */
+export const HOOK_BAR_HEIGHT = 0;
+export const HOOK_BAR_TOP = 0;
+
+export function hookFilters({
+  textPath,
+  fontFile,
+  seconds = HOOK_SECONDS,
+  width = 1080,
+  height = 1920,
+}) {
   const on = `lt(t,${Number(seconds).toFixed(3)})`;
-  const y = HOOK_BAR_TOP;
+  // 글자 크기는 화면 폭에서 재어 넣는다. 1080 → 130px (전 92px).
+  const size = Math.round(width * 0.12);
+  // 위쪽 17% 지점. 얼굴이 보통 화면 위 삼분의 일에 온다.
+  const y = Math.round(height * 0.17);
   return [
-    `drawbox=x=0:y=${y}:w=${width}:h=${HOOK_BAR_HEIGHT}:color=black@0.78:t=fill:enable='${on}'`,
     `drawtext=expansion=none:fontfile='${escapeFilterPath(fontFile)}':` +
-      `textfile='${escapeFilterPath(textPath)}':fontcolor=white:fontsize=92:` +
-      `line_spacing=22:x=(w-text_w)/2:y=${y + 60}:enable='${on}'`,
+      `textfile='${escapeFilterPath(textPath)}':fontcolor=#ffd54a:fontsize=${size}:` +
+      `borderw=12:bordercolor=black@0.95:` +
+      `line_spacing=18:x=(w-text_w)/2:y=${y}:enable='${on}'`,
   ];
 }
 
@@ -337,7 +366,7 @@ export function shortsArgs({
   if (subtitlePath) filters.push(`ass=${escapeFilterPath(subtitlePath)}`);
   // 첫머리 띠도 자막 **뒤에** 얹는다. 앞에 두면 자막이 띠 위에 찍힌다.
   if (hookTextPath && hookFontFile) {
-    filters.push(...hookFilters({ textPath: hookTextPath, fontFile: hookFontFile, width }));
+    filters.push(...hookFilters({ textPath: hookTextPath, fontFile: hookFontFile, width, height }));
   }
   // 자막 **뒤에** 얹는다. 앞에 두면 자막이 띠 위에 겹쳐 찍힌다.
   if (outroTextPath && outroFontFile) {
