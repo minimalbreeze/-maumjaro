@@ -1,0 +1,142 @@
+{
+ "model": "black-forest-labs/flux-1.1-pro-ultra",
+ "at": "2026-12-10T09:57:17.554Z",
+ "log": [
+  {
+   "name": "1-gouache-a",
+   "style": {
+    "n": 1,
+    "key": "gouache",
+    "ko": "따뜻한 과슈(불투명 수채)",
+    "s": "A warm gouache painting on textured paper — opaque matte pigment, visible soft brush strokes, chalky blended colour, hand-painted illustration, not a photograph."
+   },
+   "shot": "a",
+   "seed": 11402,
+   "prompt": "A warm gouache painting on textured paper — opaque matte pigment, visible soft brush strokes, chalky blended colour, hand-painted illustration, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on the cabinet beside the turntable, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/1-gouache-a.png",
+   "bytes": 6288707,
+   "id": "1aadqxnz55rmr0d2bxgvxkgzcr",
+   "predictTime": 7.433094998,
+   "ok": true
+  },
+  {
+   "name": "1-gouache-b",
+   "style": {
+    "n": 1,
+    "key": "gouache",
+    "ko": "따뜻한 과슈(불투명 수채)",
+    "s": "A warm gouache painting on textured paper — opaque matte pigment, visible soft brush strokes, chalky blended colour, hand-painted illustration, not a photograph."
+   },
+   "shot": "b",
+   "seed": 24508,
+   "prompt": "A warm gouache painting on textured paper — opaque matte pigment, visible soft brush strokes, chalky blended colour, hand-painted illustration, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on a cushion in the window nook behind the cabinet, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/1-gouache-b.png",
+   "bytes": 5041082,
+   "id": "wr8cfr72hsrmw0d2bxgvhyd9bg",
+   "predictTime": 7.179452617,
+   "ok": true
+  },
+  {
+   "name": "2-cel-a",
+   "style": {
+    "n": 2,
+    "key": "cel",
+    "ko": "일본 셀 애니풍 배경화",
+    "s": "A hand-painted Japanese cel-animation background plate — crisp clean line work, flat cel shading with soft airbrushed gradients, simplified forms, painted light bloom, anime background illustration, not a photograph."
+   },
+   "shot": "a",
+   "seed": 11503,
+   "prompt": "A hand-painted Japanese cel-animation background plate — crisp clean line work, flat cel shading with soft airbrushed gradients, simplified forms, painted light bloom, anime background illustration, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on the cabinet beside the turntable, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/2-cel-a.png",
+   "bytes": 4928796,
+   "id": "4s6q4fg67xrmy0d2bxhbatrjvw",
+   "predictTime": 7.162249972,
+   "ok": true
+  },
+  {
+   "name": "2-cel-b",
+   "style": {
+    "n": 2,
+    "key": "cel",
+    "ko": "일본 셀 애니풍 배경화",
+    "s": "A hand-painted Japanese cel-animation background plate — crisp clean line work, flat cel shading with soft airbrushed gradients, simplified forms, painted light bloom, anime background illustration, not a photograph."
+   },
+   "shot": "b",
+   "seed": 24609,
+   "prompt": "A hand-painted Japanese cel-animation background plate — crisp clean line work, flat cel shading with soft airbrushed gradients, simplified forms, painted light bloom, anime background illustration, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on a cushion in the window nook behind the cabinet, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/2-cel-b.png",
+   "bytes": 3241515,
+   "id": "4608p4h79hrmw0d2bxha82k14c",
+   "predictTime": 6.727387651,
+   "ok": true
+  },
+  {
+   "name": "3-vector-a",
+   "style": {
+    "n": 3,
+    "key": "vector",
+    "ko": "플랫 벡터 일러스트",
+    "s": "A flat vector illustration — clean geometric shapes, bold simplified silhouettes, a small palette of flat colours, crisp edges, two-tone shadows, no texture and no photographic detail, not a photograph."
+   },
+   "shot": "a",
+   "seed": 11604,
+   "prompt": "A flat vector illustration — clean geometric shapes, bold simplified silhouettes, a small palette of flat colours, crisp edges, two-tone shadows, no texture and no photographic detail, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on the cabinet beside the turntable, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/3-vector-a.png",
+   "bytes": 2581354,
+   "id": "8nkgbq26r1rmr0d2bxh9grfb34",
+   "predictTime": 6.366322563,
+   "ok": true
+  },
+  {
+   "name": "3-vector-b",
+   "style": {
+    "n": 3,
+    "key": "vector",
+    "ko": "플랫 벡터 일러스트",
+    "s": "A flat vector illustration — clean geometric shapes, bold simplified silhouettes, a small palette of flat colours, crisp edges, two-tone shadows, no texture and no photographic detail, not a photograph."
+   },
+   "shot": "b",
+   "seed": 24710,
+   "prompt": "A flat vector illustration — clean geometric shapes, bold simplified silhouettes, a small palette of flat colours, crisp edges, two-tone shadows, no texture and no photographic detail, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on a cushion in the window nook behind the cabinet, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/3-vector-b.png",
+   "bytes": 2562624,
+   "id": "1dn90jb2yxrmt0d2bxhbvj4p9w",
+   "predictTime": 6.477055489,
+   "ok": true
+  },
+  {
+   "name": "4-storybook-a",
+   "style": {
+    "n": 4,
+    "key": "storybook",
+    "ko": "수채 동화책",
+    "s": "A soft watercolour picture-book illustration — delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender storybook feel, not a photograph."
+   },
+   "shot": "a",
+   "seed": 11705,
+   "prompt": "A soft watercolour picture-book illustration — delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender storybook feel, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on the cabinet beside the turntable, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/4-storybook-a.png",
+   "bytes": 6524284,
+   "id": "6me59aw1ehrmr0d2bxh8p4g9a8",
+   "predictTime": 6.838598091,
+   "ok": true
+  },
+  {
+   "name": "4-storybook-b",
+   "style": {
+    "n": 4,
+    "key": "storybook",
+    "ko": "수채 동화책",
+    "s": "A soft watercolour picture-book illustration — delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender storybook feel, not a photograph."
+   },
+   "shot": "b",
+   "seed": 24811,
+   "prompt": "A soft watercolour picture-book illustration — delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender storybook feel, not a photograph. No text, no lettering, no signature and no watermark anywhere. A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record’s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window. Bree is a chubby grey cat — plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker. She sits upright on a cushion in the window nook behind the cabinet, facing the viewer.",
+   "out": "/home/user/-maumjaro/s2/bree-concept/4-storybook-b.png",
+   "bytes": 5640713,
+   "id": "5mkyhe51jxrmw0d2bxh8hctbb4",
+   "predictTime": 7.533079336,
+   "ok": true
+  }
+ ]
+}
