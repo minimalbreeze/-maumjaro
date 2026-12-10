@@ -19,44 +19,64 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const TOKEN = process.env.REPLICATE_API_TOKEN;
+/* 토큰은 **환경의 네트워크 시크릿**에 들어 있고, 프록시가 요청에
+ * Authorization 헤더를 끼워 넣는다. 그래서 여기서 보내는 값은 자리표시자이고
+ * 진짜 값은 이 코드도 모른다 — 적지도, 찍지도 않는다.
+ * 환경 변수로 넣어 쓰는 환경이면 REPLICATE_API_TOKEN 이 그대로 쓰인다. */
+const TOKEN = process.env.REPLICATE_API_TOKEN || 'r8_placeholder';
 const argv = process.argv.slice(2);
 const val = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const MODEL = val('--model', 'black-forest-labs/flux-1.1-pro-ultra');
 const ONLY = val('--only', '');
 
-/* ── 장면 — 네 장 모두 같다. 그림체만 바꾼다 ───────────────────── */
-const SCENE = [
-  'A cosy room on a snowy winter night, seen from slightly above, looking gently down into the room.',
-  'In the near foreground, large in frame, a vintage LP turntable sits on a low light-oak cabinet, its lid open.',
-  'A black vinyl record lies on the platter, turned a little towards the camera so the record reads as a full circle.',
-  'At the centre of the record is a round paper label, clearly visible and unobstructed: a plain flat circle of a single solid colour,',
-  'completely blank with no writing, no letters, no numbers, no logo and no printed design of any kind.',
-  'Behind the cabinet is a large window with a wooden frame and wooden glazing bars, snow falling steadily in the dark outside.',
-  'A chubby short-haired grey cat with large bright yellow eyes and a tail whose very tip is a slightly darker grey,',
-  'wearing a short brown cloth band around its neck. Her whole face and whole body are visible, nothing cropped and nothing hidden behind furniture.',
-  'A single standing lamp casts warm amber light across the room.',
-  'Quiet and cosy. No people, nobody in the room. No text, no lettering, no writing, no signage, no watermark anywhere in the picture.',
-].join(' ');
+/* ── 프롬프트 ───────────────────────────────────────────────────
+ *
+ * ⚠️ 그림체를 **맨 앞에** 둔다 (2026-12-10).
+ *    처음에는 장면을 길게 쓰고 그림체를 끝에 붙였는데, 8장 중 첫 장이
+ *    과슈가 아니라 **사진처럼** 나왔다. flux 는 앞쪽 낱말을 더 세게 듣는다.
+ *    긴 장면 설명에 묻혀 그림체가 통째로 날아간 것이다.
+ *    그래서 순서를 [그림체] → [구도] → [브리] → [금지] 로 바꾸고
+ *    문장도 줄였다. 길면 뒤가 묻힌다.
+ */
 
-/* 두 장은 브리가 어디 있느냐만 다르다. 턴테이블은 둘 다 앞쪽에 크게,
- * 라벨이 또렷하게 보여야 한다 — 나중에 라벨 색을 곡마다 갈아 끼운다. */
+/* ⚠️ 교훈 둘 (2026-12-10). 이 프롬프트는 세 번 고쳐 썼다.
+ *
+ *   1차 — 장면을 길게 쓰고 그림체를 끝에 붙였다 → **사진처럼** 나왔다.
+ *   2차 — 그림체를 앞으로, 금지를 끝으로 → **창밖에 사람이 다섯 명** 생겼다.
+ *   3차 — 금지를 앞으로, 장면을 끝으로 → **눈과 밤이 통째로** 날아가고
+ *          왼쪽 아래에 "Ree" 라는 **서명**이 생겼다.
+ *
+ * flux 는 앞쪽을 세게 듣고 뒤쪽을 흘려듣는다. 순서를 바꿔 봐야
+ * 흘려듣는 자리가 옮겨갈 뿐이다. **답은 짧게 쓰는 것이다.**
+ * 그래서 100낱말 안으로 줄였다. 넣고 싶은 말을 다 넣으면 절반은 없는 것과 같다.
+ * 서명이 나와서 "no signature" 도 박아 넣었다. */
+
+const SCENE = 'A snowy winter night, seen from slightly above. In an empty room with no people, a vintage turntable sits large in the foreground on a low oak cabinet; the black record\u2019s round centre label is a blank circle of one flat colour. A tall lamp glows warm amber, and snow falls beyond the wooden-framed window.';
+
+/* ⚠️ 흰 양말은 **앞발 하나만**이다. "one is white" 만으로는 둘 다 희게 나온다 —
+ *    "one white front paw and three grey ones" 처럼 수를 박아야 한다. */
+const BREE = 'Bree is a chubby grey cat \u2014 plain unmarked fur, round face, big yellow eyes, a sly little smile, a short brown cloth band at her neck, one white front paw and three grey ones, her tail tipped slightly darker.';
+
 const SHOT = {
-  a: 'The cat sits right beside the turntable on the cabinet top, upright and facing the camera, her full face and body clear against the window behind her. The turntable and its record fill the lower half of the frame.',
-  b: 'The cat sits on a cushion in the window nook a little further back, turned towards the camera so her whole face and body are seen, the snow and window behind her. The turntable and its record still sit large in the near foreground at the lower left.',
+  a: 'She sits upright on the cabinet beside the turntable, facing the viewer.',
+  b: 'She sits upright on a cushion in the window nook behind the cabinet, facing the viewer.',
 };
 
-/* ── 그림체 네 가지 ─────────────────────────────────────────────
- * ⚠️ ②는 특정 작품·스튜디오 이름을 쓰지 않는다. 기법으로만 적는다. */
+/* ⚠️ 끝에 두면 모델이 왼쪽 아래에 \"Ree\" 라고 서명을 한다. 그림체 바로 뒤로 올린다. */
+const NO = 'No text, no lettering, no signature and no watermark anywhere.';
+
+/* ── 그림체 네 가지 — 각 줄이 프롬프트의 **첫 문장**이 된다 ─────────
+ * ⚠️ ②는 특정 작품·스튜디오 이름을 쓰지 않는다. 기법으로만 적는다.
+ * ⚠️ "not a photograph" 를 네 줄 모두에 박아 둔다. 빼면 사진으로 빠진다. */
 const STYLES = [
   { n: 1, key: 'gouache', ko: '따뜻한 과슈(불투명 수채)',
-    s: 'Painted in warm opaque gouache on textured paper. Visible soft brush strokes, matte chalky pigment, gentle colour blending, warm amber and deep blue palette, hand-painted illustration, no digital gloss.' },
+    s: 'A warm gouache painting on textured paper \u2014 opaque matte pigment, visible soft brush strokes, chalky blended colour, hand-painted illustration, not a photograph.' },
   { n: 2, key: 'cel', ko: '일본 셀 애니풍 배경화',
-    s: 'Japanese cel-animation background painting: a hand-painted background plate, crisp clean line work, flat cel shading with soft airbrushed gradients, luminous warm interior set against the cool blue of the night, carefully detailed but simplified forms, painted light bloom around the lamp.' },
+    s: 'A hand-painted Japanese cel-animation background plate \u2014 crisp clean line work, flat cel shading with soft airbrushed gradients, simplified forms, painted light bloom, anime background illustration, not a photograph.' },
   { n: 3, key: 'vector', ko: '플랫 벡터 일러스트',
-    s: 'Flat vector illustration. Clean geometric shapes, bold simplified silhouettes, a limited palette of flat colours, crisp edges, no texture and no photographic detail, modern editorial vector art, subtle two-tone shadows only.' },
+    s: 'A flat vector illustration \u2014 clean geometric shapes, bold simplified silhouettes, a small palette of flat colours, crisp edges, two-tone shadows, no texture and no photographic detail, not a photograph.' },
   { n: 4, key: 'storybook', ko: '수채 동화책',
-    s: 'Soft watercolour children\u2019s storybook illustration. Delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender picture-book feel, generous white-ish light around the lamp.' },
+    s: 'A soft watercolour picture-book illustration \u2014 delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender storybook feel, not a photograph.' },
 ];
 
 const SEED = { a: 11301, b: 24407 };
@@ -69,7 +89,7 @@ for (const st of STYLES) {
       style: st,
       shot: v,
       seed: SEED[v] + st.n * 101,
-      prompt: `${SCENE} ${SHOT[v]} ${st.s}`,
+      prompt: `${st.s} ${NO} ${SCENE} ${BREE} ${SHOT[v]}`,
     });
   }
 }
@@ -128,12 +148,6 @@ if (argv.includes('--print')) {
     console.log('');
   }
   process.exit(0);
-}
-
-if (!TOKEN) {
-  console.error('\n❌ REPLICATE_API_TOKEN 이 없습니다.');
-  console.error('   환경 설정 › Network secrets 또는 환경 변수에 넣고 새 세션에서 돌리세요.\n');
-  process.exit(1);
 }
 
 mkdirSync(HERE, { recursive: true });
