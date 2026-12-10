@@ -13,7 +13,7 @@ async function upload(p) {
   return (await r.json()).urls.get;
 }
 const prompt = 'Keep absolutely everything in the room unchanged: the same camera angle, the same window and window frame, the same snow outside, the same wooden cabinet, the same turntable in exactly the same place and the same lamp in exactly the same place on the right. Change only the cat. She is the same slender grey tabby with dark mackerel stripes, a fluffy white chest, pink inner ears and half-lidded deadpan yellow eyes. Now she lowers her head and tips her chin down so she is plainly looking down at the record on the platter, her eyes aimed at it, mouth closed, calm and unbothered. Keep the falling snowflakes outside the window exactly as they are in the reference, clearly visible against the night. No snow inside the room. The record label stays a blank circle of one flat colour. No text, lettering or signature anywhere.';
-const ref = await upload(join(HERE, '_srcA.png'));
+const ref = await upload(join(HERE, '..', 'round3', 'scene-A.png'));  // 3차의 A 가 원본이다
 const res = await fetch('https://api.replicate.com/v1/models/black-forest-labs/flux-kontext-pro/predictions', {
   method: 'POST', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json', Prefer: 'wait=60' },
   body: JSON.stringify({ input: { prompt, input_image: ref, aspect_ratio: 'match_input_image', output_format: 'png', safety_tolerance: 2, seed: 71929 } }),
