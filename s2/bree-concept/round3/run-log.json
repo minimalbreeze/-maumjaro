@@ -1,0 +1,14 @@
+{
+ "model": "black-forest-labs/flux-kontext-pro",
+ "at": "2026-12-10T10:38:01.823Z",
+ "log": [
+  {
+   "name": "scene-B",
+   "ko": "B · LP 지그시 보기",
+   "seed": 61443,
+   "ref": "round3/scene-A.png",
+   "id": "byg3za7mt5rmt0d2by3scs6gkm",
+   "ok": true
+  }
+ ]
+}

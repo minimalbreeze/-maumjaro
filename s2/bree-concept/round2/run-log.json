@@ -1,0 +1,13 @@
+{
+ "model": "black-forest-labs/flux-1.1-pro-ultra",
+ "at": "2026-12-10T10:16:22.486Z",
+ "log": [
+  {
+   "name": "2-cel-r2-5",
+   "pose": "라벨 건드리며 시치미",
+   "seed": 41177,
+   "id": "wsppadgv69rmw0d2bxtarpkx5m",
+   "ok": true
+  }
+ ]
+}
