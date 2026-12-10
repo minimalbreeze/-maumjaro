@@ -71,7 +71,7 @@ const JOBS = [
     pose: 'She sits beside the turntable and looks down at the record, her half-lidded eyes resting on it.' },
   { name: '2-cel-r2-4', ko: 'LP 지그시 보기',  seed: 30419, scene: SCENE,
     pose: 'She leans a little over the turntable, watching the record with a long steady half-lidded look.' },
-  { name: '2-cel-r2-5', ko: '라벨 건드리며 시치미', seed: 30523, scene: SCENE,
+  { name: '2-cel-r2-5', ko: '라벨 건드리며 시치미', seed: 41177, scene: SCENE,
     pose: 'She stretches her white front paw towards the record\u2019s blank centre label, about to poke it, while looking away as if innocent.' },
   { name: '2-cel-r2-6', ko: '라벨 건드리며 시치미', seed: 30629, scene: SCENE,
     pose: 'Her white front paw rests on the record\u2019s blank centre label and she glances sideways at the viewer, feigning innocence.' },
