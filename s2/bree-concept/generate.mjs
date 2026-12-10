@@ -27,18 +27,23 @@ const ONLY = val('--only', '');
 
 /* ── 장면 — 네 장 모두 같다. 그림체만 바꾼다 ───────────────────── */
 const SCENE = [
+  'A cosy room on a snowy winter night, seen from slightly above, looking gently down into the room.',
+  'In the near foreground, large in frame, a vintage LP turntable sits on a low light-oak cabinet, its lid open.',
+  'A black vinyl record lies on the platter, turned a little towards the camera so the record reads as a full circle.',
+  'At the centre of the record is a round paper label, clearly visible and unobstructed: a plain flat circle of a single solid colour,',
+  'completely blank with no writing, no letters, no numbers, no logo and no printed design of any kind.',
+  'Behind the cabinet is a large window with a wooden frame and wooden glazing bars, snow falling steadily in the dark outside.',
   'A chubby short-haired grey cat with large bright yellow eyes and a tail whose very tip is a slightly darker grey,',
-  'wearing a short brown cloth band around its neck, sitting on a soft cushion in a window nook and looking out at the falling snow.',
-  'Snowy winter night beyond a large window with a wooden frame and wooden glazing bars.',
-  'Beside the window stands a low light-oak cabinet with a vintage LP turntable on it, a vinyl record resting on the platter, the lid open.',
+  'wearing a short brown cloth band around its neck. Her whole face and whole body are visible, nothing cropped and nothing hidden behind furniture.',
   'A single standing lamp casts warm amber light across the room.',
-  'Quiet and cosy. No people, nobody in the room. No text, no lettering, no writing, no signage, no watermark.',
+  'Quiet and cosy. No people, nobody in the room. No text, no lettering, no writing, no signage, no watermark anywhere in the picture.',
 ].join(' ');
 
-/* 두 장은 카메라만 다르게 간다 — 같은 방, 같은 고양이, 다른 자리 */
+/* 두 장은 브리가 어디 있느냐만 다르다. 턴테이블은 둘 다 앞쪽에 크게,
+ * 라벨이 또렷하게 보여야 한다 — 나중에 라벨 색을 곡마다 갈아 끼운다. */
 const SHOT = {
-  a: 'Camera low, at the height of the cushion and close to it: the cat in three-quarter view from behind, the turntable to the left of frame, the window filling most of the view.',
-  b: 'Wider view of the whole corner of the room, camera a little higher and further back: the window and the snow fill the right half of the frame, the cat small on its cushion at the left, the turntable cabinet in the foreground.',
+  a: 'The cat sits right beside the turntable on the cabinet top, upright and facing the camera, her full face and body clear against the window behind her. The turntable and its record fill the lower half of the frame.',
+  b: 'The cat sits on a cushion in the window nook a little further back, turned towards the camera so her whole face and body are seen, the snow and window behind her. The turntable and its record still sit large in the near foreground at the lower left.',
 };
 
 /* ── 그림체 네 가지 ─────────────────────────────────────────────
@@ -51,7 +56,7 @@ const STYLES = [
   { n: 3, key: 'vector', ko: '플랫 벡터 일러스트',
     s: 'Flat vector illustration. Clean geometric shapes, bold simplified silhouettes, a limited palette of flat colours, crisp edges, no texture and no photographic detail, modern editorial vector art, subtle two-tone shadows only.' },
   { n: 4, key: 'storybook', ko: '수채 동화책',
-    s: 'Soft watercolour children’s storybook illustration. Delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender picture-book feel, generous white-ish light around the lamp.' },
+    s: 'Soft watercolour children\u2019s storybook illustration. Delicate wet-on-wet washes, visible cold-press paper grain, light pencil outlines showing through, warm muted palette, tender picture-book feel, generous white-ish light around the lamp.' },
 ];
 
 const SEED = { a: 11301, b: 24407 };
