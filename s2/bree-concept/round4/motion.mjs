@@ -27,7 +27,11 @@ async function upload(p) {
   return (await r.json()).urls.get;
 }
 
-const prompt = 'The camera does not move at all — a completely locked-off static shot, no pan, no zoom, no parallax. The room, the furniture, the turntable and the lamp stay exactly where they are. Only small things move: the vinyl record turns slowly and steadily on the platter; the cat breathes gently, blinks slowly once or twice, and the very tip of her tail flicks a little; outside the window snow keeps falling softly; the lamp light glows and shimmers faintly. Nothing else changes. Calm, quiet, cosy, looping.';
+/* ⚠️ 1차 시험에서 카메라가 **천천히 밀고 들어왔다 나갔다**(창틀 세로살이
+ *    움직였다). 처음과 끝에 같은 그림을 넣으면 모델이 시간을 채우려고
+ *    갔다 오는 움직임을 지어낸다. 그래서 "움직이지 마라" 를 여러 말로
+ *    되풀이하고, **틀(프레임) 자체가 끝까지 같다**고 못 박는다. */
+const prompt = 'Static locked-off camera on a tripod. The framing is identical in every single frame from start to finish \u2014 absolutely no zoom, no push-in, no pull-back, no pan, no tilt, no drift, no parallax, no camera shake. The window frame, the cabinet edge and the lamp stay on exactly the same pixels the whole time. Only these things move, and only a little: the vinyl record turns slowly on the platter; the cat breathes, blinks slowly, and the very tip of her tail flicks; snow falls outside the window; the lamp light glows and shimmers faintly. The cat does not stand up, does not walk and does not change size or position. Calm, quiet, cosy, seamless loop.'
 
 const src = join(HERE, 'x2', 'scene-A-x2.png');
 const url = await upload(src);
