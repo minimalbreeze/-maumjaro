@@ -1,0 +1,328 @@
+{
+  "kind": "SPORTS",
+  "title": "안 쓰고 내는 게 더 싸다 — 키움과 하한액, 그리고 김호령",
+  "premise": "KBO가 2026년 12월 15일 구단별 연봉 상위 40명 합계를 발표했다. LG 137억2886만원이 1위, 키움 48억9044만원이 10위로 차이는 88억3842만원이다. 키움은 2023년부터 4년 연속 최소 지출이고 정규시즌도 4년 연속 10위다. 2027년부터 하한액 60억6538만원이 생기고 못 채우면 모자란 금액의 30%, 2회 50%, 3회 100%를 유소년 발전기금으로 낸다. 키움이 올해만큼만 쓰면 첫해에 낼 돈은 3억5248만원이고 하한액을 채우려면 11억7494만원이 더 든다.",
+  "angle": "숫자만 두고 판단은 넘긴다. 안 쓰고 내는 쪽이 싸다는 계산을 보여 주되 많이 쓴다고 이기는 건 아니라는 반례(한화 134억 9위, KIA 106억 3위)와 키움이 한 보강(정철원·함덕주)도 같이 적는다. 감정은 6월 27일 창원에서 10연패를 끊던 9회말의 키움 원정 팬이다.",
+  "sections": [
+    {
+      "key": "HOOK",
+      "label": "3억 5천",
+      "note": "3억5248만 vs 11억7494만"
+    },
+    {
+      "key": "TABLE",
+      "label": "두 줄의 꼴찌",
+      "note": "연봉 10위와 순위 10위, 한화·KIA 반례"
+    },
+    {
+      "key": "FINE",
+      "label": "벌일까 할인일까",
+      "note": "30·50·100%, 3년 계산은 우리 계산"
+    },
+    {
+      "key": "HORYEONG",
+      "label": "김호령이라는 답",
+      "note": "시장가 4년 40~50억, 보상금 3억7500만, 키움은 제안한 적 없다고 했다"
+    },
+    {
+      "key": "TEARS",
+      "label": "창원의 아홉 번째 이닝",
+      "note": "10연패를 끊던 날 팬들의 눈물, 설종진 감독 말"
+    },
+    {
+      "key": "CLOSE",
+      "label": "숫자 둘",
+      "note": "보강한 것도 적고 질문으로 닫는다"
+    }
+  ],
+  "people": [
+    {
+      "name": "김호령",
+      "team": "KIA",
+      "number": "27",
+      "look": "",
+      "role": "KIA 외야수, FA C등급",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/06/04/2026060421360874487_l.jpg",
+          "쓰임": "엄지",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/06/16/2026061621161350432_l.jpg",
+          "쓰임": "손을 든다",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/06/18/2026061821183911761_l.jpg",
+          "쓰임": "정면 하이파이브",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/06/03/2026060320173850727_l.jpg",
+          "쓰임": "베이스를 돈다",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "설종진",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "키움 히어로즈 감독",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MzBfMTU2%2FMDAxNzU5MjEyMTc5MjM2.9BDrBpjr9vOZqKFIwaqRv5V4M5y6qaCmWq6H9RFLO9og.CwB5pCpCcEgecxXLDB0UdErq5L7Yg8PQ2PiTHnVAoXIg.PNG%2Fimage.png&type=a340",
+          "쓰임": "팔짱",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "키움 선수단",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "키움 히어로즈 선수들",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNjA5MDhfMTA2%2FMDAxNzg4ODU1MTY3MDc5.AviQkZtuSMf3A3MZpM4VBSv5FWO3YC1phrZhPwwiYEcg.54sm6X_bbRVEht1ABycQBva52UBoMUWIZT0FXPr9RCQg.JPEG%2F900_1788855166464.jpg&type=a340",
+          "쓰임": "손을 모아 든다",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "고척 응원단",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "고척 응원단",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cheer_Nexen_Heroes_in_Gocheok_Dome_2018.jpg/1920px-Cheer_Nexen_Heroes_in_Gocheok_Dome_2018.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "고척 안쪽",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "고척 안쪽",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Gocheok_Sky_Dome_inside_WBSC_Premier_12_2019.jpg/1920px-Gocheok_Sky_Dome_inside_WBSC_Premier_12_2019.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "고척 경기",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "고척 경기",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Gocheok_Sky_Dome_%2836530170325%29.jpg/1920px-Gocheok_Sky_Dome_%2836530170325%29.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "원정 응원석 깃발",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "원정 응원석 깃발",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2018_KBO_Play-Off_5th_Game_1.jpg/1920px-2018_KBO_Play-Off_5th_Game_1.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "원정 응원석 뒷모습",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "원정 응원석 뒷모습",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2018_KBO_Play-Off_5th_Game_2.jpg/1920px-2018_KBO_Play-Off_5th_Game_2.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "원정 응원석 인사",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "원정 응원석 인사",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2018_KBO_Play-Off_5th_Game_3.jpg/1920px-2018_KBO_Play-Off_5th_Game_3.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "응원 막대",
+      "team": "키움",
+      "number": "",
+      "look": "",
+      "role": "응원 막대",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Cheer_Nexen_Heroes_2018.jpg/1920px-Cheer_Nexen_Heroes_2018.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "창원 저녁",
+      "team": "NC",
+      "number": "",
+      "look": "",
+      "role": "창원 저녁",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Chanwon_NC_Park.jpg/1920px-Chanwon_NC_Park.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "창원 바깥",
+      "team": "NC",
+      "number": "",
+      "look": "",
+      "role": "창원 바깥",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/20231029_%EC%B0%BD%EC%9B%90_NC_%ED%8C%8C%ED%81%AC_%EB%82%B4_%EC%9E%94%EB%94%94%EA%B3%B5%EC%9B%90.jpg/1920px-20231029_%EC%B0%BD%EC%9B%90_NC_%ED%8C%8C%ED%81%AC_%EB%82%B4_%EC%9E%94%EB%94%94%EA%B3%B5%EC%9B%90.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "잠실 인사",
+      "team": "LG",
+      "number": "",
+      "look": "",
+      "role": "잠실 인사",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/LG_Twins_Jamsil_Stadium_Game_Photo.jpg/1920px-LG_Twins_Jamsil_Stadium_Game_Photo.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "대전 구장",
+      "team": "한화",
+      "number": "",
+      "look": "",
+      "role": "대전 구장",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Daejeon_hanwha_Life_Ballpark_2025.jpg/1920px-Daejeon_hanwha_Life_Ballpark_2025.jpg",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "광주 구장",
+      "team": "KIA",
+      "number": "",
+      "look": "",
+      "role": "광주 구장",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/20250628_Gwangju-Kia_Champions_Field_Jjw_001.png/1920px-20250628_Gwangju-Kia_Champions_Field_Jjw_001.png",
+          "쓰임": "풍경",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "스포티비뉴스 (2026-12-15) 구단별 연봉 상위 40명 합계",
+      "url": "https://v.daum.net/v/20261215154050085"
+    },
+    {
+      "name": "한겨레 (2026-12-15) LG 137억·키움 49억, 격차 2.8배",
+      "url": "https://v.daum.net/v/20261215160108278"
+    },
+    {
+      "name": "뉴시스 (2026-12-15) 하한액과 납부 비율",
+      "url": "https://www.newsis.com/view/NISX20261215_0003909974"
+    },
+    {
+      "name": "마이데일리 (2026-12-15) 키움과 김호령",
+      "url": "https://www.mydaily.co.kr/page/view/2026121517130051945"
+    },
+    {
+      "name": "마이데일리 (2026-12-15) 키움 관계자 발언",
+      "url": "https://www.mydaily.co.kr/page/view/2026121502080618328"
+    },
+    {
+      "name": "스포츠경향 (2026-11-13) 김호령 FA C등급",
+      "url": "https://sports.khan.co.kr/article/202611131627013"
+    },
+    {
+      "name": "스타뉴스 (2026-06-28) 10연패 탈출과 팬들의 눈물",
+      "url": "https://www.starnewskorea.com/sports/2026/06/28/2026062813134464876"
+    }
+  ]
+}
