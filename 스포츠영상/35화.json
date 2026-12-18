@@ -1,0 +1,119 @@
+{
+  "kind": "SPORTS",
+  "title": "홍창기 보상선수 박민, LG는 투수 대신 내야수를 골랐다",
+  "premise": "LG가 2026년 12월 18일 오후 FA 홍창기(KIA 4년 100억)의 보상선수로 KIA 내야수 박민(2001년생)을 지명했다. 보상금 200% 10억4000만원과 선수 1명을 택했다. LG는 내야 전 포지션 소화, 안정적 수비, 상무 2년 연속 3할을 이유로 들었다. 박민은 2020년 2차 1라운드 6순위, 1군 통산 208경기 타율 .198 4홈런, 2026년 91경기 .192 3홈런. 6월 5일 광주 삼성전 25번째 생일에 2점 홈런을 쳤고 매진 관중이 생일 축하 노래를 불렀다. LG는 앞선 보상선수 3명을 모두 투수로 골랐다.",
+  "angle": "KIA 팬 입장. 투수는 지켰지만 홍창기의 진짜 값은 110억4000만원과 박민 한 명이다. LG가 투수를 안 고른 건 KIA가 투수를 잘 묶었다는 뜻이라는 건 우리 해석으로 밝힌다. 감정은 광주가 불러 준 생일 노래. LG와 박민을 깎아내리지 않는다.",
+  "sections": [
+    {
+      "key": "HOOK",
+      "label": "투수가 아니었다",
+      "note": "박민 지명"
+    },
+    {
+      "key": "NEWS",
+      "label": "12월 18일 오후",
+      "note": "10억4천+1명, LG가 밝힌 이유 셋"
+    },
+    {
+      "key": "PLAYER",
+      "label": "광주가 불러 준 생일 노래",
+      "note": "6월 5일 생일 홈런, 올해 .192, 백업의 가치"
+    },
+    {
+      "key": "TABLE",
+      "label": "100억의 진짜 값",
+      "note": "100억+10억4천=110억4천+박민"
+    },
+    {
+      "key": "WHY",
+      "label": "왜 투수가 아니었을까",
+      "note": "LG 세 번 다 투수, 우리 해석"
+    },
+    {
+      "key": "KIA",
+      "label": "이제 KIA의 숙제",
+      "note": "홍창기 반등, 내야 백업"
+    },
+    {
+      "key": "END",
+      "label": "잠실에서 만나면",
+      "note": "인사와 질문"
+    }
+  ],
+  "people": [
+    {
+      "name": "박민",
+      "team": "KIA",
+      "number": "2",
+      "look": "",
+      "role": "KIA 내야수, LG 보상선수로 지명",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://cloudfront-ap-northeast-1.images.arcpublishing.com/chosun/HAYWMYJUMFQWMYRRMQ4GIMBYMI.jpg",
+          "쓰임": "하이파이브",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://cloudfront-ap-northeast-1.images.arcpublishing.com/chosun/GY3DGYTBHFSTKZBTGRRTANJVGU.jpg",
+          "쓰임": "홈런 뒤 뛴다",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://cloudfront-ap-northeast-1.images.arcpublishing.com/chosun/GZTGIYZXGA4DENZQHA4WEMDDMQ.jpg",
+          "쓰임": "두 팔을 벌린다",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    },
+    {
+      "name": "홍창기",
+      "team": "KIA",
+      "number": "",
+      "look": "",
+      "role": "KIA 외야수, FA 4년 100억",
+      "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
+      "photos": [
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/12/10/2026121011383217117_l.jpg",
+          "쓰임": "KIA 점퍼 주먹",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/12/10/2026121011384948255_l.jpg",
+          "쓰임": "KIA 점퍼 서 있다",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img.mydaily.co.kr/photos/2026/12/10/2026121011100595199_l.JPG",
+          "쓰임": "계약서 사인",
+          "여럿": true,
+          "아래": 0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "OSEN (2026-12-18) LG 박민 지명 공식 발표",
+      "url": "https://www.osen.co.kr/article/G1112924963"
+    },
+    {
+      "name": "마이데일리 (2026-12-18) LG 구단 발표와 이유",
+      "url": "https://www.mydaily.co.kr/page/view/2026121813531046919"
+    },
+    {
+      "name": "스포츠조선 (2026-06-05) 박민 생일 홈런",
+      "url": "https://www.chosun.com/sports/baseball/2026/06/05/GU4DIMZRGQZWGNZZGRQTSYJTME/"
+    },
+    {
+      "name": "KBO 기록실 박민",
+      "url": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50657"
+    }
+  ]
+}
