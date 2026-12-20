@@ -50,14 +50,32 @@
       "tell": "받은 사진을 보고 연한 수채화에 먹선으로 그린다. 옷·모자·글자를 글로 덧붙이지 않는다(모두 여럿 표시). 워터마크가 있는 사진은 쓰지 않는다.",
       "photos": [
         {
-          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/xportsnews/20261220123325318qzxf.jpg",
-          "쓰임": "키움 로고 앞 포즈",
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/xportsnews/20261220110835416mrqp.jpg",
+          "쓰임": "꽃다발 들고 입단",
           "여럿": true,
           "아래": 0
         },
         {
-          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/xportsnews/20261220123326554dyyc.jpg",
-          "쓰임": "계약서 서명",
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/spotvnews/20261220114007233ppsb.jpg",
+          "쓰임": "KIA 스윙",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/starnews/20261220114232126yxxt.jpg",
+          "쓰임": "홈런 뒤 미소",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/starnews/20261220114233368sxpx.jpg",
+          "쓰임": "호수비 뒤 손을 든다",
+          "여럿": true,
+          "아래": 0
+        },
+        {
+          "url": "https://img3.daumcdn.net/thumb/R658x0.q70/?fname=https://t1.daumcdn.net/news/202612/20/starnews/20261220114234566voeq.jpg",
+          "쓰임": "고척 만루홈런",
           "여럿": true,
           "아래": 0
         }
