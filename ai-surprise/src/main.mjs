@@ -1834,7 +1834,7 @@ async function cmdVoice(flags) {
       log.error('읽을 줄을 적어 주세요: --say="읽을 말"');
       process.exit(2);
     }
-    const voice = typeof flags.voice === 'string' ? flags.voice : voiceFor('SPORTS');
+    const voice = typeof flags.voice === 'string' ? flags.voice : env('TTS_VOICE', voiceFor('SPORTS'));
     const rate = flags.rate !== undefined ? Number(flags.rate) : undefined;
     const dir = contentPath('_발음', '');
     fs.mkdirSync(dir, { recursive: true });
