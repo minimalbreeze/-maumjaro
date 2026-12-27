@@ -1834,19 +1834,21 @@ async function cmdVoice(flags) {
       log.error('읽을 줄을 적어 주세요: --say="읽을 말"');
       process.exit(2);
     }
-    const voice = typeof flags.voice === 'string' ? flags.voice : env('TTS_VOICE', voiceFor('SPORTS'));
+    // 쉼표로 여러 목소리를 적으면 같은 줄을 목소리마다 하나씩 만든다.
+    const voices = String(typeof flags.voice === 'string' ? flags.voice : env('TTS_VOICE', voiceFor('SPORTS')))
+      .split(',').map((x) => x.trim()).filter(Boolean);
     const rate = flags.rate !== undefined ? Number(flags.rate) : undefined;
     const dir = contentPath('_발음', '');
     fs.mkdirSync(dir, { recursive: true });
 
-    log.section(`🗣  발음 들어보기  |  ${lines.length}줄  |  ${voice}`);
+    log.section(`🗣  발음 들어보기  |  ${lines.length}줄  |  ${voices.join(', ')}`);
     let chars = 0;
     const notes = [];
-    for (const [i, line] of lines.entries()) {
+    for (const voice of voices) for (const [i, line] of lines.entries()) {
       // 실제 파이프라인이 읽는 글과 **똑같이** 바꿔서 보낸다. 날글을
       // 보내면 여기서 괜찮게 들려도 본편에서는 다르게 읽힌다.
       const spoken = speechText(line);
-      const name = `${String(i + 1).padStart(2, '0')}.mp3`;
+      const name = `${String(i + 1).padStart(2, '0')}${voices.length > 1 ? `_${voice}` : ''}.mp3`;
       try {
         const mp3 = await client.synthesize(spoken, { voice, speakingRate: rate });
         fs.writeFileSync(path.join(dir, name), mp3);
