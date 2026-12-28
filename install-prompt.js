@@ -12,6 +12,8 @@
 //  - app.js / game.js는 건드리지 않는다. 보상 오버레이가 닫히는 것을 지켜보기만 한다.
 (() => {
   'use strict';
+  // 이미 설치된 앱(Capacitor) 안에서 "홈 화면에 추가"를 권할 일은 없다.
+  if (window.MaumjaroApp && window.MaumjaroApp.isApp) return;
 
   const KEY = 'maumjaro:installPrompt';
   const DELAY_MS = 900; // 보상 오버레이가 닫히고 잠깐 뒤에 올라온다

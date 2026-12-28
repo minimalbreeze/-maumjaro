@@ -1,0 +1,10 @@
+{
+  "appId": "com.minimalbreeze.maeumhanbang",
+  "appName": "마음 한 방",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#f6fbf9",
+    "allowsLinkPreview": false
+  }
+}

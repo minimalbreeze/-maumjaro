@@ -1,0 +1,150 @@
+// 아이폰 앱(마음 한 방)으로 감쌌을 때 깨지던 것들이 고쳐졌는지, 웹(맘운자로)은 그대로인지 본다.
+//
+// 실행:  cd ios-app && npm run build && node test/app-mode.test.mjs
+//   (Playwright 가 필요하다. 이 저장소의 다른 브라우저 테스트와 같은 경로를 쓴다)
+//
+// 두 번 연다 —
+//   웹  : 저장소 루트를 그대로 띄운다. MaumjaroApp.isApp 이 false 여야 하고 주소는 지금과 같아야 한다
+//   앱  : ios-app/www 를 띄우고 Capacitor 를 흉내낸다(isNativePlatform → true)
+// ⚠️ 진짜 아이폰 웹뷰(capacitor://)는 여기서 못 연다. 기기 움직임 권한·밖으로 열기는 TestFlight 로 본다.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { existsSync, statSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pw from '/opt/node-tools/node_modules/playwright/index.js';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const APP_WWW = join(HERE, '..', 'www');
+const WEB = join(HERE, '..', '..');
+const SITE = 'https://maumjaro.minimalbreeze.com';
+let pass = 0, fail = 0;
+const ok = (n, c, e) => { c ? (pass++, console.log('  PASS', n)) : (fail++, console.log('  FAIL', n, e ?? '')); };
+
+if (!existsSync(join(APP_WWW, 'index.html'))) { console.error('www/ 가 없다 — npm run build 를 먼저'); process.exit(1); }
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
+function serve(root, port) {
+  return new Promise((res) => {
+    const s = createServer(async (req, out) => {
+      let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      let f = join(root, p);
+      if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
+      try { out.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' }); out.end(await readFile(f)); }
+      catch { out.writeHead(404); out.end(); }
+    }).listen(port, () => res(s));
+  });
+}
+
+const webSrv = await serve(WEB, 8131);
+const appSrv = await serve(APP_WWW, 8132);
+const browser = await pw.chromium.launch();
+
+// ---------- 웹 ----------
+console.log('\n[웹] 맘운자로는 그대로다');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:8131/', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => ({
+    has: !!window.MaumjaroApp, isApp: window.MaumjaroApp && window.MaumjaroApp.isApp,
+    origin: window.MaumjaroApp && window.MaumjaroApp.origin(), path: window.MaumjaroApp && window.MaumjaroApp.path(),
+    loc: location.origin, locPath: location.pathname, mjApp: document.documentElement.classList.contains('mj-app'),
+    title: document.title,
+  }));
+  ok('app-shell 이 실렸다', r.has);
+  ok('웹에서는 앱이 아니다', r.isApp === false);
+  ok('공유 주소가 지금과 같다 (location.origin)', r.origin === r.loc, `${r.origin} vs ${r.loc}`);
+  ok('공유 경로가 지금과 같다 (location.pathname)', r.path === r.locPath);
+  ok('웹에는 mj-app 표시가 없다', !r.mjApp);
+  ok('웹 제목에 맘운자로가 그대로', r.title.includes('맘운자로'), r.title);
+  await ctx.close();
+}
+
+// ---------- 앱 ----------
+console.log('\n[앱] 마음 한 방');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+  await ctx.addInitScript(() => {
+    window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios' };
+    window.__opened = [];
+    window.open = (u) => { window.__opened.push(u); return null; };
+  });
+  const page = await ctx.newPage();
+  const cdn = [];
+  page.on('request', (q) => { if (/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net/.test(q.url())) cdn.push(q.url()); });
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto('http://localhost:8132/', { waitUntil: 'load' });
+  await page.waitForTimeout(2500);
+
+  const r = await page.evaluate(async () => {
+    const A = window.MaumjaroApp;
+    let lunar = false;
+    try { await window.MaumjaroLib.lunar(); lunar = typeof window.Lunar !== 'undefined' || typeof window.Solar !== 'undefined'; } catch (e) { lunar = 'ERR ' + e.message; }
+    const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+    return {
+      isApp: A && A.isApp, origin: A.origin(), path: A.path(), features: A.features,
+      mjApp: document.documentElement.classList.contains('mj-app'),
+      lz: typeof window.LZString !== 'undefined',
+      custom: window.MaumjaroRx && window.MaumjaroRx.buildCustomShareUrl
+        ? window.MaumjaroRx.buildCustomShareUrl({ t: '시험' }) : null,
+      lunar, swRegs: regs.length,
+      title: document.title,
+      bodyHasOld: document.body.innerText.includes('맘운자로'),
+      nudge: !!document.getElementById('mj-update-bar'),
+    };
+  });
+  ok('앱으로 알아본다', r.isApp === true);
+  ok('<html> 에 mj-app 표시', r.mjApp);
+  ok('공유 주소가 웹 주소로 나간다', r.origin === SITE, r.origin);
+  ok('공유 경로가 / 다', r.path === '/', r.path);
+  ok('친구 처방(커스텀) 링크가 웹 주소다', r.custom && r.custom.startsWith(SITE + '/?custom='), r.custom && r.custom.slice(0, 60));
+  ok('lz-string 이 앱 안에서 실렸다', r.lz);
+  ok('사주 라이브러리(lunar)가 앱 안에서 실렸다', r.lunar === true, r.lunar);
+  ok('CDN 으로 나간 요청 0건', cdn.length === 0, cdn.join(', '));
+  ok('서비스 워커를 등록하지 않는다', r.swRegs === 0, r.swRegs);
+  ok('제목이 마음 한 방', r.title.includes('마음 한 방') && !r.title.includes('맘운자로'), r.title);
+  ok('화면 글자에 맘운자로가 안 남는다', !r.bodyHasOld);
+  ok('스위치 기본값', JSON.stringify(r.features) === JSON.stringify({ counseling: true, haptics: false, nativeShare: false }), JSON.stringify(r.features));
+
+  // 앱 안에 없는 페이지 링크 → 밖으로
+  await page.evaluate(() => {
+    const a = document.createElement('a'); a.href = '/privacy/'; a.id = 'mjt-link'; a.textContent = 'x';
+    document.body.appendChild(a); a.click();
+    const b = document.createElement('a'); b.href = '/?rx=abc'; b.id = 'mjt-self'; b.textContent = 'y';
+    b.addEventListener('click', (e) => e.preventDefault());
+    document.body.appendChild(b); b.click();
+  });
+  const opened = await page.evaluate(() => window.__opened);
+  ok('/privacy/ 는 웹 주소로 밖에서 연다', opened.includes(SITE + '/privacy/'), JSON.stringify(opened));
+  ok('앱 자신(/?rx=)은 밖으로 안 보낸다', opened.length === 1, JSON.stringify(opened));
+  ok('페이지 오류 없음', errs.length === 0, errs.join(' | '));
+  await ctx.close();
+}
+
+// ---------- 상담 스위치 ----------
+console.log('\n[앱] 상담 입구를 끄면 숨는다');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addInitScript(() => {
+    window.Capacitor = { isNativePlatform: () => true };
+    Object.defineProperty(window, 'MAUMJARO_APP_FEATURES', { configurable: true, get: () => ({ counseling: false }), set: () => {} });
+  });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:8132/', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => {
+    const b = document.createElement('button'); b.id = 'fortune-ai-cta-btn'; document.body.appendChild(b);
+    return { cls: document.documentElement.classList.contains('mj-app-no-counsel'), display: getComputedStyle(b).display };
+  });
+  ok('끄면 표시가 붙는다', r.cls);
+  ok('맘운 상담실 입구가 숨는다', r.display === 'none', r.display);
+  await ctx.close();
+}
+
+await browser.close();
+webSrv.close(); appSrv.close();
+console.log(`\n=== ${pass} pass / ${fail} fail ===`);
+process.exit(fail ? 1 : 0);
