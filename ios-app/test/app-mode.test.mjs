@@ -144,6 +144,31 @@ console.log('\n[앱] 상담 입구를 끄면 숨는다');
   await ctx.close();
 }
 
+// ---------- 용량 표기: 앱만 "눈금 N", 웹은 "N mg" 그대로 ----------
+{
+  console.log('\n[용량 표기]');
+  const ctx = await browser.newContext();
+  const read = async (port) => {
+    const page = await ctx.newPage();
+    if (port === 8132) await page.addInitScript(() => { window.Capacitor = { isNativePlatform: () => true }; });
+    await page.goto(`http://localhost:${port}/`, { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(() => {
+      const S = (window.MaumjaroCore && window.MaumjaroCore.SYMPTOMS) || {};
+      const vals = Object.values(S).map((s) => s.mg);
+      return { vals, anger: S.anger && S.anger.mg, html: document.getElementById('dose-tag-mg')?.textContent };
+    });
+    await page.close();
+    return r;
+  };
+  const web = await read(8131), app = await read(8132);
+  ok('웹: 감정 용량은 mg 그대로', web.vals.length > 0 && web.vals.every((v) => /^\d+(\.\d+)?mg$/.test(v)), web.vals.join(','));
+  ok('앱: 감정 용량에 mg 가 하나도 없다', app.vals.length === web.vals.length && app.vals.every((v) => /^눈금 \d+(\.\d+)?$/.test(v)), app.vals.join(','));
+  ok('앱: 숫자는 웹과 같다', app.vals.every((v, i) => v.replace('눈금 ', '') + 'mg' === web.vals[i]));
+  ok('앱: 화면 자리표시도 mg 없음', app.html && !/mg/.test(app.html), app.html);
+  await ctx.close();
+}
+
 await browser.close();
 webSrv.close(); appSrv.close();
 console.log(`\n=== ${pass} pass / ${fail} fail ===`);

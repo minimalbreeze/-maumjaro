@@ -100,6 +100,26 @@ function walk(dir) {
 walk(OUT);
 { const r = rename(html); html = r.text; renamed += r.n; }
 
+// ---------- 3-2. 용량 표기 "15.5mg" → "눈금 15.5" (2026-12-28 효성님 "앱에서만 바꿔줘") ----------
+// 앱스토어 심사에서 약처럼 보일 수 있는 자리 중 가장 약 같은 것이 mg 였다. 숫자는 그대로 두고
+// 단위만 뺀다 — 같은 감정이 웹과 앱에서 같은 숫자로 보여야 글을 보고 들어온 사람이 안 헷갈린다.
+// "눈금"은 원래 이 값을 부르던 말이다(CLAUDE.md "기존 눈금(가벼움 1 ~ 분노 15.5)").
+// ⚠️ app.js 원본은 안 건드린다. 사본의 SYMPTOMS 데이터 줄만 바꾼다. 로직은 symptom.mg 를 그대로 읽는다.
+{
+  const appJs = join(OUT, 'app.js');
+  let src = readFileSync(appJs, 'utf8');
+  const keys = (src.match(/\bmg: '/g) || []).length;
+  let doses = 0;
+  src = src.replace(/\bmg: '(\d+(?:\.\d+)?)mg'/g, (_, v) => (doses += 1, `mg: '눈금 ${v}'`));
+  if (!keys || doses !== keys) { console.error(`app.js 의 mg 값 ${keys}개 중 ${doses}개만 바꿨다 — 꼴이 바뀌었으면 여기도 고쳐라`); process.exit(1); }
+  writeFileSync(appJs, src);
+  // index.html 의 자리표시(데이터가 들어오기 전 잠깐 보이는 값)
+  let ph = 0;
+  html = html.replace(/(id="(?:dose-tag-mg|dose-preview-badge)">)(\d+(?:\.\d+)?)mg</g, (_, a, v) => (ph += 1, `${a}눈금 ${v}<`));
+  if (ph !== 2) { console.error(`index.html 용량 자리표시 ${ph}/2 — 꼴이 바뀌었으면 여기도 고쳐라`); process.exit(1); }
+  console.log(`용량 표기 ${doses}개 + 자리표시 ${ph}개 → "눈금 N"`);
+}
+
 // ---------- 4. 스위치 ----------
 const features = JSON.parse(readFileSync(join(APP, 'app-features.json'), 'utf8'));
 const shellTag = '<script src="app-shell.js';
