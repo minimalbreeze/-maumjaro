@@ -107,7 +107,8 @@ console.log('\n[앱] 마음 한 방');
   ok('서비스 워커를 등록하지 않는다', r.swRegs === 0, r.swRegs);
   ok('제목이 마음 한 방', r.title.includes('마음 한 방') && !r.title.includes('맘운자로'), r.title);
   ok('화면 글자에 맘운자로가 안 남는다', !r.bodyHasOld);
-  ok('스위치 기본값', JSON.stringify(r.features) === JSON.stringify({ counseling: true, haptics: false, nativeShare: false }), JSON.stringify(r.features));
+  { const want = JSON.parse(await readFile(join(HERE, '..', 'app-features.json'), 'utf8'));
+    ok('스위치가 app-features.json 과 같다', JSON.stringify(r.features) === JSON.stringify(want), JSON.stringify(r.features)); }
 
   // 앱 안에 없는 페이지 링크 → 밖으로
   await page.evaluate(() => {
@@ -142,6 +143,65 @@ console.log('\n[앱] 상담 입구를 끄면 숨는다');
   ok('끄면 표시가 붙는다', r.cls);
   ok('맘운 상담실 입구가 숨는다', r.display === 'none', r.display);
   await ctx.close();
+}
+
+// ---------- 외부 AI · 방문 통계: 앱에서는 밖으로 안 나간다 (2026-12-29) ----------
+{
+  console.log('\n[앱] 외부 AI · 방문 통계 끔');
+  const want = JSON.parse(await readFile(join(HERE, '..', 'app-features.json'), 'utf8'));
+  const run = async (port, app) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.addInitScript((isApp) => {
+      if (isApp) window.Capacitor = { isNativePlatform: () => true };
+      try { localStorage.setItem('maumjaro:onboarded', '1');
+        localStorage.setItem('maumjaro:sajuProfile', JSON.stringify({ name: '시험', birth: '1990-05-05', calendar: 'solar', gender: 'female' })); } catch (e) {}
+    }, app);
+    const hits = { ai: 0, ga: 0, cf: 0 }; const errs = [];
+    await ctx.route(/workers\.dev|googletagmanager|cloudflareinsights|google-analytics/, (r) => {
+      const u = r.request().url();
+      if (/workers\.dev/.test(u) && !/\/feedback/.test(u)) hits.ai++;
+      if (/googletagmanager|google-analytics/.test(u)) hits.ga++;
+      if (/cloudflareinsights/.test(u)) hits.cf++;
+      r.abort();
+    });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errs.push(e.message));
+    await page.goto(`http://localhost:${port}/?splash=0`, { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    // 주사 한 번 → 위로 문장(heal-ai), 운세 탭 → 운세 풀이(fortune-ai)
+    try {
+      await page.locator('.home-emo-grid').getByText('외로움', { exact: true }).click({ timeout: 3000 }).catch(async () => {
+        await page.getByText('다른 감정 보기').click(); await page.locator('.home-emo-grid').getByText('외로움', { exact: true }).click(); });
+      await page.waitForTimeout(800);
+      await page.getByText('주사하기', { exact: true }).click(); await page.waitForTimeout(4000);
+    } catch (e) { errs.push('flow ' + e.message.slice(0, 80)); }
+    for (const v of ["fortune", "love", "rx", "home"]) { await page.evaluate((x) => document.querySelector(`.tab-btn[data-view="${x}"]`).click(), v); await page.waitForTimeout(1500); }
+    const counsel = await page.evaluate(() => {
+      const a = document.getElementById('fortune-ai-cta-btn'), b = document.getElementById('love-ai-cta');
+      return [a, b].map((x) => (x ? getComputedStyle(x).display : 'absent'));
+    });
+    await ctx.close();
+    return { hits, errs, counsel };
+  };
+  const app = await run(8132, true);
+  const web = await run(8131, false);
+  if (want.ai === false) ok('앱: 외부 AI 로 나간 요청 0건', app.hits.ai === 0, JSON.stringify(app.hits));
+  if (want.analytics === false) ok('앱: 방문 통계로 나간 요청 0건', app.hits.ga === 0 && app.hits.cf === 0, JSON.stringify(app.hits));
+  if (want.counseling === false) ok('앱: 상담실·속풀이 입구가 안 보인다', app.counsel.every((d) => d === 'none' || d === 'absent'), app.counsel.join(','));
+  ok('앱: 페이지 오류 없음', app.errs.length === 0, app.errs.join(' | '));
+  // GA 는 index.html 이 localhost 에서 스스로 안 돈다(앱 주소도 capacitor://localhost 라 앱에선 원래 꺼져 있다).
+  // 그래서 웹 쪽은 Cloudflare 집계로 "그대로 나간다"를 본다.
+  ok('웹: 방문 집계(Cloudflare)는 그대로 나간다', web.hits.cf > 0, JSON.stringify(web.hits));
+  ok('웹: AI 풀이도 그대로 부른다', web.hits.ai > 0, JSON.stringify(web.hits));
+}
+
+// ---------- 설정 고지 (앱만) ----------
+{
+  console.log('\n[앱] 설정 맨 아래 고지');
+  const html = await readFile(join(APP_WWW, 'index.html'), 'utf8');
+  const webHtml = await readFile(join(WEB, 'index.html'), 'utf8');
+  ok('앱: 진단·치료가 아니라는 고지가 설정에 있다', /id="mj-app-disclaimer"[^>]*>[^<]*진단이나 치료가 아니에요[^<]*109/.test(html));
+  ok('웹: 고지 줄이 안 생긴다', !webHtml.includes('mj-app-disclaimer'));
 }
 
 // ---------- 용량 표기: 앱만 "눈금 N", 웹은 "N mg" 그대로 ----------

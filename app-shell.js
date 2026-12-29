@@ -31,7 +31,9 @@
   //   counseling  맘운 상담실 · 연애 속풀이 입구를 앱에서 보일지
   //   haptics     주사 순간 진동   — ⚠️ 아직 연결 안 함. 정해지면 Capacitor Haptics 를 붙인다
   //   nativeShare 공유 시트        — ⚠️ 아직 연결 안 함. 정해지면 Capacitor Share 를 붙인다
-  var defaults = { counseling: true, haptics: false, nativeShare: false };
+  //   ai          외부 AI 풀이     — 끄면 앱 빌드가 AI 주소를 비운다(2026-12-29, 애플 5.1.2(i) 동의 규칙)
+  //   analytics   방문 통계(GA)    — 끄면 앱 빌드가 GA·Cloudflare 집계를 뺀다
+  var defaults = { counseling: true, haptics: false, nativeShare: false, ai: true, analytics: true };
   var given = window.MAUMJARO_APP_FEATURES || {};
   var features = {};
   Object.keys(defaults).forEach(function (k) {

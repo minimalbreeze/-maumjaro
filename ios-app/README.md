@@ -27,29 +27,22 @@ node test/app-mode.test.mjs
 npx cap open ios     # 맥에서 Xcode 로 연다
 ```
 
-## 아직 정하지 않은 것 — 쉽게 바꿀 수 있게만 해 뒀다
+## 정한 것 (2026-12-29 효성님 "얼른 ios 제출하자")
 
-| 무엇 | 지금 | 바꾸는 곳 |
+| 무엇 | 정한 값 | 바꾸는 곳 |
 |---|---|---|
-| 스토어 부제에 "맘운자로"를 넣을지 | **비워 둠** | App Store Connect 에서 적는다(코드 없음) |
-| 맘운 상담실·연애 속풀이를 첫 버전에 넣을지 | 켜 둠 (`counseling: true`) | `app-features.json` → `false` 면 두 입구가 숨는다 |
-| 주사 순간 진동 | 꺼 둠, **아직 연결 안 함** | 정해지면 Capacitor Haptics 를 붙인다 |
-| 네이티브 공유 시트 | 꺼 둠, **아직 연결 안 함** | 정해지면 Capacitor Share 를 붙인다 |
-| 번들 ID | **후보** `com.minimalbreeze.maeumhanbang` | `capacitor.config.json` 과 `ios/App/App.xcodeproj` (한 번 등록하면 못 바꾼다) |
+| 번들 ID | **`com.minimalbreeze.maeumhanbang` 확정** | `capacitor.config.json` · `ios/App/App.xcodeproj` (등록하면 못 바꾼다) |
+| 외부 AI (상담실·속풀이·운세/타로/처방 풀이·주사 뒤 한 문장) | **첫 버전은 끔** (`ai: false`) | `app-features.json`. 애플 5.1.2(i)(2025-11): 외부 AI 로 개인정보를 보내려면 명시적 동의가 필요하다. 다음 버전에서 동의 화면을 붙여 켠다 |
+| 상담실·연애 속풀이 입구 | **숨김** (`counseling: false`) | 같은 곳. AI 를 끄면 쓸 데가 없다 |
+| 방문 통계 (GA·Cloudflare) | **끔** (`analytics: false`) | 같은 곳. GA 는 원래 localhost 에서 안 돈다(앱 주소가 capacitor://localhost) |
+| 아이패드 | **안 함** (아이폰 전용, `TARGETED_DEVICE_FAMILY = 1`) | 퇴사할게요와 같다. 아이패드 스크린샷이 필요 없어진다 |
+| 부제 | 권고: `오늘 기분에 맞는 마음 한마디` | App Store Connect 에서 적는다. 이유는 `store/listing.md` |
 
-⚠️ "마음 한 방" 상표 여부는 **확인 안 됐다.**
+아직 안 정한 것: 주사 순간 진동(Capacitor Haptics), 네이티브 공유 시트(Capacitor Share). 둘 다 꺼 둔 채 연결 안 했다.
 
-## 효성님이 할 일 (순서대로)
+## 효성님이 할 일
 
-1. **AI 서버(Cloudflare Worker) 다시 붙여넣기** — `deepseek-worker.js` 에 앱 출처(`capacitor://localhost`)를 허용하도록 고쳤다. Cloudflare 대시보드 → Workers → 맘운자로 Worker → 코드 편집에 이 파일 전체를 붙여넣고 배포. 운영자 화면 맨 아래 `BUILD` 가 `2026-12-28 · 아이폰 앱 출처 허용` 이면 된 것이다. **안 하면 앱 안의 상담이 전부 막힌다**(웹은 지금과 같다)
-2. **번들 ID 확정** — 위 후보로 갈지 정한다
-3. **developer.apple.com 에 번들 ID 등록**, **App Store Connect 에 앱 만들기** — 퇴사할게요 때와 같다(`toesa/RELEASE-iOS.md` 1~2번)
-4. **맥에서 Xcode 로 열어 TestFlight 에 올리기** — 위 「빌드」. 퇴사할게요 1.0 도 이렇게 올렸다
-5. **아이폰에서 꼭 볼 것** (여기서 못 본다)
-   - **주사 동작** — 감정 고르고 "콕! 찔러서 놓기"에서 움직임 권한 창이 뜨고 주사가 놓아지는지. **이게 안 되면 여기서 멈춘다**
-   - 친구에게 처방 보내기 → 받은 링크가 `https://maumjaro.minimalbreeze.com/?rx=…` 로 열리는지
-   - 설정의 개인정보처리방침 같은 링크가 Safari 로 열리는지
-   - 맘운 상담실이 답을 주는지 (1번을 했다면)
+**`RELEASE-iOS.md` 에 순서대로 적어 뒀다.** 스토어에 붙여 넣을 글은 `store/listing.md`, 스크린샷은 `store/screenshots/`.
 
 ## 실제 약을 떠올리게 하는 표현 (2026-12-28, 앱 화면 기준)
 

@@ -120,6 +120,62 @@ walk(OUT);
   console.log(`용량 표기 ${doses}개 + 자리표시 ${ph}개 → "눈금 N"`);
 }
 
+// ---------- 3-3. "설치 없이" 약속 (2026-12-28) ----------
+// 웹은 "설치도 가입도 없이 30초"를 약속하는데, 앱은 이미 설치한 사람이 본다. 앱에서만 "가입 없이"로 둔다.
+{
+  const SWAP = [
+    ['<div class="mj-splash-note">설치도 가입도 없이 30초 · 무료</div>', '<div class="mj-splash-note">가입 없이 30초 · 무료</div>'],
+    ['<span>무료</span><span>설치 없이</span><span>30초</span>', '<span>무료</span><span>가입 없이</span><span>30초</span>'],
+  ];
+  for (const [a, b] of SWAP) {
+    if (!html.includes(a)) { console.error(`index.html 에서 못 찾았다: ${a} — 문구가 바뀌었으면 여기도 고쳐라`); process.exit(1); }
+    html = html.split(a).join(b);
+  }
+}
+
+// ---------- 3-4. 외부 AI 끄기 · 방문 통계 끄기 (2026-12-29 효성님 결정) ----------
+// 애플 심사 규칙 5.1.2(i)(2025-11): 개인정보를 외부 AI 로 보내려면 미리 알리고 명시적 동의를 받아야 한다.
+// 첫 버전은 동의 화면을 만들지 않고 AI 를 끈다. AI 를 쓰는 파일들은 원래 "주소가 비면 조용히
+// 미리 쓴 문장만 보여준다"로 짜여 있어서(fortune-ai·rx-ai·heal-ai·타로 리딩·연애 속풀이),
+// 주소 한 줄을 비우면 전부 그 길로 간다. "개발자에게 한마디"는 AI 가 아니라 문의 창구라 살린다.
+{
+  const features0 = JSON.parse(readFileSync(join(APP, 'app-features.json'), 'utf8'));
+  if (features0.ai === false) {
+    const fp = join(OUT, 'fortune.js');
+    let f = readFileSync(fp, 'utf8');
+    const m = f.match(/const AI_MAUMUN_PROXY_URL = '([^']+)';/);
+    if (!m) { console.error('fortune.js 에서 AI_MAUMUN_PROXY_URL 을 못 찾았다'); process.exit(1); }
+    f = f.replace(m[0], "const AI_MAUMUN_PROXY_URL = ''; // 앱 빌드: 외부 AI 끔");
+    writeFileSync(fp, f);
+    const bp = join(OUT, 'feedback.js');
+    let fb = readFileSync(bp, 'utf8');
+    const line = "const u = (F && F.AI_PROXY_URL) || '';";
+    if (!fb.includes(line)) { console.error('feedback.js 의 주소 줄이 바뀌었다 — 여기도 고쳐라'); process.exit(1); }
+    fb = fb.replace(line, `const u = '${m[1]}'; // 앱 빌드: AI 는 꺼도 문의 창구는 산다`);
+    writeFileSync(bp, fb);
+    console.log('외부 AI 끔 (문의 창구는 유지)');
+  }
+  if (features0.analytics === false) {
+    const ga = '    if (off) return;';
+    if (!html.includes(ga)) { console.error('index.html 의 GA 차단 줄을 못 찾았다'); process.exit(1); }
+    html = html.replace(ga, "    if (off || (window.MAUMJARO_APP_FEATURES && window.MAUMJARO_APP_FEATURES.analytics === false)) return;");
+    const before = html.length;
+    html = html.replace(/<script[^>]*static\.cloudflareinsights\.com[^>]*><\/script>\n?/g, '');
+    if (html.length === before) { console.error('Cloudflare 집계 줄을 못 찾았다'); process.exit(1); }
+    console.log('방문 통계 끔 (GA·Cloudflare)');
+  }
+}
+
+// ---------- 3-5. 설정 맨 아래 고지 한 줄 (2026-12-29) ----------
+// "처방·주사"는 비유인데, 웹에는 그걸 말하는 문장이 검색용 데이터·noscript 에만 있고 화면에는 없었다.
+// 앱스토어 심사(1.4.1)는 화면을 본다. 홈은 한 화면 규칙이 있어 건드리지 않고, 설정 맨 아래에만 둔다.
+// 글씨는 바로 위 "초기화" 안내와 같은 클래스라 색·크기·명암비가 이미 검증된 것이다.
+{
+  const anchor = '    <button id="settings-close-btn" class="settings-close">닫기</button>';
+  if (!html.includes(anchor)) { console.error('설정 닫기 버튼 줄을 못 찾았다'); process.exit(1); }
+  html = html.replace(anchor, `    <p class="settings-reset-hint" id="mj-app-disclaimer">${APP_NAME}은 마음에 한마디를 건네는 앱이에요. "처방"과 "주사"는 비유이고, 의학적·심리학적 진단이나 치료가 아니에요. 마음이 많이 힘드실 때는 자살예방 상담전화 109(24시간, 무료)로 연락해 주세요.</p>\n${anchor}`);
+}
+
 // ---------- 4. 스위치 ----------
 const features = JSON.parse(readFileSync(join(APP, 'app-features.json'), 'utf8'));
 const shellTag = '<script src="app-shell.js';

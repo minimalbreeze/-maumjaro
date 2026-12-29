@@ -1,5 +1,1 @@
-{
-  "counseling": true,
-  "haptics": false,
-  "nativeShare": false
-}
+{"counseling": false, "haptics": false, "nativeShare": false, "ai": false, "analytics": false}
