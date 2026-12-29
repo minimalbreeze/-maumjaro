@@ -24,13 +24,18 @@
 // 직접 호출하는 걸 막는다(완벽한 보안은 아니지만 기본적인 오남용 방지책).
 const ALLOWED_ORIGIN = 'https://maumjaro.minimalbreeze.com';
 
+// 아이폰 앱(Capacitor, 2026-12-28 준비 시작)은 웹 주소가 아니라 이 출처에서 부른다.
+// 이걸 빼면 앱 안의 맘운 상담실·연애 속풀이가 전부 403 으로 막힌다.
+const APP_ORIGINS = ['capacitor://localhost'];
+const isAllowedOrigin = (o) => o === ALLOWED_ORIGIN || APP_ORIGINS.includes(o);
+
 // 이 Worker는 손으로 붙여넣어 배포한다. 그래서 "지금 올라가 있는 게 어느 코드인지"를
 // 알 방법이 없었고, 기능이 안 보일 때 붙여넣기가 잘못된 건지 다른 문제인지 구분이 안 됐다.
 // 운영자 화면 맨 아래에 이 값을 찍는다. 코드를 고칠 때마다 날짜를 올린다.
-const BUILD = '2026-09-24 · 답글 삭제 포함';
+const BUILD = '2026-12-28 · 아이폰 앱 출처 허용';
 
 function corsHeaders(origin) {
-  const allow = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
+  const allow = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGIN;
   return {
     'Access-Control-Allow-Origin': allow,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -62,7 +67,7 @@ export default {
     // 그래서 서버에서도 Origin을 직접 검사해 우리 앱에서 온 요청만 통과시킨다.
     // (헤더는 위조할 수 있으므로 완벽한 차단은 아니다 — 실질적인 상한은 DeepSeek 잔액을
     //  적게 유지하는 것이다. 이 검사는 주소를 알아낸 사람의 손쉬운 무단 사용을 막는 용도.)
-    if (origin !== ALLOWED_ORIGIN) {
+    if (!isAllowedOrigin(origin)) {
       return new Response(JSON.stringify({ error: 'forbidden origin' }), {
         status: 403,
         headers: { ...headers, 'Content-Type': 'application/json' },

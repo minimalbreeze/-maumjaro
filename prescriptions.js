@@ -494,7 +494,8 @@
 
   // ---------- 친구에게 처방하기 ----------
   function buildShareUrl(prescriptionId) {
-    const base = `${location.origin}${location.pathname}?rx=${encodeURIComponent(prescriptionId)}`;
+    // 앱 안에서는 웹 주소로 내보낸다(app-shell.js). 웹에서는 지금과 같은 값이다.
+    const base = `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${(window.MaumjaroApp ? window.MaumjaroApp.path() : location.pathname)}?rx=${encodeURIComponent(prescriptionId)}`;
     // 받는 사람 화면에 "OO님이 보냈어요"를 띄우기 위해 보낸 사람 이름을 같이 실어보낸다.
     // 설정에서 이름을 넣지 않았다면 파라미터 자체를 붙이지 않는다(기존 링크 형태 그대로).
     let sender = '';
@@ -512,7 +513,7 @@
     const encoded = window.LZString
       ? window.LZString.compressToEncodedURIComponent(json)
       : encodeURIComponent(json);
-    return `${location.origin}${location.pathname}?custom=${encoded}`;
+    return `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${(window.MaumjaroApp ? window.MaumjaroApp.path() : location.pathname)}?custom=${encoded}`;
   }
   function decodeCustomPayload(raw) {
     if (!raw || !window.LZString) return null;

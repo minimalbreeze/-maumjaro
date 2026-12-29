@@ -1047,7 +1047,7 @@
       const r = pendingReward;
       if (!r) return;
       const text = shareText(r);
-      const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}`;
+      const url = `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${(window.MaumjaroApp ? window.MaumjaroApp.path() : location.pathname).replace(/index\.html$/, '')}`;
       // 링크는 반드시 text 안에 넣는다. navigator.share의 url 필드로 따로 넘기면
       // 카카오톡이 텍스트만 가져가고 링크를 버려서, 친구가 들어올 방법이 사라진다.
       const full = `${text}\n${url}`;
@@ -1079,7 +1079,7 @@
   const copyOnlyBtn = document.getElementById('reward-copy-btn');
   if (copyOnlyBtn) {
     copyOnlyBtn.addEventListener('click', async () => {
-      const url = `${location.origin}${location.pathname.replace(/index\.html$/, '')}`;
+      const url = `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${(window.MaumjaroApp ? window.MaumjaroApp.path() : location.pathname).replace(/index\.html$/, '')}`;
       try {
         await navigator.clipboard.writeText(url);
         const C = window.MaumjaroCore;

@@ -1837,7 +1837,8 @@
   // 공유 링크의 경로 부분. "…/index.html"은 "…/"와 같은 페이지를 가리키므로,
   // 카톡 등에 붙었을 때 링크가 조금이라도 짧아 보이게 끝의 index.html은 떼고 보낸다.
   function shareBasePath() {
-    return location.pathname.replace(/index\.html$/, '');
+    // 앱 안에서는 웹 주소로 내보낸다(app-shell.js). 웹에서는 지금과 같은 값이다.
+    return (window.MaumjaroApp ? window.MaumjaroApp.path() : location.pathname).replace(/index\.html$/, '');
   }
 
   function buildMaumunShareUrl(payload) {
@@ -1845,7 +1846,7 @@
     const encoded = window.LZString
       ? window.LZString.compressToEncodedURIComponent(json)
       : encodeURIComponent(json);
-    return `${location.origin}${shareBasePath()}?maumun=${encoded}`;
+    return `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${shareBasePath()}?maumun=${encoded}`;
   }
   function decodeMaumunPayload(raw) {
     if (!raw || !window.LZString) return null;
@@ -1933,7 +1934,7 @@
     const ti = TAROT_TOPICS.findIndex((t) => t.key === topicKey);
     let n = ti < 0 ? 0 : ti;
     cards.forEach((c) => { n = n * TAROT_CARD_STATES_V2 + (c.card.id * 2 + (c.reversed ? 1 : 0)); });
-    return `${location.origin}${shareBasePath()}?t2=${n.toString(36)}`;
+    return `${(window.MaumjaroApp ? window.MaumjaroApp.origin() : location.origin)}${shareBasePath()}?t2=${n.toString(36)}`;
   }
 
   // 보낸 사람 이름은 링크에 넣지 않는다 — 카톡·문자 어디로 보내든 받는 쪽에 이미

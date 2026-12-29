@@ -18,6 +18,8 @@
 // ⚠️ 색은 기존 팔레트 그대로다(딥틸 `#1f5c50`, CTA 보라~핑크). 새 팔레트 없음.
 (() => {
   'use strict';
+  // 앱(Capacitor) 안에서는 새 버전이 앱 업데이트로 온다. 웹 페이지를 다시 받아 비교할 일이 없다.
+  if (window.MaumjaroApp && window.MaumjaroApp.isApp) return;
 
   // 이 페이지가 어느 판으로 떴는지. 어떤 스크립트든 `?v=` 가 붙어 있으므로
   // 하나만 읽으면 된다.
