@@ -73,3 +73,16 @@ App Store Connect → 앱 → TestFlight → 내부 테스트에 내 계정 추�
 가장 걸리기 쉬운 두 가지를 적어 둔다. 사유 문장을 그대로 가져오면 거기 맞춰 고친다.
 - **4.2 최소 기능**(웹을 감싸기만 한 앱) — 앱 안에 오프라인으로 다 들어 있고 움직임 센서를 쓰는 점을 답장에 적는다
 - **1.4.1 의료** — "처방·주사"가 비유라는 점, 설정의 고지 줄. 그래도 안 되면 앱 안 용어를 바꾸는 쪽을 효성님과 다시 정한다
+
+## 1.0 을 실제로 올리며 막힌 것 (2026-12-29, 같은 날 제출 완료 → 심사 대기 중)
+다음 버전 때 그대로 겪지 않게 적어 둔다.
+- **번들 ID 는 Xcode 가 자동 등록해 주지 않았다.** Archive 는 됐는데 App Store Connect "새로운 앱"의 번들 ID 목록에 없었다. developer.apple.com 에서 손으로 등록했다
+- **번들 ID 목록의 첫 칸이 다른 앱(FITCHECK Weather)으로 골라져 있었다.** 생성 전에 꼭 본다 — 만들면 못 바꾼다
+- **업로드는 맥 터미널 한 번으로 됐다**(Xcode 클릭 없이). 팀 ID 는 `~/toesa/ios/App/App.xcodeproj/project.pbxproj` 의 `DEVELOPMENT_TEAM` 을 그대로 쓴다
+  · `xcodebuild archive ... -allowProvisioningUpdates DEVELOPMENT_TEAM=$TEAM` → `xcodebuild -exportArchive` (export.plist 의 destination=upload)
+  · "App record ... not found" = App Store Connect 에 앱을 아직 안 만든 것. 만들면 export 만 다시 돌린다
+- **스크린샷 크기**: 지금 App Store Connect 의 "Dynamic Island 지원 iPhone (중형 디스플레이)" 칸은 1320×2868 을 거절했다. `store/screenshots-6.3/`(1206×2622)을 올렸다
+- **중국 본토는 빼야 제출된다.** 넣어 두면 보안 평가·AIGC 신고가 필수 항목으로 막는다. 사용 가능 여부에서 중국 본토 체크 해제
+- **콘텐츠 권한은 "예 / 권리 보유"**. 타로 도판은 저작권이 끝났어도 타사 콘텐츠다(처음에 "아니요"라고 안내했다가 고쳤다)
+- 연령 등급 4+ (대한민국 "전체"). RCN(게임물 등급번호)은 게임만 — 넣지 않는다
+- 페이드캠이 같은 맥에서 `eas submit` 으로 올라가고 있었다. 터미널이 어느 폴더에 있는지 먼저 본다
